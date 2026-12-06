@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tp3_app_sport_yl/models/sport.dart';
 import 'package:tp3_app_sport_yl/providers/preferences_provider.dart';
@@ -29,7 +28,6 @@ class _PageParametresState extends State<PageParametres> {
     super.dispose();
   }
 
-  @override
   Future<void> _enregistrer() async {
     final PreferencesProvider prefs = context.read<PreferencesProvider>();
     await prefs.setPseudo(_pseudo.text.trim());
@@ -45,6 +43,46 @@ class _PageParametresState extends State<PageParametres> {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title: Text('Paramètres')),
+      body: Padding(
+        padding: EdgeInsets.all(15),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _pseudo,
+              decoration: InputDecoration(
+                labelText: 'Pseudo',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 15),
+
+            DropdownButton<String>(
+              value: _sport,
+              isExpanded: true,
+              items: Sport.listTousSports
+                  .map(
+                    (Sport sport) => DropdownMenuItem<String>(
+                      value: sport.id,
+                      child: Text(sport.nom),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (String? valeur) {
+                if (valeur != null) {
+                  setState(() {
+                    _sport = valeur;
+                  });
+                }
+              },
+            ),
+            SizedBox(height: 25),
+            ElevatedButton(onPressed: _enregistrer, child: Text('Enregistrer')),
+          ],
+        ),
+      ),
+    );
   }
 }

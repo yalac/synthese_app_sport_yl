@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tp3_app_sport_yl/pages/page_parametres.dart';
 
