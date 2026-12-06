@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:tp3_app_sport_yl/locator.dart';
+import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
+import 'package:tp3_app_sport_yl/services/base_donnees.dart';
+
+class MatchsProvider extends ChangeNotifier {
+  final BaseDonnees _baseDonnees = getIt<BaseDonnees>();
+  Future<List<EnregistrementMatch>>? _future;
+
+  Future<List<EnregistrementMatch>> get matchs =>
+      _future ??= _baseDonnees.lireMatchs();
+
+  Future<void> recharger() async {
+    _future = _baseDonnees.lireMatchs();
+    notifyListeners();
+  }
+
+  Future<void> ajouter(EnregistrementMatch match) async {
+    await _baseDonnees.ajouterMatch(match);
+    _future = _baseDonnees.lireMatchs();
+    notifyListeners();
+  }
+
+  Future<void> supprimerUn(int id) async {
+    await _baseDonnees.supprimerUnMatch(id);
+    _future = _baseDonnees.lireMatchs();
+    notifyListeners();
+  }
+
+  Future<void> supprimerTous() async {
+    await _baseDonnees.supprimerTousLesMatchs();
+    _future = _baseDonnees.lireMatchs();
+    notifyListeners();
+  }
+}
