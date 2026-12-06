@@ -1,5 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
 
 class BaseDonnees {
   Database? _database;
@@ -28,5 +29,16 @@ class BaseDonnees {
         ''');
       },
     );
+  }
+
+  Future<int> ajouterMatch(EnregistrementMatch match) async {
+    final Database db = await database;
+
+    return db.insert('matchs', {
+      'sport': match.sport.id,
+      'score1': match.scoreEquipe1,
+      'score2': match.scoreEquipe2,
+      'date': match.date.toIso8601String(),
+    });
   }
 }
