@@ -18,7 +18,7 @@ class EnregistrementMatch {
   final int scoreEquipe2;
   final DateTime date;
 
-  bool get EquipeUneGagne => scoreEquipe1 > scoreEquipe2;
+  bool get equipeUneGagne => scoreEquipe1 > scoreEquipe2;
   String get scoreAfficher => '$scoreEquipe1 - $scoreEquipe2';
 
   String nomEquipe(int equipe) {

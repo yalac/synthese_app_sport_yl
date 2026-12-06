@@ -6,7 +6,7 @@ List<LigneClassement> calculerClassement(List<EnregistrementMatch> matchs) {
   final Map<String, int> gagner = {};
 
   for (final match in matchs) {
-    final int equipeGagnante = match.EquipeUneGagne ? 1 : 2;
+    final int equipeGagnante = match.equipeUneGagne ? 1 : 2;
 
     for (final joueur in match.joueurs) {
       joue[joueur.nom] = (joue[joueur.nom] ?? 0) + 1;
@@ -27,6 +27,19 @@ List<LigneClassement> calculerClassement(List<EnregistrementMatch> matchs) {
       ),
     );
   }
+
+  classement.sort((a, b) {
+    final int triParVictoires = b.nombreVictoires.compareTo(a.nombreVictoires);
+
+    if (triParVictoires != 0) {
+      return triParVictoires;
+    }
+
+    final int triParPourcentage = b.pourcentageVictoire.compareTo(
+      a.pourcentageVictoire,
+    );
+    return triParPourcentage != 0 ? triParPourcentage : a.nom.compareTo(b.nom);
+  });
 
   return classement;
 }
