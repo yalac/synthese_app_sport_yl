@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:tp3_app_sport_yl/locator.dart';
+import 'package:tp3_app_sport_yl/models/sport.dart';
+import 'package:tp3_app_sport_yl/services/service_preferences.dart';
+
+class PreferencesProvider extends ChangeNotifier {
+  final ServicePreferences _service = getIt<ServicePreferences>();
+
+  String _pseudo = '';
+  String _sport = Sport.badminton.id;
+
+  String get pseudo => _pseudo;
+  String get sport => _sport;
+
+  PreferencesProvider() {
+    charger();
+  }
+
+  Future<void> charger() async {
+    _pseudo = (await _service.lirePseudo()) ?? '';
+    _sport = (await _service.lireSport()) ?? Sport.badminton.id;
+    notifyListeners();
+  }
+
+  Future<void> setPseudo(String valeur) async {
+    _pseudo = valeur;
+    notifyListeners();
+    await _service.ecrirePseudo(valeur);
+  }
+
+  Future<void> setSport(String id) async {
+    _sport = id;
+    notifyListeners();
+    await _service.ecrireSport(id);
+  }
+}
