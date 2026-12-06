@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tp3_app_sport_yl/models/configuration_match.dart';
 import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
+import 'package:tp3_app_sport_yl/widgets/equipe.dart';
 
 class PageMatch extends StatefulWidget {
   const PageMatch({super.key, required this.config});
@@ -28,6 +29,22 @@ class _PageMatchState extends State<PageMatch> {
     );
   }
 
+  void _ajouter(int equipe, int points) {
+    final int nouveau = (equipe == 1 ? _score1 : _score2) + points;
+
+    if (nouveau < 0) {
+      return;
+    }
+
+    setState(() {
+      if (equipe == 1) {
+        _score1 = nouveau;
+      } else {
+        _score2 = nouveau;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,10 +53,19 @@ class _PageMatchState extends State<PageMatch> {
         padding: EdgeInsets.all(15),
         child: Column(
           children: [
-            Text(widget.config.nomEquipe(1)),
-            Text('$_score1', style: TextStyle(fontSize: 45)),
-            Text(widget.config.nomEquipe(1)),
-            Text('$_score2', style: TextStyle(fontSize: 45)),
+            Equipe(
+              nom: widget.config.nomEquipe(1),
+              score: _score1,
+              plus: () => _ajouter(1, 1),
+              moins: () => _ajouter(1, -1),
+            ),
+            SizedBox(height: 25),
+            Equipe(
+              nom: widget.config.nomEquipe(2),
+              score: _score2,
+              plus: () => _ajouter(2, 1),
+              moins: () => _ajouter(2, -1),
+            ),
           ],
         ),
       ),
