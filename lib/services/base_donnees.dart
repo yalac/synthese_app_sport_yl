@@ -1,6 +1,7 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
+import 'package:tp3_app_sport_yl/models/sport.dart';
 
 class BaseDonnees {
   Database? _database;
@@ -40,5 +41,33 @@ class BaseDonnees {
       'score2': match.scoreEquipe2,
       'date': match.date.toIso8601String(),
     });
+  }
+
+  Future<List<EnregistrementMatch>> lireMatchs() async {
+    final Database db = await database;
+    final List<EnregistrementMatch> resultat = [];
+    final List<Map<String, Object?>> lignes = await db.query(
+      'matchs',
+      orderBy: 'date DESC',
+    );
+
+    for (final ligne in lignes) {
+      final Sport? sport = Sport.sportParId(ligne['sport'] as String);
+
+      if (sport == null) {
+        continue;
+      }
+      resultat.add(
+        EnregistrementMatch(
+          id: ligne['id'] as int,
+          sport: sport,
+          scoreEquipe1: ligne['score1'] as int,
+          scoreEquipe2: ligne['score2'] as int,
+          date: DateTime.parse(ligne['date'] as String),
+        ),
+      );
+    }
+
+    return resultat;
   }
 }
