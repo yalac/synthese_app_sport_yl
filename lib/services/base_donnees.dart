@@ -71,12 +71,12 @@ class BaseDonnees {
     return resultat;
   }
 
-  Future<void> supprimerMatch(int id) async {
+  Future<void> supprimerUnMatch(int id) async {
     final Database db = await database;
     await db.delete('matchs', where: 'id = ?', whereArgs: [id]);
   }
 
-  Future<void> viderMatchHistorique() async {
+  Future<void> supprimerTousLesMatchs() async {
     final Database db = await database;
     await db.delete('matchs');
   }
