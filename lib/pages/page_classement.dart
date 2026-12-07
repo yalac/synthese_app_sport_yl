@@ -41,14 +41,30 @@ class _PageClassementState extends State<PageClassement> {
 
               final List<LigneClassement> lignes = calculerClassement(liste);
 
-              return ListView.builder(
-                itemCount: lignes.length,
-                itemBuilder: (BuildContext context, int i) {
-                  final LigneClassement l = lignes[i];
-                  return Text(
-                    '${i + 1}. ${l.nom} : ${l.nombreVictoires} V / ${l.matchJouer} J',
-                  );
-                },
+              return SingleChildScrollView(
+                child: DataTable(
+                  columns: [
+                    DataColumn(label: Text('#')),
+                    DataColumn(label: Text('Joueur')),
+                    DataColumn(label: Text('J')),
+                    DataColumn(label: Text('V')),
+                    DataColumn(label: Text('D')),
+                    DataColumn(label: Text('%')),
+                  ],
+                  rows: [
+                    for (int i = 0; i < lignes.length; i++)
+                      DataRow(
+                        cells: [
+                          DataCell(Text('${i + 1}')),
+                          DataCell(Text(lignes[i].nom)),
+                          DataCell(Text('${lignes[i].matchJouer}')),
+                          DataCell(Text('${lignes[i].nombreVictoires}')),
+                          DataCell(Text('${lignes[i].defaites}')),
+                          DataCell(Text('${lignes[i].pourcentageVictoire}%')),
+                        ],
+                      ),
+                  ],
+                ),
               );
             },
       ),
