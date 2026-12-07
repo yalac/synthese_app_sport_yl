@@ -19,6 +19,12 @@ class _PageHistoriqueState extends State<PageHistorique> {
     _futur = context.read<MatchsProvider>().matchs;
   }
 
+  String _date(DateTime date) {
+    final String jour = date.day.toString().padLeft(2, '0');
+    final String mois = date.month.toString().padLeft(2, '0');
+    return '$jour/$mois/${date.year}';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,8 +39,27 @@ class _PageHistoriqueState extends State<PageHistorique> {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
               }
-              return Center(
-                child: Text('${snapshot.data?.length ?? 0} match en base'),
+
+              final List<EnregistrementMatch> liste =
+                  snapshot.data ?? <EnregistrementMatch>[];
+
+              if (liste.isEmpty) {
+                return Center(child: Text('Aucun match enregistré'));
+              }
+
+              return ListView.builder(
+                itemCount: liste.length,
+                itemBuilder: (BuildContext context, int i) {
+                  final EnregistrementMatch match = liste[i];
+                  return Card(
+                    child: ListTile(
+                      title: Text(
+                        '${match.sport.nom} : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
+                      ),
+                      subtitle: Text(_date(match.date)),
+                    ),
+                  );
+                },
               );
             },
       ),
