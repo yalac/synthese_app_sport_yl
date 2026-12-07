@@ -15,8 +15,8 @@ class PageCreation extends StatefulWidget {
 }
 
 class _PageCreationState extends State<PageCreation> {
-  TextEditingController _nom1 = TextEditingController();
-  TextEditingController _nom2 = TextEditingController();
+  final TextEditingController _nom1 = TextEditingController();
+  final TextEditingController _nom2 = TextEditingController();
   Sport _sport = Sport.listTousSports.first;
 
   @override
