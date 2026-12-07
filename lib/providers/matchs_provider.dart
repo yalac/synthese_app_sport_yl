@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/locator.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
-import 'package:synthese_app_sport_yl/services/base_donnees.dart';
+import 'package:synthese_app_sport_yl/services/database_service.dart';
 
 class MatchsProvider extends ChangeNotifier {
-  final BaseDonnees _baseDonnees = getIt<BaseDonnees>();
+  final DatabaseService _baseDonnees = getIt<DatabaseService>();
   Future<List<EnregistrementMatch>>? _future;
 
   Future<List<EnregistrementMatch>> get matchs =>
