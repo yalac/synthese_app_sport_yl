@@ -4,6 +4,9 @@ import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/ligne_classement.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/utils/classement.dart';
+import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
+import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
+import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
 
 class PageClassement extends StatefulWidget {
   const PageClassement({super.key});
@@ -33,27 +36,11 @@ class _PageClassementState extends State<PageClassement> {
               AsyncSnapshot<List<EnregistrementMatch>> snapshot,
             ) {
               if (snapshot.hasError) {
-                return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Impossible de charger la base de données'),
-                      SizedBox(height: 15),
-                      ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            _futur = context.read<MatchsProvider>().matchs;
-                          });
-                        },
-                        child: Text('Réessayer'),
-                      ),
-                    ],
-                  ),
-                );
+                return EtatErreur(onReessayer: () => setState(() {}));
               }
 
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator());
+                return EtatChargement();
               }
 
               final List<EnregistrementMatch> liste =
@@ -68,7 +55,10 @@ class _PageClassementState extends State<PageClassement> {
               );
 
               if (lignes.isEmpty) {
-                return Center(child: Text('Aucun match jouer'));
+                return EtatVide(
+                  message: 'Aucun match joué pour le moment',
+                  icone: Icons.emoji_events_outlined,
+                );
               }
 
               return SingleChildScrollView(
