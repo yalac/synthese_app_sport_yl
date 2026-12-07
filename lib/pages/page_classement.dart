@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
+import 'package:tp3_app_sport_yl/models/ligne_classement.dart';
 import 'package:tp3_app_sport_yl/providers/matchs_provider.dart';
+import 'package:tp3_app_sport_yl/utils/classement.dart';
 
 class PageClassement extends StatefulWidget {
   const PageClassement({super.key});
@@ -34,8 +36,19 @@ class _PageClassementState extends State<PageClassement> {
                 return Center(child: CircularProgressIndicator());
               }
 
-              return Center(
-                child: Text('${snapshot.data?.length ?? 0} match a classer'),
+              final List<EnregistrementMatch> liste =
+                  snapshot.data ?? <EnregistrementMatch>[];
+
+              final List<LigneClassement> lignes = calculerClassement(liste);
+
+              return ListView.builder(
+                itemCount: lignes.length,
+                itemBuilder: (BuildContext context, int i) {
+                  final LigneClassement l = lignes[i];
+                  return Text(
+                    '${i + 1}. ${l.nom} : ${l.nombreVictoires} V / ${l.matchJouer} J',
+                  );
+                },
               );
             },
       ),
