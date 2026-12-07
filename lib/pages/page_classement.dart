@@ -32,6 +32,26 @@ class _PageClassementState extends State<PageClassement> {
               BuildContext context,
               AsyncSnapshot<List<EnregistrementMatch>> snapshot,
             ) {
+              if (snapshot.hasError) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Impossible de charger la base de données'),
+                      SizedBox(height: 15),
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            _futur = context.read<MatchsProvider>().matchs;
+                          });
+                        },
+                        child: Text('Réessayer'),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
               }
@@ -40,6 +60,10 @@ class _PageClassementState extends State<PageClassement> {
                   snapshot.data ?? <EnregistrementMatch>[];
 
               final List<LigneClassement> lignes = calculerClassement(liste);
+
+              if (lignes.isEmpty) {
+                return Center(child: Text('Aucun match jouer'));
+              }
 
               return SingleChildScrollView(
                 child: DataTable(
