@@ -1,6 +1,7 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
+import 'package:tp3_app_sport_yl/models/joueur.dart';
 import 'package:tp3_app_sport_yl/models/sport.dart';
 
 class BaseDonnees {
@@ -65,11 +66,23 @@ class BaseDonnees {
   Future<int> ajouterMatch(EnregistrementMatch match) async {
     final Database db = await database;
 
-    return db.insert('matchs', {
-      'sport': match.sport.id,
-      'score1': match.scoreEquipe1,
-      'score2': match.scoreEquipe2,
-      'date': match.date.toIso8601String(),
+    return db.transaction<int>((Transaction txn) async {
+      final int id = await txn.insert('matchs', {
+        'sport': match.sport.id,
+        'score1': match.scoreEquipe1,
+        'score2': match.scoreEquipe2,
+        'date': match.date.toIso8601String(),
+      });
+
+      for (final Joueur joueur in match.joueurs) {
+        await txn.insert('joueurs', {
+          'match_id': id,
+          'nom': joueur.nom,
+          'equipe': joueur.equipe,
+        });
+      }
+
+      return id;
     });
   }
 
