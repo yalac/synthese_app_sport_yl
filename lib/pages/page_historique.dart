@@ -26,6 +26,41 @@ class _PageHistoriqueState extends State<PageHistorique> {
     return '$jour/$mois/${date.year}';
   }
 
+  Future<void> _supprimer(EnregistrementMatch match) async {
+    final bool? ok = await showDialog(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Supprimer ce match ?'),
+        content: Text(
+          '${match.sport.nom} : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || ok != true || match.id == null) {
+      return;
+    }
+
+    final MatchsProvider provider = context.read<MatchsProvider>();
+    await provider.supprimerUn(match.id!);
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      _futur = provider.matchs;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -104,6 +139,10 @@ class _PageHistoriqueState extends State<PageHistorique> {
                                 '${match.sport.nom} : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
                               ),
                               subtitle: Text(_date(match.date)),
+                              trailing: IconButton(
+                                icon: Icon(Icons.delete),
+                                onPressed: () => _supprimer(match),
+                              ),
                             ),
                           );
                         },
