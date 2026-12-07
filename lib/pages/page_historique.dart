@@ -36,6 +36,25 @@ class _PageHistoriqueState extends State<PageHistorique> {
               BuildContext context,
               AsyncSnapshot<List<EnregistrementMatch>> snapshot,
             ) {
+              if (snapshot.hasError) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Impossible de lire la base de données'),
+                      SizedBox(height: 15),
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            _futur = context.read<MatchsProvider>().matchs;
+                          });
+                        },
+                        child: Text('Réessayer'),
+                      ),
+                    ],
+                  ),
+                );
+              }
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
               }
