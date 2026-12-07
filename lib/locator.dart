@@ -14,3 +14,5 @@ void setupLocator() {
     getIt.registerLazySingleton<DatabaseService>(() => SqliteDatabaseService());
   }
 }
+
+Future<void> resetLocator() => getIt.reset();
