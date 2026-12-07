@@ -8,7 +8,7 @@ import 'package:tp3_app_sport_yl/pages/page_match.dart';
 import 'package:tp3_app_sport_yl/providers/matchs_provider.dart';
 
 class PageCreation extends StatefulWidget {
-  const new({super.key});
+  const PageCreation({super.key});
 
   @override
   State<PageCreation> createState() => _PageCreationState();
