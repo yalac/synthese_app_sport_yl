@@ -3,8 +3,9 @@ import 'package:sqflite/sqflite.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/joueur.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/services/database_service.dart';
 
-class BaseDonnees {
+class BaseDonnees implements DatabaseService {
   Database? _database;
 
   Future<Database> get database async {
@@ -62,6 +63,7 @@ class BaseDonnees {
     );
   }
 
+  @override
   Future<int> ajouterMatch(EnregistrementMatch match) async {
     final Database db = await database;
 
@@ -85,6 +87,7 @@ class BaseDonnees {
     });
   }
 
+  @override
   Future<List<EnregistrementMatch>> lireMatchs() async {
     final Database db = await database;
     final List<EnregistrementMatch> resultat = [];
@@ -127,12 +130,14 @@ class BaseDonnees {
     return resultat;
   }
 
+  @override
   Future<void> supprimerUnMatch(int id) async {
     final Database db = await database;
     await db.delete('joueurs', where: 'match_id = ?', whereArgs: [id]);
     await db.delete('matchs', where: 'id = ?', whereArgs: [id]);
   }
 
+  @override
   Future<void> supprimerTousLesMatchs() async {
     final Database db = await database;
     await db.delete('joueurs');
