@@ -22,8 +22,11 @@ class BaseDonnees {
 
     return openDatabase(
       chemin,
-      version: 1,
-      onCreate: (db, version) async {
+      version: 2,
+      onConfigure: (Database db) async {
+        await db.execute('PRAGMA foreign_keys = ON');
+      },
+      onCreate: (Database db, int version) async {
         await db.execute('''
           CREATE TABLE matchs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,6 +36,28 @@ class BaseDonnees {
             date TEXT NOT NULL
           )
         ''');
+        await db.execute('''
+          CREATE TABLE joueurs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            match_id INTEGER NOT NULL,
+            nom TEXT NOT NULL,
+            equipe INTEGER NOT NULL,
+            FOREIGN KEY (match_id) REFERENCES matchs (id) ON DELETE CASCADE
+          )
+        ''');
+      },
+      onUpgrade: (Database db, int ancienne, int nouvelle) async {
+        if (ancienne < 2) {
+          await db.execute('''
+            CREATE TABLE joueurs (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              match_id INTEGER NOT NULL,
+              nom TEXT NOT NULL,
+              equipe INTEGER NOT NULL,
+              FOREIGN KEY (match_id) REFERENCES matchs (id) on DELETE CASCADE
+            )
+          ''');
+        }
       },
     );
   }
