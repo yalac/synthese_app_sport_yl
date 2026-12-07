@@ -16,4 +16,12 @@ class Joueur {
       equipe: map['equipe'] as int,
     );
   }
+
+  Joueur copyWith({int? id, String? nom, int? equipe}) {
+    return Joueur(
+      id: id ?? this.id,
+      nom: nom ?? this.nom,
+      equipe: equipe ?? this.equipe,
+    );
+  }
 }
