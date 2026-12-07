@@ -94,19 +94,33 @@ class BaseDonnees {
       orderBy: 'date DESC',
     );
 
-    for (final ligne in lignes) {
+    for (final Map<String, Object?> ligne in lignes) {
       final Sport? sport = Sport.sportParId(ligne['sport'] as String);
 
       if (sport == null) {
         continue;
       }
+      final int id = ligne['id'] as int;
+      final List<Map<String, Object?>> lignesJoueurs = await db.query(
+        'joueurs',
+        where: 'match_id = ?',
+        whereArgs: [id],
+        orderBy: 'equipe ASC',
+      );
       resultat.add(
         EnregistrementMatch(
-          id: ligne['id'] as int,
+          id: id,
           sport: sport,
           scoreEquipe1: ligne['score1'] as int,
           scoreEquipe2: ligne['score2'] as int,
           date: DateTime.parse(ligne['date'] as String),
+          joueurs: [
+            for (final Map<String, Object?> joueur in lignesJoueurs)
+              Joueur(
+                nom: joueur['nom'] as String,
+                equipe: joueur['equipe'] as int,
+              ),
+          ],
         ),
       );
     }
