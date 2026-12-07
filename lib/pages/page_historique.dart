@@ -12,6 +12,7 @@ class PageHistorique extends StatefulWidget {
 
 class _PageHistoriqueState extends State<PageHistorique> {
   late Future<List<EnregistrementMatch>> _futur;
+  String _recherche = '';
 
   @override
   void initState() {
@@ -29,58 +30,89 @@ class _PageHistoriqueState extends State<PageHistorique> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Historique')),
-      body: FutureBuilder<List<EnregistrementMatch>>(
-        future: _futur,
-        builder:
-            (
-              BuildContext context,
-              AsyncSnapshot<List<EnregistrementMatch>> snapshot,
-            ) {
-              if (snapshot.hasError) {
-                return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Impossible de lire la base de données'),
-                      SizedBox(height: 15),
-                      ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            _futur = context.read<MatchsProvider>().matchs;
-                          });
+      body: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          children: [
+            SearchBar(
+              hintText: 'Rechercher un sport',
+              leading: Icon(Icons.search),
+              onChanged: (String valeur) {
+                setState(() => _recherche = valeur);
+              },
+            ),
+            Expanded(
+              child: FutureBuilder<List<EnregistrementMatch>>(
+                future: _futur,
+                builder:
+                    (
+                      BuildContext context,
+                      AsyncSnapshot<List<EnregistrementMatch>> snapshot,
+                    ) {
+                      if (snapshot.hasError) {
+                        return Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text('Impossible de lire la base de données'),
+                              SizedBox(height: 15),
+                              ElevatedButton(
+                                onPressed: () {
+                                  setState(() {
+                                    _futur = context
+                                        .read<MatchsProvider>()
+                                        .matchs;
+                                  });
+                                },
+                                child: Text('Réessayer'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+
+                      final List<EnregistrementMatch> liste =
+                          snapshot.data ?? <EnregistrementMatch>[];
+
+                      final String recherche = _recherche.trim().toLowerCase();
+                      final List<EnregistrementMatch> filtres = liste
+                          .where(
+                            (EnregistrementMatch match) => match.sport.nom
+                                .toLowerCase()
+                                .contains(recherche),
+                          )
+                          .toList();
+
+                      if (filtres.isEmpty) {
+                        return Center(child: Text('Aucun match enregistré'));
+                      }
+
+                      if (liste.isEmpty) {
+                        return Center(child: Text('Aucun match enregistré'));
+                      }
+
+                      return ListView.builder(
+                        itemCount: liste.length,
+                        itemBuilder: (BuildContext context, int i) {
+                          final EnregistrementMatch match = liste[i];
+                          return Card(
+                            child: ListTile(
+                              title: Text(
+                                '${match.sport.nom} : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
+                              ),
+                              subtitle: Text(_date(match.date)),
+                            ),
+                          );
                         },
-                        child: Text('Réessayer'),
-                      ),
-                    ],
-                  ),
-                );
-              }
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator());
-              }
-
-              final List<EnregistrementMatch> liste =
-                  snapshot.data ?? <EnregistrementMatch>[];
-
-              if (liste.isEmpty) {
-                return Center(child: Text('Aucun match enregistré'));
-              }
-
-              return ListView.builder(
-                itemCount: liste.length,
-                itemBuilder: (BuildContext context, int i) {
-                  final EnregistrementMatch match = liste[i];
-                  return Card(
-                    child: ListTile(
-                      title: Text(
-                        '${match.sport.nom} : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
-                      ),
-                      subtitle: Text(_date(match.date)),
-                    ),
-                  );
-                },
-              );
-            },
+                      );
+                    },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
