@@ -7,6 +7,10 @@ import 'package:synthese_app_sport_yl/services/sqlite_database_service.dart';
 final getIt = GetIt.instance;
 
 void setupLocator() {
-  getIt.registerLazySingleton<ServicePreferences>(() => PreferencesLocal());
-  getIt.registerLazySingleton<DatabaseService>(() => SqliteDatabaseService());
+  if (!getIt.isRegistered<ServicePreferences>()) {
+    getIt.registerLazySingleton<ServicePreferences>(() => PreferencesLocal());
+  }
+  if (!getIt.isRegistered<DatabaseService>()) {
+    getIt.registerLazySingleton<DatabaseService>(() => SqliteDatabaseService());
+  }
 }
