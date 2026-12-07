@@ -38,4 +38,24 @@ class EnregistrementMatch {
       'date': date.toIso8601String(),
     };
   }
+
+  static EnregistrementMatch? fromMap(
+    Map<String, Object?> map, {
+    required List<Joueur> joueurs,
+  }) {
+    final Sport? sport = Sport.sportParId(map['sport'] as String);
+
+    if (sport == null) {
+      return null;
+    }
+
+    return EnregistrementMatch(
+      id: map['id'] as int?,
+      sport: sport,
+      scoreEquipe1: map['score1'] as int,
+      scoreEquipe2: map['score2'] as int,
+      date: DateTime.parse(map['date'] as String),
+      joueurs: joueurs,
+    );
+  }
 }
