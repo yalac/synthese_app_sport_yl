@@ -2,7 +2,6 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/joueur.dart';
-import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/services/database_service.dart';
 
 class SqliteDatabaseService implements DatabaseService {
@@ -68,19 +67,10 @@ class SqliteDatabaseService implements DatabaseService {
     final Database db = await database;
 
     return db.transaction<int>((Transaction txn) async {
-      final int id = await txn.insert('matchs', {
-        'sport': match.sport.id,
-        'score1': match.scoreEquipe1,
-        'score2': match.scoreEquipe2,
-        'date': match.date.toIso8601String(),
-      });
+      final int id = await txn.insert('matchs', match.toMap());
 
       for (final Joueur joueur in match.joueurs) {
-        await txn.insert('joueurs', {
-          'match_id': id,
-          'nom': joueur.nom,
-          'equipe': joueur.equipe,
-        });
+        await txn.insert('joueurs', {'match_id': id, ...joueur.toMap()});
       }
 
       return id;
@@ -97,11 +87,6 @@ class SqliteDatabaseService implements DatabaseService {
     );
 
     for (final Map<String, Object?> ligne in lignes) {
-      final Sport? sport = Sport.sportParId(ligne['sport'] as String);
-
-      if (sport == null) {
-        continue;
-      }
       final int id = ligne['id'] as int;
       final List<Map<String, Object?>> lignesJoueurs = await db.query(
         'joueurs',
@@ -109,22 +94,18 @@ class SqliteDatabaseService implements DatabaseService {
         whereArgs: [id],
         orderBy: 'equipe ASC',
       );
-      resultat.add(
-        EnregistrementMatch(
-          id: id,
-          sport: sport,
-          scoreEquipe1: ligne['score1'] as int,
-          scoreEquipe2: ligne['score2'] as int,
-          date: DateTime.parse(ligne['date'] as String),
-          joueurs: [
-            for (final Map<String, Object?> joueur in lignesJoueurs)
-              Joueur(
-                nom: joueur['nom'] as String,
-                equipe: joueur['equipe'] as int,
-              ),
-          ],
-        ),
+
+      final EnregistrementMatch? match = EnregistrementMatch.fromMap(
+        ligne,
+        joueurs: [
+          for (final Map<String, Object?> joueur in lignesJoueurs)
+            Joueur.fromMap(joueur),
+        ],
       );
+      if (match == null) {
+        continue;
+      }
+      resultat.add(match);
     }
 
     return resultat;
