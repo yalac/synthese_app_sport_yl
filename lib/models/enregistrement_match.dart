@@ -29,4 +29,13 @@ class EnregistrementMatch {
 
     return noms.join(' / ');
   }
+
+  Map<String, Object?> toMap() {
+    return {
+      'sport': sport.id,
+      'score1': scoreEquipe1,
+      'score2': scoreEquipe2,
+      'date': date.toIso8601String(),
+    };
+  }
 }
