@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
+import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
+import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
+import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
 
 class PageHistorique extends StatefulWidget {
   const PageHistorique({super.key});
@@ -85,28 +88,10 @@ class _PageHistoriqueState extends State<PageHistorique> {
                       AsyncSnapshot<List<EnregistrementMatch>> snapshot,
                     ) {
                       if (snapshot.hasError) {
-                        return Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text('Impossible de lire la base de données'),
-                              SizedBox(height: 15),
-                              ElevatedButton(
-                                onPressed: () {
-                                  setState(() {
-                                    _futur = context
-                                        .read<MatchsProvider>()
-                                        .matchs;
-                                  });
-                                },
-                                child: Text('Réessayer'),
-                              ),
-                            ],
-                          ),
-                        );
+                        return EtatErreur(onReessayer: () => setState(() {}));
                       }
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return Center(child: CircularProgressIndicator());
+                        return EtatChargement();
                       }
 
                       final List<EnregistrementMatch> liste =
@@ -122,11 +107,17 @@ class _PageHistoriqueState extends State<PageHistorique> {
                           .toList();
 
                       if (filtres.isEmpty) {
-                        return Center(child: Text('Aucun match enregistré'));
+                        return EtatVide(
+                          message: 'Aucun match ne correspond à ta recherche',
+                          icone: Icons.search_off,
+                        );
                       }
 
                       if (liste.isEmpty) {
-                        return Center(child: Text('Aucun match enregistré'));
+                        return EtatVide(
+                          message: 'Aucun match enregistré',
+                          icone: Icons.history,
+                        );
                       }
 
                       return ListView.builder(
