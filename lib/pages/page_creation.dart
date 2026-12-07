@@ -21,6 +21,9 @@ class _PageCreationState extends State<PageCreation> {
     super.dispose();
   }
 
+  bool get _pret =>
+      _nom1.text.trim().isNotEmpty && _nom2.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,6 +44,20 @@ class _PageCreationState extends State<PageCreation> {
                   setState(() => _sport = sport);
                 }
               },
+            ),
+            SizedBox(height: 15),
+
+            TextField(
+              controller: _nom1,
+              decoration: InputDecoration(labelText: 'Equipe 1'),
+              onChanged: (_) => setState(() {}),
+            ),
+            SizedBox(height: 15),
+
+            TextField(
+              controller: _nom2,
+              decoration: InputDecoration(labelText: 'Equipe 2'),
+              onChanged: (_) => setState(() {}),
             ),
           ],
         ),
