@@ -58,4 +58,22 @@ class EnregistrementMatch {
       joueurs: joueurs,
     );
   }
+
+  EnregistrementMatch copyWith({
+    int? id,
+    List<Joueur>? joueurs,
+    Sport? sport,
+    int? scoreEquipe1,
+    int? scoreEquipe2,
+    DateTime? date,
+  }) {
+    return EnregistrementMatch(
+      id: id ?? this.id,
+      joueurs: joueurs ?? this.joueurs,
+      sport: sport ?? this.sport,
+      scoreEquipe1: scoreEquipe1 ?? this.scoreEquipe1,
+      scoreEquipe2: scoreEquipe2 ?? this.scoreEquipe2,
+      date: date ?? this.date,
+    );
+  }
 }
