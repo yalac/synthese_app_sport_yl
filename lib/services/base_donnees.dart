@@ -19,7 +19,6 @@ class BaseDonnees {
 
   Future<Database> _ouvrir() async {
     final String chemin = join(await getDatabasesPath(), 'app-sport.db');
-    print('Chemin bd : $chemin');
 
     return openDatabase(
       chemin,
