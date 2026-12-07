@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 import 'package:tp3_app_sport_yl/models/configuration_match.dart';
 import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
 import 'package:tp3_app_sport_yl/models/joueur.dart';
 import 'package:tp3_app_sport_yl/models/sport.dart';
 import 'package:tp3_app_sport_yl/pages/page_match.dart';
+import 'package:tp3_app_sport_yl/providers/matchs_provider.dart';
 
 class PageCreation extends StatefulWidget {
   const new({super.key});
@@ -37,10 +39,51 @@ class _PageCreationState extends State<PageCreation> {
       ],
     );
 
-    await Navigator.push<EnregistrementMatch>(
-      context,
-      MaterialPageRoute<EnregistrementMatch>(
-        builder: (context) => PageMatch(config: config),
+    final EnregistrementMatch? match =
+        await Navigator.push<EnregistrementMatch>(
+          context,
+          MaterialPageRoute<EnregistrementMatch>(
+            builder: (context) => PageMatch(config: config),
+          ),
+        );
+    if (match == null) {
+      return;
+    }
+    await _enregistrer(match);
+  }
+
+  Future<void> _enregistrer(EnregistrementMatch match) async {
+    final MatchsProvider provider = context.read<MatchsProvider>();
+    await provider.ajouter(match);
+    if (!mounted) {
+      return;
+    }
+
+    final List<EnregistrementMatch> liste = await provider.matchs;
+    if (!mounted) {
+      return;
+    }
+
+    int? id;
+    for (final EnregistrementMatch match in liste) {
+      if (match.id != null && (id != null || match.id! > id!)) {
+        id = match.id;
+      }
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Match enregistré : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
+        ),
+        action: SnackBarAction(
+          label: 'Annuler',
+          onPressed: () {
+            if (id != null) {
+              provider.supprimerUn(id);
+            }
+          },
+        ),
       ),
     );
   }
