@@ -7,8 +7,13 @@ class BaseDonnees {
   Database? _database;
 
   Future<Database> get database async {
-    _database ?? await _ouvrir();
-    return _database!;
+    final Database? existante = _database;
+    if (existante != null) {
+      return existante;
+    }
+    final Database ouverte = await _ouvrir();
+    _database = ouverte;
+    return ouverte;
   }
 
   Future<Database> _ouvrir() async {
