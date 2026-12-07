@@ -55,7 +55,7 @@ class BaseDonnees {
               match_id INTEGER NOT NULL,
               nom TEXT NOT NULL,
               equipe INTEGER NOT NULL,
-              FOREIGN KEY (match_id) REFERENCES matchs (id) on DELETE CASCADE
+              FOREIGN KEY (match_id) REFERENCES matchs (id) ON DELETE CASCADE
             )
           ''');
         }
@@ -130,11 +130,13 @@ class BaseDonnees {
 
   Future<void> supprimerUnMatch(int id) async {
     final Database db = await database;
+    await db.delete('joueurs', where: 'match_id = ?', whereArgs: [id]);
     await db.delete('matchs', where: 'id = ?', whereArgs: [id]);
   }
 
   Future<void> supprimerTousLesMatchs() async {
     final Database db = await database;
+    await db.delete('joueurs');
     await db.delete('matchs');
   }
 }

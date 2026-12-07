@@ -59,7 +59,13 @@ class _PageClassementState extends State<PageClassement> {
               final List<EnregistrementMatch> liste =
                   snapshot.data ?? <EnregistrementMatch>[];
 
-              final List<LigneClassement> lignes = calculerClassement(liste);
+              final List<LigneClassement> lignes = calculerClassement(
+                liste
+                    .where(
+                      (EnregistrementMatch match) => match.joueurs.isNotEmpty,
+                    )
+                    .toList(),
+              );
 
               if (lignes.isEmpty) {
                 return Center(child: Text('Aucun match jouer'));
