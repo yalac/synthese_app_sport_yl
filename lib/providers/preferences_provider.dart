@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tp3_app_sport_yl/locator.dart';
-import 'package:tp3_app_sport_yl/models/sport.dart';
-import 'package:tp3_app_sport_yl/services/service_preferences.dart';
+import 'package:synthese_app_sport_yl/locator.dart';
+import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/services/service_preferences.dart';
 
 class PreferencesProvider extends ChangeNotifier {
   final ServicePreferences _service = getIt<ServicePreferences>();

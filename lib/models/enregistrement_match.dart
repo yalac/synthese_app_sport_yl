@@ -1,5 +1,5 @@
-import 'package:tp3_app_sport_yl/models/joueur.dart';
-import 'package:tp3_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/models/joueur.dart';
+import 'package:synthese_app_sport_yl/models/sport.dart';
 
 class EnregistrementMatch {
   const EnregistrementMatch({

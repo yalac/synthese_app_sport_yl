@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:tp3_app_sport_yl/models/sport.dart';
-import 'package:tp3_app_sport_yl/providers/preferences_provider.dart';
+import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
 class PageParametres extends StatefulWidget {
   const PageParametres({super.key});

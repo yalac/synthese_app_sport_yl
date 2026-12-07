@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:tp3_app_sport_yl/models/configuration_match.dart';
-import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
-import 'package:tp3_app_sport_yl/widgets/equipe.dart';
+import 'package:synthese_app_sport_yl/models/configuration_match.dart';
+import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/widgets/equipe.dart';
 
 class PageMatch extends StatefulWidget {
   const PageMatch({super.key, required this.config});

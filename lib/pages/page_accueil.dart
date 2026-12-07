@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tp3_app_sport_yl/pages/page_classement.dart';
-import 'package:tp3_app_sport_yl/pages/page_creation.dart';
-import 'package:tp3_app_sport_yl/pages/page_historique.dart';
-import 'package:tp3_app_sport_yl/pages/page_parametres.dart';
+import 'package:synthese_app_sport_yl/pages/page_classement.dart';
+import 'package:synthese_app_sport_yl/pages/page_creation.dart';
+import 'package:synthese_app_sport_yl/pages/page_historique.dart';
+import 'package:synthese_app_sport_yl/pages/page_parametres.dart';
 
 class PageAccueil extends StatelessWidget {
   const PageAccueil({super.key});

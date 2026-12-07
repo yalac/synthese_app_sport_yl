@@ -1,6 +1,6 @@
 {
-    "name": "tp3_app_sport_yl",
-    "short_name": "tp3_app_sport_yl",
+    "name": "synthese_app_sport_yl",
+    "short_name": "synthese_app_sport_yl",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

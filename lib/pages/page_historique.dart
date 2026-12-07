@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
-import 'package:tp3_app_sport_yl/providers/matchs_provider.dart';
+import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 
 class PageHistorique extends StatefulWidget {
   const PageHistorique({super.key});

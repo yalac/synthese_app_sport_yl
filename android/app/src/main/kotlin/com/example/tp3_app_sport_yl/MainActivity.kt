@@ -1,4 +1,4 @@
-package com.example.tp3_app_sport_yl
+package com.example.synthese_app_sport_yl
 
 import io.flutter.embedding.android.FlutterActivity
 

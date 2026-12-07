@@ -1,4 +1,4 @@
-name: tp3_app_sport_yl
+name: synthese_app_sport_yl
 description: "App Sport - compteur de score muti-sports"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.

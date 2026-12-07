@@ -1,5 +1,5 @@
-import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
-import 'package:tp3_app_sport_yl/models/ligne_classement.dart';
+import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/models/ligne_classement.dart';
 
 List<LigneClassement> calculerClassement(List<EnregistrementMatch> matchs) {
   final Map<String, int> joue = {};

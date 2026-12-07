@@ -1,8 +1,8 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:tp3_app_sport_yl/models/enregistrement_match.dart';
-import 'package:tp3_app_sport_yl/models/joueur.dart';
-import 'package:tp3_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/models/joueur.dart';
+import 'package:synthese_app_sport_yl/models/sport.dart';
 
 class BaseDonnees {
   Database? _database;

@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tp3_app_sport_yl/services/service_preferences.dart';
+import 'package:synthese_app_sport_yl/services/service_preferences.dart';
 
 class PreferencesLocal implements ServicePreferences {
   static const String clePseudo = 'pseudo';
