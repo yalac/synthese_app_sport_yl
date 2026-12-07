@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tp3_app_sport_yl/pages/page_creation.dart';
+import 'package:tp3_app_sport_yl/pages/page_historique.dart';
 import 'package:tp3_app_sport_yl/pages/page_parametres.dart';
 
 class PageAccueil extends StatelessWidget {
@@ -28,6 +29,15 @@ class PageAccueil extends StatelessWidget {
               );
             },
             child: Text('Nouveau match'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => PageHistorique()),
+              );
+            },
+            child: Text('Historique'),
           ),
         ],
       ),
