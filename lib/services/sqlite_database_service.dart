@@ -5,7 +5,7 @@ import 'package:synthese_app_sport_yl/models/joueur.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/services/database_service.dart';
 
-class BaseDonnees implements DatabaseService {
+class SqliteDatabaseService implements DatabaseService {
   Database? _database;
 
   Future<Database> get database async {
