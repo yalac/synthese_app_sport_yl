@@ -1,5 +1,3 @@
-import 'dart:js_interop';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
@@ -64,7 +62,9 @@ class PageAccueil extends StatelessWidget {
               ? '1 match enregistré'
               : '${liste.length} match enregistrés',
         ),
-        subtitle: Text('Dernier : ${dernier.sport.nom} le ${dernier.date}'),
+        subtitle: Text(
+          'Dernier : ${dernier.sport.nom} le ${_date(dernier.date)}',
+        ),
       ),
     );
   }

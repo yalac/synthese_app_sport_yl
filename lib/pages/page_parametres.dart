@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
 class PageParametres extends StatefulWidget {
@@ -42,47 +43,92 @@ class _PageParametresState extends State<PageParametres> {
       ..showSnackBar(SnackBar(content: Text('Préférence enregistrées')));
   }
 
+  Future<void> _supprimerTous() async {
+    final bool? confirme = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Supprimer tous les match ?'),
+        content: Text(
+          'Cette action est définitive : l\'historique et le classement repartiront de zéro',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirme != true || !mounted) {
+      return;
+    }
+
+    final MatchsProvider provider = context.read<MatchsProvider>();
+    await provider.supprimerTous();
+    if (!mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('Match supprimés')));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Paramètres')),
-      body: Padding(
+      body: ListView(
         padding: EdgeInsets.all(15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              controller: _pseudo,
-              decoration: InputDecoration(
-                labelText: 'Pseudo',
-                border: OutlineInputBorder(),
-              ),
+        children: [
+          TextField(
+            controller: _pseudo,
+            decoration: InputDecoration(
+              labelText: 'Pseudo',
+              border: OutlineInputBorder(),
             ),
-            SizedBox(height: 15),
+          ),
+          SizedBox(height: 15),
 
-            DropdownButton<String>(
-              value: _sport,
-              isExpanded: true,
-              items: Sport.listTousSports
-                  .map(
-                    (Sport sport) => DropdownMenuItem<String>(
-                      value: sport.id,
-                      child: Text(sport.nom),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (String? valeur) {
-                if (valeur != null) {
-                  setState(() {
-                    _sport = valeur;
-                  });
-                }
-              },
-            ),
-            SizedBox(height: 25),
-            ElevatedButton(onPressed: _enregistrer, child: Text('Enregistrer')),
-          ],
-        ),
+          DropdownButton<String>(
+            value: _sport,
+            isExpanded: true,
+            items: Sport.listTousSports
+                .map(
+                  (Sport sport) => DropdownMenuItem<String>(
+                    value: sport.id,
+                    child: Text(sport.nom),
+                  ),
+                )
+                .toList(),
+            onChanged: (String? valeur) {
+              if (valeur != null) {
+                setState(() {
+                  _sport = valeur;
+                });
+              }
+            },
+          ),
+          SizedBox(height: 25),
+          ElevatedButton(onPressed: _enregistrer, child: Text('Enregistrer')),
+
+          Divider(height: 40),
+          Text(
+            'Zone dangereuse',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _supprimerTous,
+            icon: Icon(Icons.delete_forever_outlined),
+            label: Text('Supprimer tous les matchs'),
+          ),
+        ],
       ),
     );
   }
