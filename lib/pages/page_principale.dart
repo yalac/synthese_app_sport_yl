@@ -26,8 +26,8 @@ class _PagePrincipaleState extends State<PagePrincipale> {
         children: <Widget>[
           PageAccueil(onOnglet: _allerA),
           PageCreation(),
-          PageClassement(),
           PageHistorique(),
+          PageClassement(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
