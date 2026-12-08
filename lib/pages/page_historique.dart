@@ -15,20 +15,7 @@ class PageHistorique extends StatefulWidget {
 }
 
 class _PageHistoriqueState extends State<PageHistorique> {
-  late Future<List<EnregistrementMatch>> _futur;
   String _recherche = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _futur = context.read<MatchsProvider>().matchs;
-  }
-
-  String _date(DateTime date) {
-    final String jour = date.day.toString().padLeft(2, '0');
-    final String mois = date.month.toString().padLeft(2, '0');
-    return '$jour/$mois/${date.year}';
-  }
 
   Future<void> _supprimer(EnregistrementMatch match) async {
     final bool? ok = await showDialog(
@@ -60,13 +47,14 @@ class _PageHistoriqueState extends State<PageHistorique> {
       return;
     }
 
-    setState(() {
-      _futur = provider.matchs;
-    });
+    provider.charger();
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    final MatchsProvider provider = context.read<MatchsProvider>();
+
     return Scaffold(
       appBar: AppBar(title: Text('Historique')),
       body: Padding(
@@ -82,14 +70,19 @@ class _PageHistoriqueState extends State<PageHistorique> {
             ),
             Expanded(
               child: FutureBuilder<List<EnregistrementMatch>>(
-                future: _futur,
+                future: provider.matchs,
                 builder:
                     (
                       BuildContext context,
                       AsyncSnapshot<List<EnregistrementMatch>> snapshot,
                     ) {
                       if (snapshot.hasError) {
-                        return EtatErreur(onReessayer: () => setState(() {}));
+                        return EtatErreur(
+                          onReessayer: () {
+                            provider.charger();
+                            setState(() {});
+                          },
+                        );
                       }
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return EtatChargement();
