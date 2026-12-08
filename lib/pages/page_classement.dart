@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/ligne_classement.dart';
+import 'package:synthese_app_sport_yl/pages/page_joueur.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/utils/classement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
@@ -62,6 +63,7 @@ class _PageClassementState extends State<PageClassement> {
 
               return SingleChildScrollView(
                 child: DataTable(
+                  showCheckboxColumn: false,
                   columns: [
                     DataColumn(label: Text('#')),
                     DataColumn(label: Text('Joueur')),
@@ -73,6 +75,17 @@ class _PageClassementState extends State<PageClassement> {
                   rows: [
                     for (int i = 0; i < lignes.length; i++)
                       DataRow(
+                        onSelectChanged: (bool? selectionne) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (context) => PageJoueur(
+                                nom: lignes[i].nom,
+                                ligne: lignes[i],
+                              ),
+                            ),
+                          );
+                        },
                         cells: [
                           DataCell(Text('${i + 1}')),
                           DataCell(Text(lignes[i].nom)),
