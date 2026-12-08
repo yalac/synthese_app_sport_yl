@@ -3,6 +3,7 @@ import 'package:synthese_app_sport_yl/pages/page_accueil.dart';
 import 'package:synthese_app_sport_yl/pages/page_classement.dart';
 import 'package:synthese_app_sport_yl/pages/page_creation.dart';
 import 'package:synthese_app_sport_yl/pages/page_historique.dart';
+import 'package:synthese_app_sport_yl/pages/page_parametres.dart';
 
 class PagePrincipale extends StatefulWidget {
   const PagePrincipale({super.key});
@@ -28,6 +29,7 @@ class _PagePrincipaleState extends State<PagePrincipale> {
           PageCreation(),
           PageHistorique(),
           PageClassement(),
+          PageParametres(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -50,6 +52,10 @@ class _PagePrincipaleState extends State<PagePrincipale> {
           BottomNavigationBarItem(
             icon: Icon(Icons.emoji_events_outlined),
             label: 'Classement',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings_outlined),
+            label: 'Paramètres',
           ),
         ],
       ),
