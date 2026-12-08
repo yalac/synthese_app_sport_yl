@@ -13,15 +13,6 @@ class PageAccueil extends StatelessWidget {
       body: ListView(
         children: [
           ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => PageParametres()),
-              );
-            },
-            child: Text('Paramètres'),
-          ),
-          ElevatedButton(
             onPressed: () => onOnglet(1),
             child: Text('Nouveau match'),
           ),
