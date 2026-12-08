@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:synthese_app_sport_yl/pages/page_parametres.dart';
 
 class PageAccueil extends StatelessWidget {
   const PageAccueil({super.key, required this.onOnglet});
