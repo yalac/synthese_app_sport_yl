@@ -10,6 +10,11 @@ class MatchsProvider extends ChangeNotifier {
   Future<List<EnregistrementMatch>> get matchs =>
       _future ??= _baseDonnees.lireMatchs();
 
+  void charger() {
+    _future = null;
+    notifyListeners();
+  }
+
   Future<void> recharger() async {
     _future = _baseDonnees.lireMatchs();
     notifyListeners();
