@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
+import 'package:synthese_app_sport_yl/widgets/carte_match.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
@@ -122,19 +123,11 @@ class _PageHistoriqueState extends State<PageHistorique> {
 
                       return ListView.builder(
                         itemCount: liste.length,
-                        itemBuilder: (BuildContext context, int i) {
-                          final EnregistrementMatch match = liste[i];
-                          return Card(
-                            child: ListTile(
-                              title: Text(
-                                '${match.sport.nom} : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
-                              ),
-                              subtitle: Text(_date(match.date)),
-                              trailing: IconButton(
-                                icon: Icon(Icons.delete),
-                                onPressed: () => _supprimer(match),
-                              ),
-                            ),
+                        itemBuilder: (context, index) {
+                          final match = filtres[index];
+                          return CarteMatch(
+                            match: match,
+                            onSupprimer: () => _supprimer(match),
                           );
                         },
                       );
