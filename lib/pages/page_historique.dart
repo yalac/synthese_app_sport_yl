@@ -101,6 +101,12 @@ class _PageHistoriqueState extends State<PageHistorique> {
                           )
                           .toList();
 
+                      final List<EnregistrementMatch> filtresTries =
+                          List<EnregistrementMatch>.of(filtres)..sort(
+                            (EnregistrementMatch a, EnregistrementMatch b) =>
+                                b.date.compareTo(a.date),
+                          );
+
                       if (liste.isEmpty) {
                         return EtatVide(
                           message: 'Aucun match enregistré',
@@ -116,9 +122,9 @@ class _PageHistoriqueState extends State<PageHistorique> {
                       }
 
                       return ListView.builder(
-                        itemCount: filtres.length,
+                        itemCount: filtresTries.length,
                         itemBuilder: (context, index) {
-                          final match = filtres[index];
+                          final match = filtresTries[index];
                           return CarteMatch(
                             match: match,
                             onSupprimer: () => _supprimer(match),
