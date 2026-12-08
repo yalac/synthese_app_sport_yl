@@ -53,20 +53,26 @@ class _PageCreationState extends State<PageCreation> {
 
   Future<void> _enregistrer(EnregistrementMatch match) async {
     final MatchsProvider provider = context.read<MatchsProvider>();
+    final List<EnregistrementMatch> avant = await provider.matchs;
+    final Set<int> idsConnus = <int>{
+      for (final EnregistrementMatch enregistre in avant)
+        if (enregistre.id != null) enregistre.id!,
+    };
+
     await provider.ajouter(match);
     if (!mounted) {
       return;
     }
 
-    final List<EnregistrementMatch> liste = await provider.matchs;
+    final List<EnregistrementMatch> apres = await provider.matchs;
     if (!mounted) {
       return;
     }
 
     int? id;
-    for (final EnregistrementMatch match in liste) {
-      if (match.id != null && (id != null || match.id! > id!)) {
-        id = match.id;
+    for (final EnregistrementMatch enregistre in apres) {
+      if (enregistre.id != null && !idsConnus.contains(enregistre.id)) {
+        id = enregistre.id;
       }
     }
 
