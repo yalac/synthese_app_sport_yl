@@ -3,10 +3,16 @@ import 'package:flutter/widgets.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 
 class CarteMatch extends StatelessWidget {
-  const CarteMatch({super.key, required this.match, required this.onSupprimer});
+  const CarteMatch({
+    super.key,
+    required this.match,
+    this.onSupprimer,
+    this.onOuvrir,
+  });
 
   final EnregistrementMatch match;
   final VoidCallback? onSupprimer;
+  final VoidCallback? onOuvrir;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +24,7 @@ class CarteMatch extends StatelessWidget {
     return Card(
       margin: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
       child: ListTile(
+        onTap: onOuvrir,
         title: Text(
           '${match.nomEquipe(1)} ${match.scoreEquipe1} - '
           '${match.scoreEquipe2} ${match.nomEquipe(2)}',
