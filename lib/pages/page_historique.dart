@@ -100,17 +100,17 @@ class _PageHistoriqueState extends State<PageHistorique> {
                           )
                           .toList();
 
-                      if (filtres.isEmpty) {
-                        return EtatVide(
-                          message: 'Aucun match ne correspond à ta recherche',
-                          icone: Icons.search_off,
-                        );
-                      }
-
                       if (liste.isEmpty) {
                         return EtatVide(
                           message: 'Aucun match enregistré',
                           icone: Icons.history,
+                        );
+                      }
+
+                      if (filtres.isEmpty) {
+                        return EtatVide(
+                          message: 'Aucun match ne correspond à ta recherche',
+                          icone: Icons.search_off,
                         );
                       }
 
