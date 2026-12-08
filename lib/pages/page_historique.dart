@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/pages/page_detail_match.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/widgets/carte_match.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
@@ -121,6 +122,15 @@ class _PageHistoriqueState extends State<PageHistorique> {
                           return CarteMatch(
                             match: match,
                             onSupprimer: () => _supprimer(match),
+                            onOuvrir: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      PageDetailMatch(match: match),
+                                ),
+                              );
+                            },
                           );
                         },
                       );
