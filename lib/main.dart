@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 import 'package:synthese_app_sport_yl/locator.dart';
-import 'package:synthese_app_sport_yl/pages/page_accueil.dart';
+import 'package:synthese_app_sport_yl/pages/page_principale.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
@@ -29,7 +29,7 @@ class MySportApp extends StatelessWidget {
       create: (_) => PreferencesProvider(),
       child: ChangeNotifierProvider(
         create: (_) => MatchsProvider(),
-        child: MaterialApp(home: PageAccueil()),
+        child: MaterialApp(home: PagePrincipale()),
       ),
     );
   }
