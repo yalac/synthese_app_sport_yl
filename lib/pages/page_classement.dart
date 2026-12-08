@@ -16,27 +16,26 @@ class PageClassement extends StatefulWidget {
 }
 
 class _PageClassementState extends State<PageClassement> {
-  late Future<List<EnregistrementMatch>> _futur;
-
-  @override
-  void initState() {
-    super.initState();
-    _futur = context.read<MatchsProvider>().matchs;
-  }
-
   @override
   Widget build(BuildContext context) {
+    final MatchsProvider provider = context.read<MatchsProvider>();
+
     return Scaffold(
       appBar: AppBar(title: Text('Classement')),
       body: FutureBuilder(
-        future: _futur,
+        future: provider.matchs,
         builder:
             (
               BuildContext context,
               AsyncSnapshot<List<EnregistrementMatch>> snapshot,
             ) {
               if (snapshot.hasError) {
-                return EtatErreur(onReessayer: () => setState(() {}));
+                return EtatErreur(
+                  onReessayer: () {
+                    provider.charger();
+                    setState(() {});
+                  },
+                );
               }
 
               if (snapshot.connectionState == ConnectionState.waiting) {
