@@ -14,21 +14,26 @@ class PagePrincipale extends StatefulWidget {
 class _PagePrincipaleState extends State<PagePrincipale> {
   int _index = 0;
 
-  static List<Widget> _pages = <Widget>[
-    PageAccueil(),
-    PageCreation(),
-    PageClassement(),
-    PageHistorique(),
-  ];
+  void _allerA(int index) {
+    setState(() => _index = index);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _index, children: _pages),
+      body: IndexedStack(
+        index: _index,
+        children: <Widget>[
+          PageAccueil(onOnglet: _allerA),
+          PageCreation(),
+          PageClassement(),
+          PageHistorique(),
+        ],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         type: BottomNavigationBarType.fixed,
-        onTap: (int valeur) => setState(() => _index = valeur),
+        onTap: _allerA,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),

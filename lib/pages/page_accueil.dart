@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:synthese_app_sport_yl/pages/page_classement.dart';
-import 'package:synthese_app_sport_yl/pages/page_creation.dart';
-import 'package:synthese_app_sport_yl/pages/page_historique.dart';
 import 'package:synthese_app_sport_yl/pages/page_parametres.dart';
 
 class PageAccueil extends StatelessWidget {
-  const PageAccueil({super.key});
+  const PageAccueil({super.key, required this.onOnglet});
+
+  final ValueChanged<int> onOnglet;
 
   @override
   Widget build(BuildContext context) {
@@ -23,30 +22,15 @@ class PageAccueil extends StatelessWidget {
             child: Text('Paramètres'),
           ),
           ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => PageCreation()),
-              );
-            },
+            onPressed: () => onOnglet(1),
             child: Text('Nouveau match'),
           ),
           ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => PageHistorique()),
-              );
-            },
+            onPressed: () => onOnglet(2),
             child: Text('Historique'),
           ),
           ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => PageClassement()),
-              );
-            },
+            onPressed: () => onOnglet(3),
             child: Text('Classement'),
           ),
         ],
