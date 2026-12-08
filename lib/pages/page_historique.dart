@@ -115,7 +115,7 @@ class _PageHistoriqueState extends State<PageHistorique> {
                       }
 
                       return ListView.builder(
-                        itemCount: liste.length,
+                        itemCount: filtres.length,
                         itemBuilder: (context, index) {
                           final match = filtres[index];
                           return CarteMatch(
