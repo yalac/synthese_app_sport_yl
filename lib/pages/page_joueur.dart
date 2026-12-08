@@ -21,6 +21,15 @@ class PageJoueur extends StatefulWidget {
 }
 
 class _PageJoueurState extends State<PageJoueur> {
+  bool _aGagne(EnregistrementMatch match) {
+    for (final Joueur joueur in match.joueurs) {
+      if (joueur.nom == widget.nom) {
+        return (joueur.equipe == 1) == match.equipeUneGagne;
+      }
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
@@ -58,6 +67,17 @@ class _PageJoueurState extends State<PageJoueur> {
                   )
                   .toList();
 
+              final List<EnregistrementMatch> recents =
+                  List<EnregistrementMatch>.of(sesMatch)..sort(
+                    (EnregistrementMatch a, EnregistrementMatch b) =>
+                        b.date.compareTo(a.date),
+                  );
+
+              final List<bool> forme = <bool>[
+                for (final EnregistrementMatch match in recents.take(5))
+                  _aGagne(match),
+              ];
+
               return ListView(
                 children: [
                   Card(
@@ -82,6 +102,38 @@ class _PageJoueurState extends State<PageJoueur> {
                       ),
                     ),
                   ),
+
+                  if (forme.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(15, 0, 15, 10),
+                      child: Row(
+                        children: [
+                          Text('Forme récente : '),
+
+                          for (final bool gagne in forme)
+                            Padding(
+                              padding: EdgeInsets.only(right: 5),
+                              child: CircleAvatar(
+                                radius: 15,
+                                backgroundColor: gagne
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Theme.of(context).colorScheme.error,
+                                child: Text(
+                                  gagne ? 'V' : 'D',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    color: gagne
+                                        ? Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary
+                                        : Theme.of(context).colorScheme.onError,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
 
                   if (sesMatch.isEmpty)
                     EtatVide(
