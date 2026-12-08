@@ -38,7 +38,8 @@ class _PageParametresState extends State<PageParametres> {
     }
 
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Préférence enregistrées')));
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('Préférence enregistrées')));
   }
 
   @override
