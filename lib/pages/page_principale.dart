@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/pages/page_accueil.dart';
 import 'package:synthese_app_sport_yl/pages/page_classement.dart';
 import 'package:synthese_app_sport_yl/pages/page_creation.dart';
