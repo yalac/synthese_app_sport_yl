@@ -84,20 +84,26 @@ class _PageMatchState extends State<PageMatch> {
               moins: () => _ajouter(1, -1),
             ),
             SizedBox(height: 25),
+
             Equipe(
               nom: widget.config.nomEquipe(2),
               score: _points2,
               plus: () => _ajouter(2, 1),
               moins: () => _ajouter(2, -1),
             ),
+            SizedBox(height: 15),
+
+            Text('Sets : $_sets1 - $_sets2'),
+            if (_sets.isNotEmpty)
+              Text(_sets.map((ScoreSet set) => set.afficher).join(', ')),
           ],
         ),
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.all(15),
         child: ElevatedButton(
-          onPressed: _points1 == _points2 ? null : _terminer,
-          child: Text('Terminer'),
+          onPressed: _points1 == _points2 ? null : _validerSet,
+          child: Text('Valider le set'),
         ),
       ),
     );
