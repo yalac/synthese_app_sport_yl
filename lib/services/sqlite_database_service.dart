@@ -77,6 +77,11 @@ class SqliteDatabaseService implements DatabaseService {
         if (ancienne < 4) {
           await db.execute('ALTER TABLE matchs ADD COLUMN sets TEXT');
         }
+        if (ancienne < 5) {
+          await db.execute(
+            'ALTER TABLE matchs ADD COLUMN duree INTEGER NOT NULL DEFAULT 0',
+          );
+        }
       },
     );
   }
