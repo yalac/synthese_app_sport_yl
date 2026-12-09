@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/models/configuration_match.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/models/score_set.dart';
 import 'package:synthese_app_sport_yl/widgets/equipe.dart';
 
 class PageMatch extends StatefulWidget {
@@ -12,24 +13,32 @@ class PageMatch extends StatefulWidget {
 }
 
 class _PageMatchState extends State<PageMatch> {
-  int _score1 = 0;
-  int _score2 = 0;
+  int _points1 = 0;
+  int _points2 = 0;
+  final List<ScoreSet> _sets = <ScoreSet>[];
+
+  int get _sets1 => _sets.where((ScoreSet set) => set.equipeUneGagnante).length;
+  int get _sets2 => _sets.length - _sets1;
+  bool get _fini =>
+      _sets1 >= widget.config.sport.setsPourGagner ||
+      _sets2 >= widget.config.sport.setsPourGagner;
 
   void _terminer() {
     Navigator.pop(
       context,
       EnregistrementMatch(
         sport: widget.config.sport,
-        scoreEquipe1: _score1,
-        scoreEquipe2: _score2,
+        scoreEquipe1: _sets1,
+        scoreEquipe2: _sets2,
         date: DateTime.now(),
         joueurs: widget.config.joueurs,
+        sets: _sets,
       ),
     );
   }
 
   void _ajouter(int equipe, int points) {
-    final int nouveau = (equipe == 1 ? _score1 : _score2) + points;
+    final int nouveau = (equipe == 1 ? _points1 : _points2) + points;
 
     if (nouveau < 0) {
       return;
@@ -37,9 +46,9 @@ class _PageMatchState extends State<PageMatch> {
 
     setState(() {
       if (equipe == 1) {
-        _score1 = nouveau;
+        _points1 = nouveau;
       } else {
-        _score2 = nouveau;
+        _points2 = nouveau;
       }
     });
   }
@@ -54,14 +63,14 @@ class _PageMatchState extends State<PageMatch> {
           children: [
             Equipe(
               nom: widget.config.nomEquipe(1),
-              score: _score1,
+              score: _points1,
               plus: () => _ajouter(1, 1),
               moins: () => _ajouter(1, -1),
             ),
             SizedBox(height: 25),
             Equipe(
               nom: widget.config.nomEquipe(2),
-              score: _score2,
+              score: _points2,
               plus: () => _ajouter(2, 1),
               moins: () => _ajouter(2, -1),
             ),
@@ -71,7 +80,7 @@ class _PageMatchState extends State<PageMatch> {
       bottomNavigationBar: Padding(
         padding: EdgeInsets.all(15),
         child: ElevatedButton(
-          onPressed: _score1 == _score2 ? null : _terminer,
+          onPressed: _points1 == _points2 ? null : _terminer,
           child: Text('Terminer'),
         ),
       ),
