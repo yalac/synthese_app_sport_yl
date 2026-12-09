@@ -5,7 +5,7 @@ import 'package:synthese_app_sport_yl/services/database_service.dart';
 class JoueursProvider extends ChangeNotifier {
   final DatabaseService _baseDonnees = getIt<DatabaseService>();
   Future<List<String>>? _future;
-  Future<List<String>>? get joueurs => _future ??= _baseDonnees.lireJoueurs();
+  Future<List<String>> get joueurs => _future ??= _baseDonnees.lireJoueurs();
 
   Future<void> ajouter(String nom) async {
     await _baseDonnees.ajouterJoueur(nom);

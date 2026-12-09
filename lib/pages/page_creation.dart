@@ -7,6 +7,7 @@ import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/pages/page_match.dart';
 import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
+import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
 class PageCreation extends StatefulWidget {
   const PageCreation({super.key});
@@ -20,7 +21,28 @@ class _PageCreationState extends State<PageCreation> {
   String? _equipe2;
   Sport _sport = Sport.listTousSports.first;
 
+  List<String> _noms = <String>[];
+
+  @override
+  void initState() {
+    super.initState();
+    _chargerJoueurs();
+  }
+
   bool get _pret => _equipe1 != null && _equipe2 != null;
+
+  Future<void> _chargerJoueurs() async {
+    final JoueursProvider joueurs = context.read<JoueursProvider>();
+    final String pseudo = context.read<PreferencesProvider>().pseudo.trim();
+    final List<String> noms = await joueurs.joueurs;
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _noms = <String>{...noms, if (pseudo.isEmpty) pseudo}.toList()..sort();
+      _equipe1 ??= pseudo.isEmpty ? null : pseudo;
+    });
+  }
 
   Future<void> _demarrer() async {
     final ConfigurationMatch config = ConfigurationMatch(
