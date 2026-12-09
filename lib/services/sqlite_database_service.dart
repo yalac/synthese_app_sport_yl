@@ -22,7 +22,7 @@ class SqliteDatabaseService implements DatabaseService {
 
     return openDatabase(
       chemin,
-      version: 3,
+      version: 4,
       onConfigure: (Database db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
@@ -34,6 +34,7 @@ class SqliteDatabaseService implements DatabaseService {
             score1 INTEGER NOT NULL,
             score2 INTEGER NOT NULL,
             date TEXT NOT NULL
+            sets TEXT
           )
         ''');
         await db.execute('''
@@ -71,6 +72,9 @@ class SqliteDatabaseService implements DatabaseService {
               nom TEXT NOT NULL UNIQUE
             )
             ''');
+        }
+        if (ancienne < 4) {
+          await db.execute('ALTER TABLE matchs ADD COLUMN sets TEXT');
         }
       },
     );
