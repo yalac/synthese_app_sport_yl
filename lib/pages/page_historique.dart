@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/pages/page_detail_match.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
+import 'package:synthese_app_sport_yl/utils/recherche.dart';
 import 'package:synthese_app_sport_yl/widgets/carte_match.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
@@ -92,12 +93,11 @@ class _PageHistoriqueState extends State<PageHistorique> {
                       final List<EnregistrementMatch> liste =
                           snapshot.data ?? <EnregistrementMatch>[];
 
-                      final String recherche = _recherche.trim().toLowerCase();
+                      final String recherche = normaliser(_recherche);
                       final List<EnregistrementMatch> filtres = liste
                           .where(
-                            (EnregistrementMatch match) => match.sport.nom
-                                .toLowerCase()
-                                .contains(recherche),
+                            (EnregistrementMatch match) =>
+                                normaliser(match.sport.nom).contains(recherche),
                           )
                           .toList();
 
