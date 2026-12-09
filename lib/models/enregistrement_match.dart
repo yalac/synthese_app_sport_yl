@@ -1,10 +1,12 @@
 import 'package:synthese_app_sport_yl/models/joueur.dart';
+import 'package:synthese_app_sport_yl/models/score_set.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
 
 class EnregistrementMatch {
   const EnregistrementMatch({
     this.id,
     this.joueurs = const [],
+    this.sets = const [],
     required this.sport,
     required this.scoreEquipe1,
     required this.scoreEquipe2,
@@ -13,6 +15,7 @@ class EnregistrementMatch {
 
   final int? id;
   final List<Joueur> joueurs;
+  final List<ScoreSet> sets;
   final Sport sport;
   final int scoreEquipe1;
   final int scoreEquipe2;
@@ -20,6 +23,8 @@ class EnregistrementMatch {
 
   bool get equipeUneGagne => scoreEquipe1 > scoreEquipe2;
   String get scoreAfficher => '$scoreEquipe1 - $scoreEquipe2';
+  String get setsAfficher =>
+      sets.map((ScoreSet set) => set.afficher).join(', ');
 
   String nomEquipe(int equipe) {
     final List<String> noms = joueurs
@@ -36,6 +41,7 @@ class EnregistrementMatch {
       'score1': scoreEquipe1,
       'score2': scoreEquipe2,
       'date': date.toIso8601String(),
+      'sets': ScoreSet.encoder(sets),
     };
   }
 
@@ -56,12 +62,14 @@ class EnregistrementMatch {
       scoreEquipe2: map['score2'] as int,
       date: DateTime.parse(map['date'] as String),
       joueurs: joueurs,
+      sets: ScoreSet.decoder(map['sets'] as String?),
     );
   }
 
   EnregistrementMatch copyWith({
     int? id,
     List<Joueur>? joueurs,
+    List<ScoreSet>? sets,
     Sport? sport,
     int? scoreEquipe1,
     int? scoreEquipe2,
@@ -70,6 +78,7 @@ class EnregistrementMatch {
     return EnregistrementMatch(
       id: id ?? this.id,
       joueurs: joueurs ?? this.joueurs,
+      sets: sets ?? this.sets,
       sport: sport ?? this.sport,
       scoreEquipe1: scoreEquipe1 ?? this.scoreEquipe1,
       scoreEquipe2: scoreEquipe2 ?? this.scoreEquipe2,
