@@ -4,6 +4,7 @@ import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/pages/page_detail_match.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/utils/recherche.dart';
+import 'package:synthese_app_sport_yl/utils/tri.dart';
 import 'package:synthese_app_sport_yl/widgets/carte_match.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
@@ -18,6 +19,7 @@ class PageHistorique extends StatefulWidget {
 
 class _PageHistoriqueState extends State<PageHistorique> {
   String _recherche = '';
+  TriHistorique _tri = TriHistorique.date;
 
   Future<void> _supprimer(EnregistrementMatch match) async {
     final bool? ok = await showDialog(
@@ -70,6 +72,28 @@ class _PageHistoriqueState extends State<PageHistorique> {
                 setState(() => _recherche = valeur);
               },
             ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text('Trier par :'),
+                DropdownButton<TriHistorique>(
+                  value: _tri,
+                  items: <DropdownMenuItem<TriHistorique>>[
+                    DropdownMenuItem<TriHistorique>(
+                      value: TriHistorique.date,
+                      child: Text('Date'),
+                    ),
+                    DropdownMenuItem<TriHistorique>(
+                      value: TriHistorique.score,
+                      child: Text('Score'),
+                    ),
+                  ],
+                  onChanged: (TriHistorique? valeur) {
+                    setState(() => _tri = valeur ?? TriHistorique.date);
+                  },
+                ),
+              ],
+            ),
             Expanded(
               child: FutureBuilder<List<EnregistrementMatch>>(
                 future: provider.matchs,
@@ -102,10 +126,7 @@ class _PageHistoriqueState extends State<PageHistorique> {
                           .toList();
 
                       final List<EnregistrementMatch> filtresTries =
-                          List<EnregistrementMatch>.of(filtres)..sort(
-                            (EnregistrementMatch a, EnregistrementMatch b) =>
-                                b.date.compareTo(a.date),
-                          );
+                          trierMatchs(filtres, _tri);
 
                       if (liste.isEmpty) {
                         return EtatVide(
