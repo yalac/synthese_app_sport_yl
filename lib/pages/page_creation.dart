@@ -41,7 +41,7 @@ class _PageCreationState extends State<PageCreation> {
       return;
     }
     setState(() {
-      _noms = <String>{...noms, if (pseudo.isEmpty) pseudo}.toList()..sort();
+      _noms = <String>{...noms, if (pseudo.isNotEmpty) pseudo}.toList()..sort();
       _equipe1 ??= pseudo.isEmpty ? null : pseudo;
     });
   }
@@ -60,7 +60,7 @@ class _PageCreationState extends State<PageCreation> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Anuuler'),
+            child: Text('Annuler'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, controleur.text.trim()),
@@ -209,6 +209,12 @@ class _PageCreationState extends State<PageCreation> {
               onPressed: _nouveauJoueur,
               icon: Icon(Icons.person_add_alt_outlined),
               label: Text('Nouveau joueur'),
+            ),
+            SizedBox(height: 25),
+
+            ElevatedButton(
+              onPressed: _pret ? _demarrer : null,
+              child: Text('Démarrer'),
             ),
           ],
         ),
