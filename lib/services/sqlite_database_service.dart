@@ -22,7 +22,7 @@ class SqliteDatabaseService implements DatabaseService {
 
     return openDatabase(
       chemin,
-      version: 4,
+      version: 5,
       onConfigure: (Database db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
@@ -31,6 +31,7 @@ class SqliteDatabaseService implements DatabaseService {
           CREATE TABLE matchs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             sport TEXT NOT NULL,
+            duree INTEGER NOT NULL DEFAULT 0,
             score1 INTEGER NOT NULL,
             score2 INTEGER NOT NULL,
             date TEXT NOT NULL
