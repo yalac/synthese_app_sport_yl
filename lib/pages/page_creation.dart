@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/configuration_match.dart';
@@ -41,6 +43,49 @@ class _PageCreationState extends State<PageCreation> {
     setState(() {
       _noms = <String>{...noms, if (pseudo.isEmpty) pseudo}.toList()..sort();
       _equipe1 ??= pseudo.isEmpty ? null : pseudo;
+    });
+  }
+
+  Future<void> _nouveauJoueur() async {
+    final TextEditingController controleur = TextEditingController();
+    final String? nom = await showDialog<String>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Nouveau joueur'),
+        content: TextField(
+          controller: controleur,
+          autofocus: true,
+          decoration: InputDecoration(labelText: 'Nom'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Anuuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, controleur.text.trim()),
+            child: Text('Ajouter'),
+          ),
+        ],
+      ),
+    );
+    controleur.dispose();
+    if (nom == null || nom.isEmpty || !mounted) {
+      return;
+    }
+
+    final JoueursProvider joueurs = context.read<JoueursProvider>();
+    await joueurs.ajouter(nom);
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _noms = <String>{..._noms, nom}.toList()..sort();
+      if (_equipe1 == null) {
+        _equipe1 = nom;
+      } else if (_equipe2 == null) {
+        _equipe2 = nom;
+      }
     });
   }
 
