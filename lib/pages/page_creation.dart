@@ -183,25 +183,32 @@ class _PageCreationState extends State<PageCreation> {
             ),
             SizedBox(height: 15),
 
-            TextField(
+            DropdownButtonFormField<String>(
+              initialValue: _equipe1,
               decoration: InputDecoration(labelText: 'Equipe 1'),
-              onChanged: (String valeur) => setState(() {
-                _equipe1 = valeur.trim().isEmpty ? null : valeur.trim();
-              }),
+              items: [
+                for (final String nom in _noms)
+                  DropdownMenuItem<String>(value: nom, child: Text(nom)),
+              ],
+              onChanged: (String? nom) => setState(() => _equipe1 = nom),
             ),
             SizedBox(height: 15),
 
-            TextField(
+            DropdownButtonFormField<String>(
+              initialValue: _equipe2,
               decoration: InputDecoration(labelText: 'Equipe 2'),
-              onChanged: (String valeur) => setState(() {
-                _equipe2 = valeur.trim().isEmpty ? null : valeur.trim();
-              }),
+              items: [
+                for (final String nom in _noms)
+                  DropdownMenuItem<String>(value: nom, child: Text(nom)),
+              ],
+              onChanged: (String? nom) => setState(() => _equipe2 = nom),
             ),
-            SizedBox(height: 25),
+            SizedBox(height: 15),
 
-            ElevatedButton(
-              onPressed: _pret ? _demarrer : null,
-              child: Text('Démarrer'),
+            TextButton.icon(
+              onPressed: _nouveauJoueur,
+              icon: Icon(Icons.person_add_alt_outlined),
+              label: Text('Nouveau joueur'),
             ),
           ],
         ),
