@@ -126,6 +126,26 @@ class SqliteDatabaseService implements DatabaseService {
   }
 
   @override
+  Future<void> ajouterJoueur(String nom) async {
+    final Database db = await database;
+    await db.insert('joueurs_catalogue', {
+      'nom': nom,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
+  }
+
+  @override
+  Future<List<String>> lireJoueurs() async {
+    final Database db = await database;
+    final List<Map<String, Object?>> lignes = await db.query(
+      'joueurs_catalogue',
+      orderBy: 'nom ASC',
+    );
+    return [
+      for (final Map<String, Object?> ligne in lignes) ligne['nom'] as String,
+    ];
+  }
+
+  @override
   Future<void> supprimerUnMatch(int id) async {
     final Database db = await database;
     await db.delete('joueurs', where: 'match_id = ?', whereArgs: [id]);
