@@ -32,6 +32,7 @@ class PageDetailMatch extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           SizedBox(height: 10),
+          if (match.sets.isNotEmpty) Text('Sets : ${match.setsAfficher}'),
           Text('$vainqueur remporte le match'),
           Divider(height: 25),
 
