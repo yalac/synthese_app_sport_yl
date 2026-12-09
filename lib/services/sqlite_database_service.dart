@@ -22,7 +22,7 @@ class SqliteDatabaseService implements DatabaseService {
 
     return openDatabase(
       chemin,
-      version: 2,
+      version: 3,
       onConfigure: (Database db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
@@ -45,6 +45,12 @@ class SqliteDatabaseService implements DatabaseService {
             FOREIGN KEY (match_id) REFERENCES matchs (id) ON DELETE CASCADE
           )
         ''');
+        await db.execute('''
+          CREATE TABLE joueurs_catalogue (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nom TEXT NOT NULL UNIQUE
+          )
+          ''');
       },
       onUpgrade: (Database db, int ancienne, int nouvelle) async {
         if (ancienne < 2) {
@@ -57,6 +63,14 @@ class SqliteDatabaseService implements DatabaseService {
               FOREIGN KEY (match_id) REFERENCES matchs (id) ON DELETE CASCADE
             )
           ''');
+        }
+        if (ancienne < 3) {
+          await db.execute('''
+            CREATE TABLE  joueurs_catalogue (
+              id INTEGER  PRIMARY KEY AUTOINCREMENT,
+              nom TEXT NOT NULL UNIQUE
+            )
+            ''');
         }
       },
     );
