@@ -5,6 +5,7 @@ import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/joueur.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/pages/page_match.dart';
+import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 
 class PageCreation extends StatefulWidget {
@@ -15,28 +16,27 @@ class PageCreation extends StatefulWidget {
 }
 
 class _PageCreationState extends State<PageCreation> {
-  final TextEditingController _nom1 = TextEditingController();
-  final TextEditingController _nom2 = TextEditingController();
+  String? _equipe1;
+  String? _equipe2;
   Sport _sport = Sport.listTousSports.first;
 
-  @override
-  void dispose() {
-    _nom1.dispose();
-    _nom2.dispose();
-    super.dispose();
-  }
-
-  bool get _pret =>
-      _nom1.text.trim().isNotEmpty && _nom2.text.trim().isNotEmpty;
+  bool get _pret => _equipe1 != null && _equipe2 != null;
 
   Future<void> _demarrer() async {
     final ConfigurationMatch config = ConfigurationMatch(
       sport: _sport,
       joueurs: [
-        Joueur(nom: _nom1.text.trim(), equipe: 1),
-        Joueur(nom: _nom2.text.trim(), equipe: 2),
+        Joueur(nom: _equipe1!, equipe: 1),
+        Joueur(nom: _equipe2!, equipe: 2),
       ],
     );
+
+    final JoueursProvider joueurs = context.read<JoueursProvider>();
+    await joueurs.ajouter(_equipe1!);
+    await joueurs.ajouter(_equipe2!);
+    if (!mounted) {
+      return;
+    }
 
     final EnregistrementMatch? match =
         await Navigator.push<EnregistrementMatch>(
@@ -117,16 +117,18 @@ class _PageCreationState extends State<PageCreation> {
             SizedBox(height: 15),
 
             TextField(
-              controller: _nom1,
               decoration: InputDecoration(labelText: 'Equipe 1'),
-              onChanged: (_) => setState(() {}),
+              onChanged: (String valeur) => setState(() {
+                _equipe1 = valeur.trim().isEmpty ? null : valeur.trim();
+              }),
             ),
             SizedBox(height: 15),
 
             TextField(
-              controller: _nom2,
               decoration: InputDecoration(labelText: 'Equipe 2'),
-              onChanged: (_) => setState(() {}),
+              onChanged: (String valeur) => setState(() {
+                _equipe2 = valeur.trim().isEmpty ? null : valeur.trim();
+              }),
             ),
             SizedBox(height: 25),
 
