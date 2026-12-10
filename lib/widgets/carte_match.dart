@@ -28,7 +28,20 @@ class CarteMatch extends StatelessWidget {
           '${match.nomEquipe(1)} ${match.scoreEquipe1} - '
           '${match.scoreEquipe2} ${match.nomEquipe(2)}',
         ),
-        subtitle: Text('${match.sport.nom} - $dateText'),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('${match.sport.nom} - $dateText'),
+            if (match.commentaire.isNotEmpty)
+              Text(
+                match.commentaire,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+          ],
+        ),
         trailing: onSupprimer == null
             ? null
             : IconButton(
