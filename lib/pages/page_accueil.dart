@@ -97,6 +97,10 @@ class PageAccueil extends StatelessWidget {
                     onPressed: () => onOnglet(3),
                     child: Text('Classement'),
                   ),
+                  ElevatedButton(
+                    onPressed: () => onOnglet(4),
+                    child: Text('Joueurs'),
+                  ),
                 ],
               );
             },
