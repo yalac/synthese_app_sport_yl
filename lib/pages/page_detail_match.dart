@@ -56,6 +56,13 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
               setState(() => _match = nouveau);
             },
           ),
+
+          BoutonModifierScore(
+            match: match,
+            onModifie: (EnregistrementMatch nouveau) {
+              setState(() => _match = nouveau);
+            },
+          ),
           Divider(height: 25),
 
           ChampCommentaire(match: widget.match),
