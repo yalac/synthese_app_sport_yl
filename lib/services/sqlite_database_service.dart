@@ -85,8 +85,7 @@ class SqliteDatabaseService implements DatabaseService {
         }
         if (ancienne < 6) {
           await db.execute(
-            'ALTER TABLE matchs ADD COLUMN commentaire TEXT NOT NULL DEFAULT '
-            '',
+            "ALTER TABLE matchs ADD COLUMN commentaire TEXT NOT NULL DEFAULT ''",
           );
         }
       },
