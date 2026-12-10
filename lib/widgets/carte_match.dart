@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/utils/format.dart';
 
 class CarteMatch extends StatelessWidget {
   const CarteMatch({
@@ -32,7 +33,9 @@ class CarteMatch extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('${match.sport.nom} - $dateText'),
+            Text(
+              '${match.sport.nom} - $dateText - ${formaterDuree(match.duree)}',
+            ),
             if (match.commentaire.isNotEmpty)
               Text(
                 match.commentaire,
