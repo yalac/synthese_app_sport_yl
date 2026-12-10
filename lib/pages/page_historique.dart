@@ -149,14 +149,18 @@ class _PageHistoriqueState extends State<PageHistorique> {
                           return CarteMatch(
                             match: match,
                             onSupprimer: () => _supprimer(match),
-                            onOuvrir: () {
-                              Navigator.push(
+                            onOuvrir: () async {
+                              await Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) =>
                                       PageDetailMatch(match: match),
                                 ),
                               );
+                              if (!mounted) {
+                                return;
+                              }
+                              setState(() {});
                             },
                           );
                         },
