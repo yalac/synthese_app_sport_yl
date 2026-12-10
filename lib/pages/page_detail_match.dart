@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/joueur.dart';
+import 'package:synthese_app_sport_yl/utils/format.dart';
 
 class PageDetailMatch extends StatelessWidget {
   const PageDetailMatch({super.key, required this.match});
@@ -34,6 +35,7 @@ class PageDetailMatch extends StatelessWidget {
           SizedBox(height: 10),
           if (match.sets.isNotEmpty) Text('Sets : ${match.setsAfficher}'),
           Text('$vainqueur remporte le match'),
+          if (match.duree > 0) Text('Durée : ${formaterDuree(match.duree)}'),
           Divider(height: 25),
 
           for (int equipe = 1; equipe <= 2; equipe++) ...[
