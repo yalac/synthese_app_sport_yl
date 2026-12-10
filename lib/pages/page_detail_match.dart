@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/joueur.dart';
 import 'package:synthese_app_sport_yl/utils/format.dart';
+import 'package:synthese_app_sport_yl/widgets/bouton_modifier_score.dart';
 import 'package:synthese_app_sport_yl/widgets/champ_commentaire.dart';
 
 class PageDetailMatch extends StatefulWidget {
@@ -42,12 +43,21 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           SizedBox(height: 10),
+
           if (widget.match.sets.isNotEmpty)
             Text('Sets : ${widget.match.setsAfficher}'),
           Text('$vainqueur remporte le match'),
           if (widget.match.duree > 0)
             Text('Durée : ${formaterDuree(widget.match.duree)}'),
+
+          BoutonModifierScore(
+            match: match,
+            onModifie: (EnregistrementMatch nouveau) {
+              setState(() => _match = nouveau);
+            },
+          ),
           Divider(height: 25),
+
           ChampCommentaire(match: widget.match),
           SizedBox(height: 15),
 
