@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/models/configuration_match.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/score_set.dart';
+import 'package:synthese_app_sport_yl/widgets/chrono.dart';
 import 'package:synthese_app_sport_yl/widgets/equipe.dart';
 
 class PageMatch extends StatefulWidget {
@@ -16,6 +17,7 @@ class _PageMatchState extends State<PageMatch> {
   int _points1 = 0;
   int _points2 = 0;
   final List<ScoreSet> _sets = <ScoreSet>[];
+  final DateTime _debut = DateTime.now();
 
   int get _sets1 => _sets.where((ScoreSet set) => set.equipeUneGagnante).length;
   int get _sets2 => _sets.length - _sets1;
@@ -28,6 +30,7 @@ class _PageMatchState extends State<PageMatch> {
       context,
       EnregistrementMatch(
         sport: widget.config.sport,
+        duree: DateTime.now().difference(_debut).inSeconds,
         scoreEquipe1: _sets1,
         scoreEquipe2: _sets2,
         date: DateTime.now(),
@@ -72,7 +75,17 @@ class _PageMatchState extends State<PageMatch> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.config.sport.nom)),
+      appBar: AppBar(
+        title: Text(widget.config.sport.nom),
+        actions: [
+          Center(
+            child: Padding(
+              padding: EdgeInsets.only(right: 15),
+              child: Chrono(debut: _debut),
+            ),
+          ),
+        ],
+      ),
       body: Padding(
         padding: EdgeInsets.all(15),
         child: Column(
