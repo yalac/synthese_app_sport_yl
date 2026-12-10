@@ -7,6 +7,7 @@ class EnregistrementMatch {
     this.id,
     this.joueurs = const [],
     this.sets = const [],
+    this.commentaire = '',
     required this.sport,
     required this.scoreEquipe1,
     required this.scoreEquipe2,
@@ -22,6 +23,7 @@ class EnregistrementMatch {
   final int scoreEquipe2;
   final DateTime date;
   final int duree;
+  final String commentaire;
 
   bool get equipeUneGagne => scoreEquipe1 > scoreEquipe2;
   String get scoreAfficher => '$scoreEquipe1 - $scoreEquipe2';
@@ -43,6 +45,7 @@ class EnregistrementMatch {
       'score1': scoreEquipe1,
       'score2': scoreEquipe2,
       'date': date.toIso8601String(),
+      'commentaire': commentaire,
       'duree': duree,
       'sets': ScoreSet.encoder(sets),
     };
@@ -67,6 +70,7 @@ class EnregistrementMatch {
       duree: (map['duree'] as int?) ?? 0,
       joueurs: joueurs,
       sets: ScoreSet.decoder(map['sets'] as String?),
+      commentaire: map['commentaire'] as String? ?? '',
     );
   }
 
@@ -79,6 +83,7 @@ class EnregistrementMatch {
     int? scoreEquipe2,
     DateTime? date,
     int? duree,
+    String? commentaire,
   }) {
     return EnregistrementMatch(
       id: id ?? this.id,
@@ -89,6 +94,7 @@ class EnregistrementMatch {
       scoreEquipe2: scoreEquipe2 ?? this.scoreEquipe2,
       date: date ?? this.date,
       duree: duree ?? this.duree,
+      commentaire: commentaire ?? this.commentaire,
     );
   }
 }
