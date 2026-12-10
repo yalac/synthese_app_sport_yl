@@ -155,6 +155,16 @@ class SqliteDatabaseService implements DatabaseService {
     ];
   }
 
+  Future<void> modifierMatch(EnregistrementMatch match) async {
+    final Database db = await database;
+    await db.update(
+      'match',
+      match.toMap(),
+      where: 'id = ?',
+      whereArgs: [match.id],
+    );
+  }
+
   @override
   Future<void> supprimerUnMatch(int id) async {
     final Database db = await database;

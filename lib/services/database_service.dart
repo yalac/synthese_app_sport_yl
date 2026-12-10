@@ -5,6 +5,7 @@ abstract class DatabaseService {
   Future<List<EnregistrementMatch>> lireMatchs();
   Future<void> ajouterJoueur(String nom);
   Future<List<String>> lireJoueurs();
+  Future<void> modifierMatch(EnregistrementMatch match);
   Future<void> supprimerUnMatch(int id);
   Future<void> supprimerTousLesMatchs();
 }
