@@ -4,6 +4,7 @@ import 'package:synthese_app_sport_yl/pages/page_accueil.dart';
 import 'package:synthese_app_sport_yl/pages/page_classement.dart';
 import 'package:synthese_app_sport_yl/pages/page_creation.dart';
 import 'package:synthese_app_sport_yl/pages/page_historique.dart';
+import 'package:synthese_app_sport_yl/pages/page_liste_joueurs.dart';
 import 'package:synthese_app_sport_yl/pages/page_parametres.dart';
 import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
@@ -75,6 +76,7 @@ class _PagePrincipaleState extends State<PagePrincipale> {
           PageCreation(),
           PageHistorique(),
           PageClassement(),
+          PageListeJoueurs(),
           PageParametres(),
         ],
       ),
@@ -98,6 +100,10 @@ class _PagePrincipaleState extends State<PagePrincipale> {
           BottomNavigationBarItem(
             icon: Icon(Icons.emoji_events_outlined),
             label: 'Classement',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people_outline),
+            label: 'Joueurs',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.settings_outlined),
