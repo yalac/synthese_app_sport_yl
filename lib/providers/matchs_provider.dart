@@ -26,6 +26,12 @@ class MatchsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> modifierMatch(EnregistrementMatch match) async {
+    await _baseDonnees.modifierMatch(match);
+    _future = _baseDonnees.lireMatchs();
+    notifyListeners();
+  }
+
   Future<void> supprimerUn(int id) async {
     await _baseDonnees.supprimerUnMatch(id);
     _future = _baseDonnees.lireMatchs();
