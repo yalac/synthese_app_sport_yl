@@ -161,6 +161,7 @@ class SqliteDatabaseService implements DatabaseService {
     ];
   }
 
+  @override
   Future<void> modifierMatch(EnregistrementMatch match) async {
     final Database db = await database;
     await db.update(
@@ -183,5 +184,18 @@ class SqliteDatabaseService implements DatabaseService {
     final Database db = await database;
     await db.delete('joueurs');
     await db.delete('matchs');
+  }
+
+  @override
+  Future<List<String>> lireNomsCatalogue() async {
+    final Database db = await database;
+    final List<Map<String, Object?>> lignes = await db.query(
+      'joueurs_catalogue',
+      orderBy: 'nom ASC',
+    );
+
+    return [
+      for (final Map<String, Object?> ligne in lignes) ligne['nom'] as String,
+    ];
   }
 }

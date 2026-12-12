@@ -8,4 +8,5 @@ abstract class DatabaseService {
   Future<void> modifierMatch(EnregistrementMatch match);
   Future<void> supprimerUnMatch(int id);
   Future<void> supprimerTousLesMatchs();
+  Future<List<String>> lireNomsCatalogue();
 }
