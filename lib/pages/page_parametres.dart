@@ -14,6 +14,7 @@ class PageParametres extends StatefulWidget {
 class _PageParametresState extends State<PageParametres> {
   final TextEditingController _pseudo = TextEditingController();
   String _sport = Sport.badminton.id;
+  String _theme = 'systeme';
 
   @override
   void initState() {
@@ -21,6 +22,7 @@ class _PageParametresState extends State<PageParametres> {
     final PreferencesProvider prefs = context.read<PreferencesProvider>();
     _pseudo.text = prefs.pseudo;
     _sport = prefs.sport;
+    _theme = prefs.theme;
   }
 
   @override
@@ -114,6 +116,34 @@ class _PageParametresState extends State<PageParametres> {
               }
             },
           ),
+          SizedBox(height: 15),
+          DropdownButton<String>(
+            value: _theme,
+            isExpanded: true,
+            items: [
+              DropdownMenuItem<String>(
+                value: 'systeme',
+                child: Text('Thème du système'),
+              ),
+              DropdownMenuItem<String>(
+                value: 'clair',
+                child: Text('Thème clair'),
+              ),
+              DropdownMenuItem<String>(
+                value: 'Sombre',
+                child: Text('Thème sombre'),
+              ),
+            ],
+            onChanged: (String? valeur) {
+              if (valeur != null) {
+                setState(() {
+                  _theme = valeur;
+                });
+                context.read<PreferencesProvider>().setTheme(valeur);
+              }
+            },
+          ),
+
           SizedBox(height: 25),
           ElevatedButton(onPressed: _enregistrer, child: Text('Enregistrer')),
 
