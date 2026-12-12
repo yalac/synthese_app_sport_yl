@@ -32,7 +32,21 @@ class MySportApp extends StatelessWidget {
         create: (_) => MatchsProvider(),
         child: ChangeNotifierProvider(
           create: (_) => JoueursProvider(),
-          child: MaterialApp(home: PagePrincipale()),
+          child: Consumer<PreferencesProvider>(
+            builder:
+                (
+                  BuildContext context,
+                  PreferencesProvider prefs,
+                  Widget? child,
+                ) {
+                  return MaterialApp(
+                    theme: ThemeData(brightness: Brightness.light),
+                    darkTheme: ThemeData(brightness: Brightness.dark),
+                    themeMode: prefs.modeTheme,
+                    home: PagePrincipale(),
+                  );
+                },
+          ),
         ),
       ),
     );
