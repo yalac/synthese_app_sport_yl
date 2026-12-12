@@ -8,9 +8,11 @@ class PreferencesProvider extends ChangeNotifier {
 
   String _pseudo = '';
   String _sport = Sport.badminton.id;
+  String _theme = 'systeme';
 
   String get pseudo => _pseudo;
   String get sport => _sport;
+  String get theme => _theme;
 
   PreferencesProvider() {
     charger();
@@ -19,6 +21,7 @@ class PreferencesProvider extends ChangeNotifier {
   Future<void> charger() async {
     _pseudo = (await _service.lirePseudo()) ?? '';
     _sport = (await _service.lireSport()) ?? Sport.badminton.id;
+    _theme = (await _service.lireTheme()) ?? 'systeme';
     notifyListeners();
   }
 
@@ -32,5 +35,22 @@ class PreferencesProvider extends ChangeNotifier {
     _sport = id;
     notifyListeners();
     await _service.ecrireSport(id);
+  }
+
+  ThemeMode get modeTheme {
+    switch (_theme) {
+      case 'clair':
+        return ThemeMode.light;
+      case 'sombre':
+        return ThemeMode.dark;
+      default:
+        return ThemeMode.system;
+    }
+  }
+
+  Future<void> setTheme(String valeur) async {
+    _theme = valeur;
+    notifyListeners();
+    await _service.ecrireTheme(valeur);
   }
 }
