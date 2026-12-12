@@ -5,7 +5,6 @@ import 'package:synthese_app_sport_yl/models/ligne_classement.dart';
 import 'package:synthese_app_sport_yl/pages/page_joueur.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/utils/classement.dart';
-import 'package:synthese_app_sport_yl/utils/recherche.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
@@ -20,113 +19,140 @@ class PageListeJoueurs extends StatefulWidget {
 class _PageListeJoueursState extends State<PageListeJoueurs> {
   String _recherche = '';
 
+  List<LigneClassement> _fusionner(
+    List<EnregistrementMatch> matchs,
+    List<String> catalogue,
+  ) {
+    final List<LigneClassement> lignes = calculerClassement(
+      matchs
+          .where((EnregistrementMatch match) => match.joueurs.isNotEmpty)
+          .toList(),
+    );
+
+    final Set<String> connus = {
+      for (final LigneClassement ligne in lignes) ligne.nom.toLowerCase(),
+    };
+
+    for (final String nom in catalogue) {
+      if (!connus.contains(nom.toLowerCase())) {
+        lignes.add(
+          LigneClassement(nom: nom, nombreVictoires: 0, matchJouer: 0),
+        );
+      }
+    }
+
+    return lignes;
+  }
+
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
 
     return Scaffold(
       appBar: AppBar(title: Text('Joueurs')),
-      body: FutureBuilder(
-        future: provider.matchs,
-        builder:
-            (
-              BuildContext context,
-              AsyncSnapshot<List<EnregistrementMatch>> snapshot,
-            ) {
-              if (snapshot.hasError) {
-                return EtatErreur(
-                  onReessayer: () {
-                    provider.charger();
-                    setState(() {});
-                  },
-                );
-              }
+      body: Padding(
+        padding: EdgeInsets.all(15),
+        child: Column(
+          children: [
+            SearchBar(
+              hintText: 'Rechercher un joueur',
+              leading: Icon(Icons.search),
+              onChanged: (String valeur) {
+                setState(() => _recherche = valeur);
+              },
+            ),
+            Expanded(
+              child: FutureBuilder<List<Object?>>(
+                future: Future.wait<Object?>([
+                  provider.matchs,
+                  provider.catalogue,
+                ]),
+                builder:
+                    (
+                      BuildContext context,
+                      AsyncSnapshot<List<Object?>> snapshot,
+                    ) {
+                      if (snapshot.hasError) {
+                        return EtatErreur(
+                          onReessayer: () {
+                            provider.charger();
+                            provider.rechargerCatalogue();
+                            setState(() {});
+                          },
+                        );
+                      }
 
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return EtatChargement();
-              }
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return EtatChargement();
+                      }
 
-              final List<EnregistrementMatch> liste =
-                  snapshot.data ?? <EnregistrementMatch>[];
-              final List<LigneClassement> lignes = calculerClassement(liste);
+                      final List<Object?> donnees =
+                          snapshot.data ?? <Object?>[];
 
-              if (lignes.isEmpty) {
-                return EtatVide(
-                  message: 'Aucun joueur pour le moment',
-                  icone: Icons.people_outline,
-                );
-              }
+                      final List<EnregistrementMatch> matchs = donnees.isEmpty
+                          ? <EnregistrementMatch>[]
+                          : donnees[0]! as List<EnregistrementMatch>;
 
-              final String recherche = normaliser(_recherche);
-              final List<LigneClassement> filtres =
-                  lignes
-                      .where(
-                        (LigneClassement ligne) =>
-                            normaliser(ligne.nom).contains(recherche),
-                      )
-                      .toList()
-                    ..sort(
-                      (LigneClassement a, LigneClassement b) =>
-                          a.nom.toLowerCase().compareTo(b.nom.toLowerCase()),
-                    );
+                      final List<String> catalogue = donnees.length < 2
+                          ? <String>[]
+                          : donnees[1]! as List<String>;
 
-              return Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(15),
-                    child: SearchBar(
-                      hintText: 'Rechercher un joueur',
-                      leading: Icon(Icons.search),
-                      onChanged: (String valeur) {
-                        setState(() => _recherche = valeur);
-                      },
-                    ),
-                  ),
-                  Expanded(
-                    child: filtres.isEmpty
-                        ? EtatVide(
-                            message: 'Aucun joueur ne correspond',
-                            icone: Icons.search_off,
+                      final List<LigneClassement> lignes = _fusionner(
+                        matchs,
+                        catalogue,
+                      );
+
+                      final String recherche = _recherche.trim().toLowerCase();
+
+                      final List<LigneClassement> filtres = lignes
+                          .where(
+                            (LigneClassement ligne) =>
+                                ligne.nom.toLowerCase().contains(recherche),
                           )
-                        : ListView.separated(
-                            itemCount: filtres.length,
-                            separatorBuilder: (
-                              BuildContext context,
-                              int index,
-                            ) => Divider(),
-                            itemBuilder: (BuildContext context, int index) {
-                              final LigneClassement ligne = filtres[index];
+                          .toList();
 
-                              return ListTile(
-                                leading: CircleAvatar(
-                                  child: Text(
-                                    ligne.nom.substring(0, 1).toUpperCase(),
-                                  ),
+                      if (lignes.isEmpty) {
+                        return EtatVide(
+                          message: 'Aucun joueur pour le moment',
+                          icone: Icons.people_outline,
+                        );
+                      }
+
+                      return ListView.separated(
+                        itemCount: filtres.length,
+                        separatorBuilder: (BuildContext context, int index) =>
+                            Divider(height: 1),
+                        itemBuilder: (BuildContext context, int index) {
+                          final LigneClassement ligne = filtres[index];
+                          final String initiale = ligne.nom.isEmpty
+                              ? '?'
+                              : ligne.nom.substring(0, 1).toLowerCase();
+
+                          return ListTile(
+                            leading: CircleAvatar(child: Text(initiale)),
+                            title: Text(ligne.nom),
+                            subtitle: Text(
+                              '${ligne.matchJouer} match - '
+                              '${ligne.nombreVictoires} - victoires',
+                            ),
+                            trailing: Icon(Icons.chevron_right),
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (BuildContext context) =>
+                                      PageJoueur(nom: ligne.nom, ligne: ligne),
                                 ),
-                                title: Text(ligne.nom),
-                                subtitle: Text(
-                                  '${ligne.matchJouer} match - '
-                                  '${ligne.nombreVictoires} - victoires',
-                                ),
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute<void>(
-                                      builder: (BuildContext context) =>
-                                          PageJoueur(
-                                            nom: ligne.nom,
-                                            ligne: ligne,
-                                          ),
-                                    ),
-                                  );
-                                },
                               );
                             },
-                          ),
-                  ),
-                ],
-              );
-            },
+                          );
+                        },
+                      );
+                    },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
