@@ -6,12 +6,21 @@ import 'package:synthese_app_sport_yl/services/database_service.dart';
 class MatchsProvider extends ChangeNotifier {
   final DatabaseService _baseDonnees = getIt<DatabaseService>();
   Future<List<EnregistrementMatch>>? _future;
+  Future<List<String>>? _catalogue;
 
   Future<List<EnregistrementMatch>> get matchs =>
       _future ??= _baseDonnees.lireMatchs();
 
+  Future<List<String>> get catalogue =>
+      _catalogue ??= _baseDonnees.lireNomsCatalogue();
+
   void charger() {
     _future = null;
+    notifyListeners();
+  }
+
+  void rechargerCatalogue() {
+    _catalogue = null;
     notifyListeners();
   }
 
@@ -23,6 +32,7 @@ class MatchsProvider extends ChangeNotifier {
   Future<void> ajouter(EnregistrementMatch match) async {
     await _baseDonnees.ajouterMatch(match);
     _future = _baseDonnees.lireMatchs();
+    _catalogue = null;
     notifyListeners();
   }
 
