@@ -40,14 +40,14 @@ class _PageParametresState extends State<PageParametres> {
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('Préférence enregistrées')));
+      ..showSnackBar(SnackBar(content: Text('Préférences enregistrées')));
   }
 
   Future<void> _supprimerTous() async {
     final bool? confirme = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text('Supprimer tous les match ?'),
+        title: Text('Supprimer tous les matchs ?'),
         content: Text(
           'Cette action est définitive : l\'historique et le classement repartiront de zéro',
         ),
@@ -76,7 +76,7 @@ class _PageParametresState extends State<PageParametres> {
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('Match supprimés')));
+      ..showSnackBar(SnackBar(content: Text('Matchs supprimés')));
   }
 
   @override
