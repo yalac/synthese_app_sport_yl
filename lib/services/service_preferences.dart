@@ -4,4 +4,7 @@ abstract class ServicePreferences {
 
   Future<String?> lireSport();
   Future<void> ecrireSport(String sport);
+
+  Future<String?> lireTheme();
+  Future<void> ecrireTheme(String theme);
 }
