@@ -1,0 +1,74 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
+import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
+
+import '../helpers/setup_test_locator.dart';
+import '../mocks/mock_database_service.dart';
+
+void main() {
+  late MockDatabaseService base;
+
+  final EnregistrementMatch match = EnregistrementMatch(
+    sport: Sport.listTousSports.first,
+    scoreEquipe1: 6,
+    scoreEquipe2: 3,
+    date: DateTime(2026, 1, 1),
+  );
+
+  setUp(() {
+    base = MockDatabaseService();
+    setupTestLocator(baseDonnees: base);
+  });
+
+  group('MatchsProvider', () {
+    test('le succes rend la lsite', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+      final MatchsProvider provider = MatchsProvider();
+      expect(await provider.matchs, hasLength(1));
+    });
+
+    test('l\'erreur remonte l\'exception', () async {
+      when(() => base.lireMatchs()).thenThrow(Exception('base indisponible'));
+      final MatchsProvider provider = MatchsProvider();
+      await expectLater(provider.matchs, throwsException);
+    });
+
+    test('la liste est lue une seule fois', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+      final MatchsProvider provider = MatchsProvider();
+      await provider.matchs;
+      await provider.matchs;
+      verify(() => base.lireMatchs()).called(1);
+    });
+
+    test('charger vide le cache et notifie', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+      final MatchsProvider provider = MatchsProvider();
+      await provider.matchs;
+
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+
+      provider.charger();
+      await provider.matchs;
+
+      expect(notifie, isTrue);
+      verify(() => base.lireMatchs()).called(2);
+    });
+
+    test('ajoute enregistre puis notifoe', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+      when(() => base.ajouterMatch(any())).thenAnswer((_) async => 1);
+      final MatchsProvider provider = MatchsProvider();
+
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+
+      await provider.ajouter(match);
+      verify(() => base.ajouterMatch(match)).called(1);
+      expect(notifie, isTrue);
+    });
+  });
+}
