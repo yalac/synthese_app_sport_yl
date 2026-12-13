@@ -71,5 +71,45 @@ void main() {
       verify(() => base.ajouterMatch(match)).called(1);
       expect(notifie, isTrue);
     });
+
+    test('recharger relit la liste et notifie', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+
+      final MatchsProvider provider = MatchsProvider();
+      await provider.matchs;
+
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+
+      await provider.recharger();
+      expect(notifie, isTrue);
+      verify(() => base.lireMatchs()).called(2);
+    });
+
+    test('supprimerUn supprime puis notifie', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => []);
+      when(() => base.supprimerUnMatch(any())).thenAnswer((_) async {});
+
+      final MatchsProvider provider = MatchsProvider();
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+
+      await provider.supprimerUn(1);
+      verify(() => base.supprimerUnMatch(1)).called(1);
+      expect(notifie, isTrue);
+    });
+
+    test('supprimerTous vide la base puis notifie', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => []);
+      when(() => base.supprimerTousLesMatchs()).thenAnswer((_) async {});
+
+      final MatchsProvider provider = MatchsProvider();
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+
+      await provider.supprimerTous();
+      verify(() => base.supprimerTousLesMatchs()).called(1);
+      expect(notifie, isTrue);
+    });
   });
 }
