@@ -36,7 +36,7 @@ class SqliteDatabaseService implements DatabaseService {
             score2 INTEGER NOT NULL,
             date TEXT NOT NULL,
             sets TEXT,
-            commentaire TEXT NOT NULL DEFAULT '',
+            commentaire TEXT NOT NULL DEFAULT ''
           )
         ''');
         await db.execute('''
@@ -45,13 +45,13 @@ class SqliteDatabaseService implements DatabaseService {
             match_id INTEGER NOT NULL,
             nom TEXT NOT NULL,
             equipe INTEGER NOT NULL,
-            FOREIGN KEY (match_id) REFERENCES matchs (id) ON DELETE CASCADE,
+            FOREIGN KEY (match_id) REFERENCES matchs (id) ON DELETE CASCADE
           )
         ''');
         await db.execute('''
           CREATE TABLE joueurs_catalogue (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nom TEXT NOT NULL UNIQUE,
+            nom TEXT NOT NULL UNIQUE
           )
           ''');
       },
@@ -165,7 +165,7 @@ class SqliteDatabaseService implements DatabaseService {
   Future<void> modifierMatch(EnregistrementMatch match) async {
     final Database db = await database;
     await db.update(
-      'match',
+      'matchs',
       match.toMap(),
       where: 'id = ?',
       whereArgs: [match.id],
@@ -187,15 +187,5 @@ class SqliteDatabaseService implements DatabaseService {
   }
 
   @override
-  Future<List<String>> lireNomsCatalogue() async {
-    final Database db = await database;
-    final List<Map<String, Object?>> lignes = await db.query(
-      'joueurs_catalogue',
-      orderBy: 'nom ASC',
-    );
-
-    return [
-      for (final Map<String, Object?> ligne in lignes) ligne['nom'] as String,
-    ];
-  }
+  Future<List<String>> lireNomsCatalogue() => lireJoueurs();
 }

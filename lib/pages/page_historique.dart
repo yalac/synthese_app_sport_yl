@@ -103,6 +103,7 @@ class _PageHistoriqueState extends State<PageHistorique> {
                       AsyncSnapshot<List<EnregistrementMatch>> snapshot,
                     ) {
                       if (snapshot.hasError) {
+                        debugPrint('ERREUR: ${snapshot.error}');
                         return EtatErreur(
                           onReessayer: () {
                             provider.charger();
