@@ -20,7 +20,7 @@ void main() {
   });
 
   test('nomEquipe joint les noms', () {
-    expect(config.nomEquipe(1), 'Yanis/Ali');
+    expect(config.nomEquipe(1), 'Yanis / Ali');
     expect(config.nomEquipe(2), 'Lina');
     expect(config.nomEquipe(3), '');
   });

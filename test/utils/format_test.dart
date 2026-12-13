@@ -8,12 +8,12 @@ void main() {
   });
 
   test('formaterDuree sous une minute', () {
-    expect(formaterDuree(0), '0s');
-    expect(formaterDuree(45), '45s');
+    expect(formaterDuree(0), '0 s');
+    expect(formaterDuree(45), '45 s');
   });
 
   test('formaterDuree aveec minutes', () {
-    expect(formaterDuree(60), '1min 0s');
-    expect(formaterDuree(95), '1min 35s');
+    expect(formaterDuree(60), '1 min 0 s');
+    expect(formaterDuree(95), '1 min 35 s');
   });
 }
