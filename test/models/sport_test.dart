@@ -7,9 +7,9 @@ void main() {
       expect(Sport.listTousSports.length, 5);
     });
 
-    test('sportParId retrouve un sport conny', () {
+    test('sportParId retrouve un sport connu', () {
       expect(Sport.sportParId('tennis'), Sport.tennis);
-      expect(Sport.sportParId('pingPong'), Sport.pingPong);
+      expect(Sport.sportParId('ping-pong'), Sport.pingPong);
     });
 
     test('sportParId retourne null pour un identifiant inconnu', () {
