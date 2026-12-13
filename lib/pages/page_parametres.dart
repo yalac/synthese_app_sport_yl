@@ -130,7 +130,7 @@ class _PageParametresState extends State<PageParametres> {
                 child: Text('Thème clair'),
               ),
               DropdownMenuItem<String>(
-                value: 'Sombre',
+                value: 'sombre',
                 child: Text('Thème sombre'),
               ),
             ],
