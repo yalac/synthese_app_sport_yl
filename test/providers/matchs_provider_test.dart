@@ -30,7 +30,8 @@ void main() {
     });
 
     test('l\'erreur remonte l\'exception', () async {
-      when(() => base.lireMatchs()).thenThrow(Exception('base indisponible'));
+      when(() => base.lireMatchs())
+          .thenAnswer((_) async => throw Exception('base indisponible'));
       final MatchsProvider provider = MatchsProvider();
       await expectLater(provider.matchs, throwsException);
     });
