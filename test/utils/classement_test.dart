@@ -33,8 +33,22 @@ void main() {
 
     test('le vainqueur prend une victoire et le perdant zéro', () {
       final List<LigneClassement> lignes = calculerClassement([
-        creerMatch(score1: 6, score2: 0, equipe1: ['Yanis'], equipe2: ['Lina']),
-        creerMatch(score1: 6, score2: 2, equipe1: ['Yanis'], equipe2: ['Lina']),
+        creerMatch(score1: 6, score2: 3, equipe1: ['Yanis'], equipe2: ['Lina']),
+      ]);
+
+      expect(lignes.length, 2);
+      expect(lignes.first.nom, 'Yanis');
+      expect(lignes.first.nombreVictoires, 1);
+      expect(lignes.first.matchJouer, 1);
+      expect(lignes.last.nom, 'Lina');
+      expect(lignes.last.nombreVictoires, 0);
+      expect(lignes.last.defaites, 1);
+    });
+
+    test('chaque joueur compte un match par match jouer', () {
+      final List<LigneClassement> lignes = calculerClassement([
+        creerMatch(score1: 6, score2: 0, equipe1: ['Yanis'], equipe2: ['Line']),
+        creerMatch(score1: 6, score2: 2, equipe1: ['Yanis'], equipe2: ['Line']),
       ]);
 
       final LigneClassement yanis = lignes.firstWhere(
