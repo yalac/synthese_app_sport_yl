@@ -58,4 +58,14 @@ void main() {
     await tester.pump();
     expect(ouvertures, 1);
   });
+
+  testWidgets('le commantaire est affiche', (WidgetTester tester) async {
+    final EnregistrementMatch avecCommentaire = match.copyWith(
+      commentaire: 'Beau match',
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: CarteMatch(match: avecCommentaire)),
+    );
+    expect(find.text('Beau match'), findsOneWidget);
+  });
 }
