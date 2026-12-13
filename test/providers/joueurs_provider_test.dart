@@ -1,0 +1,36 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
+
+import '../helpers/setup_test_locator.dart';
+import '../mocks/mock_database_service.dart';
+
+void main() {
+  late MockDatabaseService base;
+
+  setUp(() {
+    base = MockDatabaseService();
+    setupTestLocator(baseDonnees: base);
+  });
+
+  test('la liste est lue une seule fois', () async {
+    when(() => base.lireJoueurs()).thenAnswer((_) async => ['Yanis']);
+    final JoueursProvider provider = JoueursProvider();
+    expect(await provider.joueurs, ['Yanis']);
+    await provider.joueurs;
+    verify(() => base.lireJoueurs()).called(1);
+  });
+
+  test('ajouter enregistre le nom puis notifie', () async {
+    when(() => base.lireJoueurs()).thenAnswer((_) async => ['Yanis']);
+    when(() => base.ajouterJoueur(any())).thenAnswer((_) async {});
+
+    final JoueursProvider provider = JoueursProvider();
+    bool notifie = false;
+    provider.addListener(() => notifie = true);
+
+    await provider.ajouter('Lina');
+    verify(() => base.ajouterJoueur('Lina')).called(1);
+    expect(notifie, isTrue);
+  });
+}

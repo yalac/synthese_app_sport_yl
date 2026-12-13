@@ -19,7 +19,7 @@ class _ChronoState extends State<Chrono> {
   void initState() {
     super.initState();
     _minuterie = Timer.periodic(Duration(seconds: 1), (_) {
-      if (!mounted) {
+      if (mounted) {
         setState(() {});
       }
     });
