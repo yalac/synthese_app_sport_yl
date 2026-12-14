@@ -67,12 +67,32 @@ void main() {
     await afficher(tester, creerPrefs(), creerJoueurs(), creerMatchs());
 
     expect(find.byType(BottomNavigationBar), findsOneWidget);
-    expect(find.text('Accueil'), findsOneWidget);
-    expect(find.text('Nouveau'), findsOneWidget);
-    expect(find.text('Historique'), findsOneWidget);
-    expect(find.text('Joueurs'), findsOneWidget);
-    expect(find.text('Paramètres'), findsOneWidget);
-    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 0);
+    final Finder onglets = find.byType(BottomNavigationBar);
+
+    expect(
+      find.descendant(of: onglets, matching: find.text('Accueil')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: onglets, matching: find.text('Nouveau')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: onglets, matching: find.text('Historique')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: onglets, matching: find.text('Joueurs')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: onglets, matching: find.text('Paramètres')),
+      findsOneWidget,
+    );
+    expect(
+      tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
+      0,
+    );
   });
 
   testWidgets('change l\'onglet affiche', (WidgetTester tester) async {
@@ -86,7 +106,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 5);
+    expect(
+      tester.widget<IndexedStack>(find.byType(IndexedStack).first).index,
+      5,
+    );
   });
 
   testWidgets('demande le nom au premier lancement', (
