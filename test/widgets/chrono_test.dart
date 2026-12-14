@@ -7,8 +7,13 @@ void main() {
     WidgetTester tester,
   ) async {
     final DateTime debut = DateTime.now().subtract(Duration(seconds: 65));
+
     await tester.pumpWidget(MaterialApp(home: Chrono(debut: debut)));
     expect(find.text('1 min 5 s'), findsOneWidget);
+
+    await tester.pump(Duration(seconds: 1));
+    expect(find.textContaining('1 min'), findsOneWidget);
+
     await tester.pumpWidget(SizedBox());
   });
 }

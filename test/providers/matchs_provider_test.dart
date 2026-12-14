@@ -111,5 +111,57 @@ void main() {
       verify(() => base.supprimerTousLesMatchs()).called(1);
       expect(notifie, isTrue);
     });
+
+    test('modifierMatch enregistre puis relit la base', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+      when(() => base.modifierMatch(any())).thenAnswer((_) async {});
+
+      final MatchsProvider provider = MatchsProvider();
+      await provider.matchs;
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+      await provider.modifierMatch(match);
+
+      verify(() => base.modifierMatch(match)).called(1);
+      verify(() => base.lireMatchs()).called(2);
+      expect(notifie, isTrue);
+    });
+
+    test('le catalogue est lu une seule fois', () async {
+      when(() => base.lireNomsCatalogue()).thenAnswer((_) async => ['Yanis']);
+
+      final MatchsProvider provider = MatchsProvider();
+      expect(await provider.catalogue, ['Yanis']);
+
+      await provider.catalogue;
+      verify(() => base.lireNomsCatalogue()).called(1);
+    });
+
+    test('rechargerCatalogue vide le cache et notifie', () async {
+      when(() => base.lireNomsCatalogue()).thenAnswer((_) async => ['Yanis']);
+
+      final MatchsProvider provider = MatchsProvider();
+      await provider.catalogue;
+      bool notifie = false;
+      provider.addListener(() => notifie = true);
+      provider.rechargerCatalogue();
+
+      await provider.catalogue;
+      expect(notifie, isTrue);
+      verify(() => base.lireNomsCatalogue()).called(2);
+    });
+
+    test('ajouter vide aussi le cache du catalogue', () async {
+      when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
+      when(() => base.lireNomsCatalogue()).thenAnswer((_) async => ['Yanis']);
+      when(() => base.ajouterMatch(any())).thenAnswer((_) async => 1);
+
+      final MatchsProvider provider = MatchsProvider();
+      await provider.catalogue;
+      await provider.ajouter(match);
+      await provider.catalogue;
+
+      verify(() => base.lireNomsCatalogue()).called(2);
+    });
   });
 }

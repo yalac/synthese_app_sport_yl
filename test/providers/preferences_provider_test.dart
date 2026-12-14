@@ -70,4 +70,16 @@ void main() {
 
     verify(() => service.ecrireTheme('sombre')).called(1);
   });
+
+  test('setSport enregistre et notifie', () async {
+    final PreferencesProvider provider = PreferencesProvider();
+    await provider.charger();
+    bool notifie = false;
+    provider.addListener(() => notifie = true);
+
+    await provider.setSport(Sport.tennis.id);
+    expect(provider.sport, Sport.tennis.id);
+    expect(notifie, true);
+    verify(() => service.ecrireSport(Sport.tennis.id)).called(1);
+  });
 }
