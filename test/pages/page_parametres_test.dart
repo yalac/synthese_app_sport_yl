@@ -107,6 +107,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Supprimer tous les matchs ?'), findsOneWidget);
+    expect(
+      find.textContaining('La liste des joueurs est conservée'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Annuler'));
     await tester.pumpAndSettle();

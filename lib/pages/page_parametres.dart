@@ -64,7 +64,8 @@ class _PageParametresState extends State<PageParametres> {
       builder: (BuildContext context) => AlertDialog(
         title: Text('Supprimer tous les matchs ?'),
         content: Text(
-          'Cette action est définitive : l\'historique et le classement repartiront de zéro',
+          'Cette action est définitive : l\'historique et le classement '
+          'repartiront de zéro. La liste des joueurs est conservée',
         ),
         actions: [
           TextButton(
