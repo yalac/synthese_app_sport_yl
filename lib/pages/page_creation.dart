@@ -25,6 +25,9 @@ class _PageCreationState extends State<PageCreation> {
   List<String> _noms = <String>[];
   final TextEditingController _nouveauNom = TextEditingController();
 
+  bool _chargement = false;
+  String _pseudoCharge = '';
+
   @override
   void dispose() {
     _nouveauNom.dispose();
@@ -40,14 +43,34 @@ class _PageCreationState extends State<PageCreation> {
   bool get _pret => _equipe1 != null && _equipe2 != null;
 
   Future<void> _chargerJoueurs() async {
+    if (_chargement) {
+      return;
+    }
+    _chargement = true;
+
     final JoueursProvider joueurs = context.read<JoueursProvider>();
     final String pseudo = context.read<PreferencesProvider>().pseudo.trim();
     final List<String> noms = await joueurs.joueurs;
+
+    _chargement = false;
     if (!mounted) {
       return;
     }
+
+    final List<String> fusion = <String>{
+      ...noms,
+      if (pseudo.isNotEmpty) pseudo,
+    }.toList()..sort();
+
+    final bool identique =
+        fusion.join('|') == _noms.join('|') && pseudo == _pseudoCharge;
+    if (identique) {
+      return;
+    }
+
     setState(() {
-      _noms = <String>{...noms, if (pseudo.isNotEmpty) pseudo}.toList()..sort();
+      _noms = fusion;
+      _pseudoCharge = pseudo;
       _equipe1 ??= pseudo.isEmpty ? null : pseudo;
     });
   }
@@ -151,6 +174,8 @@ class _PageCreationState extends State<PageCreation> {
   Widget build(BuildContext context) {
     final PreferencesProvider prefs = context.watch<PreferencesProvider>();
     final ColorScheme couleurs = Theme.of(context).colorScheme;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => _chargerJoueurs());
 
     if (!_sportModifie) {
       final int index = Sport.listTousSports.indexWhere(
