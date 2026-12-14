@@ -18,6 +18,13 @@ class PagePrincipale extends StatefulWidget {
 
 class _PagePrincipaleState extends State<PagePrincipale> {
   int _index = 0;
+  final TextEditingController _nom = TextEditingController();
+
+  @override
+  void dispose() {
+    _nom.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -32,25 +39,24 @@ class _PagePrincipaleState extends State<PagePrincipale> {
       return;
     }
 
-    final TextEditingController controleur = TextEditingController();
+    _nom.clear();
     final String? nom = await showDialog<String>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text('Bienvenue'),
         content: TextField(
-          controller: controleur,
+          controller: _nom,
           autofocus: true,
           decoration: InputDecoration(labelText: 'Ton nom'),
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, controleur.text.trim()),
+            onPressed: () => Navigator.pop(context, _nom.text.trim()),
             child: Text('Enregistrer'),
           ),
         ],
       ),
     );
-    controleur.dispose();
     if (nom == null || nom.isEmpty || !mounted) {
       return;
     }
