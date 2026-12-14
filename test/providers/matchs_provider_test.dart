@@ -169,6 +169,10 @@ void main() {
 
     test('ajouter retourne l id du match', () async {
       when(() => base.ajouterMatch(any())).thenAnswer((_) async => 7);
+      when(() => base.lireMatchs())
+          .thenAnswer((_) async => <EnregistrementMatch>[]);
+      when(() => base.lireNomsCatalogue()).thenAnswer((_) async => <String>[]);
+
       final MatchsProvider provider = MatchsProvider();
 
       final int id = await provider.ajouter(creerMatch());
