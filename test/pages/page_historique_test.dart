@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/pages/page_detail_match.dart';
 import 'package:synthese_app_sport_yl/pages/page_historique.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/utils/tri.dart';
@@ -179,5 +180,92 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CarteMatch), findsNWidgets(2));
     expect(find.text('Score'), findsOneWidget);
+  });
+
+  testWidgets('recharge apres une erreur', (WidgetTester tester) async {
+    when(() => base.lireMatchs())
+        .thenAnswer((_) async => throw Exception('ko'));
+
+    await tester.pumpWidget(envelopper());
+    await tester.pump();
+
+    await tester.tap(find.text('Réessayer'));
+    await tester.pump();
+
+    verify(() => base.lireMatchs()).called(2);
+  });
+
+  testWidgets('supprime un match', (WidgetTester tester) async {
+    when(() => base.lireMatchs()).thenAnswer(
+      (_) async => [
+        creerMatch(
+          id: 1,
+          sport: Sport.tennis,
+          score1: 6,
+          score2: 3,
+          date: DateTime(2026, 1, 5),
+        ),
+      ],
+    );
+    when(() => base.supprimerUnMatch(1)).thenAnswer((_) async {});
+
+    await tester.pumpWidget(envelopper());
+    await tester.pump();
+
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Supprimer ce match ?'), findsOneWidget);
+
+    await tester.tap(find.text('Supprimer'));
+    await tester.pumpAndSettle();
+
+    verify(() => base.supprimerUnMatch(1)).called(1);
+  });
+
+  testWidgets('annule la suppression', (WidgetTester tester) async {
+    when(() => base.lireMatchs()).thenAnswer(
+      (_) async => [
+        creerMatch(
+          id: 1,
+          sport: Sport.tennis,
+          score1: 6,
+          score2: 3,
+          date: DateTime(2026, 1, 5),
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(envelopper());
+    await tester.pump();
+
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+
+    verifyNever(() => base.supprimerUnMatch(any()));
+  });
+
+  testWidgets('ouvre le detail du match', (WidgetTester tester) async {
+    when(() => base.lireMatchs()).thenAnswer(
+      (_) async => [
+        creerMatch(
+          id: 1,
+          sport: Sport.tennis,
+          score1: 6,
+          score2: 3,
+          date: DateTime(2026, 1, 5),
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(envelopper());
+    await tester.pump();
+
+    await tester.tap(find.byType(CarteMatch));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PageDetailMatch), findsOneWidget);
   });
 }

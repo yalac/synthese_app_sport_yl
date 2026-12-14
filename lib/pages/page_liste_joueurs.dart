@@ -89,13 +89,11 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
                       final List<Object?> donnees =
                           snapshot.data ?? <Object?>[];
 
-                      final List<EnregistrementMatch> matchs = donnees.isEmpty
-                          ? <EnregistrementMatch>[]
-                          : donnees[0]! as List<EnregistrementMatch>;
+                      final List<EnregistrementMatch> matchs =
+                          donnees[0]! as List<EnregistrementMatch>;
 
-                      final List<String> catalogue = donnees.length < 2
-                          ? <String>[]
-                          : donnees[1]! as List<String>;
+                      final List<String> catalogue =
+                          donnees[1]! as List<String>;
 
                       final List<LigneClassement> lignes = _fusionner(
                         matchs,

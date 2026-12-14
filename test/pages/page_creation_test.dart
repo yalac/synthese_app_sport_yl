@@ -44,7 +44,7 @@ MockMatchsProvider creerMatchs(EnregistrementMatch resultat) {
   when(() => matchs.matchs).thenAnswer((_) async {
     appels++;
     return appels < 2
-        ? <EnregistrementMatch>[]
+        ? <EnregistrementMatch>[resultat.copyWith(id: 7)]
         : <EnregistrementMatch>[resultat.copyWith(id: 1)];
   });
   when(() => matchs.ajouter(resultat)).thenAnswer((_) async {});
@@ -160,7 +160,41 @@ void main() {
     expect(find.text('Ana'), findsOneWidget);
   });
 
-  testWidgets('demarre un match et l\'enregistre', (WidgetTester tester) async {
+  testWidgets('change le sport', (WidgetTester tester) async {
+    await afficher(
+      tester,
+      creerJoueurs(),
+      creerMatchs(creerResultat()),
+      creerPrefs(),
+    );
+
+    final String autre = Sport.listTousSports[1].nom;
+
+    await tester.tap(find.byType(DropdownButtonFormField<Sport>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(autre).last);
+    await tester.pumpAndSettle();
+
+    expect(find.text(autre), findsOneWidget);
+  });
+
+  testWidgets('change l equipe 1', (WidgetTester tester) async {
+    await afficher(
+      tester,
+      creerJoueurs(),
+      creerMatchs(creerResultat()),
+      creerPrefs(),
+    );
+
+    await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lina').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lina'), findsOneWidget);
+  });
+
+  testWidgets('demarre un match et l enregistre', (WidgetTester tester) async {
     final EnregistrementMatch resultat = creerResultat();
     final MockJoueursProvider joueurs = creerJoueurs();
     final MockMatchsProvider matchs = creerMatchs(resultat);

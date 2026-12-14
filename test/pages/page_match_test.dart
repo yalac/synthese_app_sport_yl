@@ -66,9 +66,12 @@ void main() {
     expect(tester.widget<Equipe>(find.byType(Equipe).first).score, 2);
 
     tester.widget<Equipe>(find.byType(Equipe).first).moins();
+    tester.widget<Equipe>(find.byType(Equipe).last).plus();
+    tester.widget<Equipe>(find.byType(Equipe).last).moins();
     await tester.pump();
 
     expect(tester.widget<Equipe>(find.byType(Equipe).first).score, 1);
+    expect(tester.widget<Equipe>(find.byType(Equipe).last).score, 0);
   });
 
   testWidgets('refuse un score negatif', (WidgetTester tester) async {
@@ -123,7 +126,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
     }
 
-    await tester.pump(Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
     expect(resultat, isNotNull);
     expect(resultat!.scoreEquipe1, pourGagner);
     expect(resultat!.scoreEquipe2, 0);
