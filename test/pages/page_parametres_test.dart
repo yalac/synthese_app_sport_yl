@@ -64,6 +64,14 @@ Future<void> afficher(
   await tester.pumpAndSettle();
 }
 
+/// Fait defiler jusqu'au texte, puis le touche.
+Future<void> toucher(WidgetTester tester, String texte) async {
+  await tester.ensureVisible(find.text(texte));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(texte));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('affiche les valeurs enregistrees', (WidgetTester tester) async {
     await afficher(tester, creerPrefs(), creerMatchs());
@@ -123,8 +131,7 @@ void main() {
     final MockMatchsProvider matchs = creerMatchs();
     await afficher(tester, creerPrefs(), matchs);
 
-    await tester.tap(find.text('Supprimer tous les matchs'));
-    await tester.pumpAndSettle();
+    await toucher(tester, 'Supprimer tous les matchs');
 
     expect(find.text('Supprimer tous les matchs ?'), findsOneWidget);
     expect(
@@ -144,8 +151,7 @@ void main() {
     final MockMatchsProvider matchs = creerMatchs();
     await afficher(tester, creerPrefs(), matchs);
 
-    await tester.tap(find.text('Supprimer tous les matchs'));
-    await tester.pumpAndSettle();
+    await toucher(tester, 'Supprimer tous les matchs');
     await tester.tap(find.text('Supprimer'));
     await tester.pumpAndSettle();
 
@@ -157,8 +163,7 @@ void main() {
     final MockJoueursProvider joueurs = creerJoueurs();
     await afficher(tester, creerPrefs(), creerMatchs(), joueurs);
 
-    await tester.tap(find.text('Vider la liste des joueurs'));
-    await tester.pumpAndSettle();
+    await toucher(tester, 'Vider la liste des joueurs');
 
     expect(find.text('Vider la liste des joueurs ?'), findsOneWidget);
 
@@ -173,8 +178,7 @@ void main() {
     final MockJoueursProvider joueurs = creerJoueurs();
     await afficher(tester, prefs, creerMatchs(), joueurs);
 
-    await tester.tap(find.text('Vider la liste des joueurs'));
-    await tester.pumpAndSettle();
+    await toucher(tester, 'Vider la liste des joueurs');
     await tester.tap(find.text('Vider'));
     await tester.pumpAndSettle();
 
@@ -187,8 +191,9 @@ void main() {
     final MockJoueursProvider joueurs = creerJoueurs();
     await afficher(tester, prefs, creerMatchs(), joueurs);
 
-    await tester.tap(find.text('Effacer mon nom'));
-    await tester.pumpAndSettle();
+    await toucher(tester, 'Effacer mon nom');
+
+    expect(find.text('Effacer ton nom ?'), findsOneWidget);
     await tester.tap(find.text('Effacer'));
     await tester.pumpAndSettle();
 

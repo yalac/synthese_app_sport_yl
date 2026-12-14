@@ -64,78 +64,90 @@ class _PageClassementState extends State<PageClassement> {
 
               return SingleChildScrollView(
                 padding: EdgeInsets.all(16),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: couleurs.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color(0x22000000),
-                        blurRadius: 12,
-                        offset: Offset(0, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Touche un joueur pour voir son bilan',
+                      style: TextStyle(fontSize: 12, color: couleurs.outline),
+                    ),
+                    SizedBox(height: 8),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: couleurs.surface,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0x22000000),
+                            blurRadius: 12,
+                            offset: Offset(0, 4),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: DataTable(
-                        showCheckboxColumn: false,
-                        headingRowColor: WidgetStatePropertyAll<Color?>(
-                          couleurs.primaryContainer,
-                        ),
-                        headingTextStyle: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: couleurs.onPrimaryContainer,
-                        ),
-                        dataTextStyle: TextStyle(
-                          fontSize: 13,
-                          color: couleurs.onSurface,
-                        ),
-                        headingRowHeight: 44,
-                        dataRowMinHeight: 44,
-                        dataRowMaxHeight: 52,
-                        columnSpacing: 26,
-                        horizontalMargin: 16,
-                        columns: [
-                          DataColumn(label: Text('#')),
-                          DataColumn(label: Text('Joueur')),
-                          DataColumn(label: Text('J')),
-                          DataColumn(label: Text('V')),
-                          DataColumn(label: Text('D')),
-                          DataColumn(label: Text('%')),
-                        ],
-                        rows: [
-                          for (int i = 0; i < lignes.length; i++)
-                            DataRow(
-                              onSelectChanged: (bool? selectionne) {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute<void>(
-                                    builder: (context) => PageJoueur(
-                                      nom: lignes[i].nom,
-                                      ligne: lignes[i],
-                                    ),
-                                  ),
-                                );
-                              },
-                              cells: [
-                                DataCell(Text('${i + 1}')),
-                                DataCell(Text(lignes[i].nom)),
-                                DataCell(Text('${lignes[i].matchJouer}')),
-                                DataCell(Text('${lignes[i].nombreVictoires}')),
-                                DataCell(Text('${lignes[i].defaites}')),
-                                DataCell(
-                                  Text('${lignes[i].pourcentageVictoire}%'),
-                                ),
-                              ],
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: DataTable(
+                            showCheckboxColumn: false,
+                            headingRowColor: WidgetStatePropertyAll<Color?>(
+                              couleurs.primaryContainer,
                             ),
-                        ],
+                            headingTextStyle: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: couleurs.onPrimaryContainer,
+                            ),
+                            dataTextStyle: TextStyle(
+                              fontSize: 13,
+                              color: couleurs.onSurface,
+                            ),
+                            headingRowHeight: 44,
+                            dataRowMinHeight: 44,
+                            dataRowMaxHeight: 52,
+                            columnSpacing: 26,
+                            horizontalMargin: 16,
+                            columns: [
+                              DataColumn(label: Text('#')),
+                              DataColumn(label: Text('Joueur')),
+                              DataColumn(label: Text('J')),
+                              DataColumn(label: Text('V')),
+                              DataColumn(label: Text('D')),
+                              DataColumn(label: Text('%')),
+                            ],
+                            rows: [
+                              for (int i = 0; i < lignes.length; i++)
+                                DataRow(
+                                  onSelectChanged: (bool? selectionne) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute<void>(
+                                        builder: (context) => PageJoueur(
+                                          nom: lignes[i].nom,
+                                          ligne: lignes[i],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  cells: [
+                                    DataCell(Text('${i + 1}')),
+                                    DataCell(Text(lignes[i].nom)),
+                                    DataCell(Text('${lignes[i].matchJouer}')),
+                                    DataCell(
+                                      Text('${lignes[i].nombreVictoires}'),
+                                    ),
+                                    DataCell(Text('${lignes[i].defaites}')),
+                                    DataCell(
+                                      Text('${lignes[i].pourcentageVictoire}%'),
+                                    ),
+                                  ],
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               );
             },

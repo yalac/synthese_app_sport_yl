@@ -205,6 +205,20 @@ class _PageParametresState extends State<PageParametres> {
     );
   }
 
+  Widget _titreSection(BuildContext context, String texte) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8, left: 2),
+      child: Text(
+        texte,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+      ),
+    );
+  }
+
   Widget _liste(BuildContext context, Widget enfant) {
     final ColorScheme couleurs = Theme.of(context).colorScheme;
     return Container(
@@ -251,6 +265,7 @@ class _PageParametresState extends State<PageParametres> {
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
+          _titreSection(context, 'Profil'),
           TextField(
             controller: _pseudo,
             focusNode: _focus,
@@ -282,8 +297,9 @@ class _PageParametresState extends State<PageParametres> {
               },
             ),
           ),
-          SizedBox(height: 16),
 
+          SizedBox(height: 26),
+          _titreSection(context, 'Affichage'),
           _etiquette(context, 'Apparence'),
           _liste(
             context,
