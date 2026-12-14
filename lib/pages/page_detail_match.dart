@@ -26,36 +26,27 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
 
   @override
   Widget build(BuildContext context) {
-    final String vainqueur = widget.match.equipeUneGagne
-        ? widget.match.nomEquipe(1)
-        : widget.match.nomEquipe(2);
+    final String vainqueur = match.equipeUneGagne
+        ? match.nomEquipe(1)
+        : match.nomEquipe(2);
 
     return Scaffold(
       appBar: AppBar(title: Text('Détail du match')),
       body: ListView(
         padding: EdgeInsets.all(15),
         children: [
-          Text('${widget.match.sport.nom} - ${_date(widget.match.date)}'),
+          Text('${match.sport.nom} - ${_date(match.date)}'),
           SizedBox(height: 10),
-          Text('${widget.match.nomEquipe(1)} - ${widget.match.scoreEquipe1}'),
+          Text('${match.nomEquipe(1)} - ${match.scoreEquipe1}'),
           Text(
-            '${widget.match.scoreEquipe2} - ${widget.match.nomEquipe(2)}',
+            '${match.scoreEquipe2} - ${match.nomEquipe(2)}',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           SizedBox(height: 10),
 
-          if (widget.match.sets.isNotEmpty)
-            Text('Sets : ${widget.match.setsAfficher}'),
+          if (match.sets.isNotEmpty) Text('Sets : ${match.setsAfficher}'),
           Text('$vainqueur remporte le match'),
-          if (widget.match.duree > 0)
-            Text('Durée : ${formaterDuree(widget.match.duree)}'),
-
-          BoutonModifierScore(
-            match: match,
-            onModifie: (EnregistrementMatch nouveau) {
-              setState(() => _match = nouveau);
-            },
-          ),
+          if (match.duree > 0) Text('Durée : ${formaterDuree(match.duree)}'),
 
           BoutonModifierScore(
             match: match,
@@ -65,16 +56,16 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
           ),
           Divider(height: 25),
 
-          ChampCommentaire(match: widget.match),
+          ChampCommentaire(match: match),
           SizedBox(height: 15),
 
           for (int equipe = 1; equipe <= 2; equipe++) ...[
             Text(
-              widget.match.nomEquipe(equipe),
+              match.nomEquipe(equipe),
               style: Theme.of(context).textTheme.titleMedium,
             ),
 
-            for (final Joueur joueur in widget.match.joueurs.where(
+            for (final Joueur joueur in match.joueurs.where(
               (Joueur joueur) => joueur.equipe == equipe,
             ))
               ListTile(
