@@ -42,28 +42,41 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
           ),
           SizedBox(height: 12),
           Container(
-            padding: EdgeInsets.symmetric(vertical: 16, horizontal: 18),
+            padding: EdgeInsets.symmetric(vertical: 18, horizontal: 18),
             decoration: BoxDecoration(
               color: couleurs.primaryContainer,
               borderRadius: BorderRadius.circular(18),
             ),
-            child: Column(
+            child: Row(
               children: [
+                Expanded(
+                  child: Text(
+                    match.nomEquipe(1),
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: couleurs.onPrimaryContainer,
+                    ),
+                  ),
+                ),
                 Text(
-                  '${match.nomEquipe(1)} - ${match.scoreEquipe1}',
+                  '${match.scoreEquipe1} - ${match.scoreEquipe2}',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
                     color: couleurs.onPrimaryContainer,
                   ),
                 ),
-                SizedBox(height: 6),
-                Text(
-                  '${match.scoreEquipe2} - ${match.nomEquipe(2)}',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: couleurs.onPrimaryContainer,
+                Expanded(
+                  child: Text(
+                    match.nomEquipe(2),
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: couleurs.onPrimaryContainer,
+                    ),
                   ),
                 ),
               ],
