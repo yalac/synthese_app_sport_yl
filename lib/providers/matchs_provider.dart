@@ -4,6 +4,15 @@ import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/services/database_service.dart';
 
 class MatchsProvider extends ChangeNotifier {
+  MatchsProvider() {
+    _instance = this;
+  }
+
+  static MatchsProvider? _instance;
+
+  /// Dernier provider actif. Il sert a prevenir les autres providers.
+  static MatchsProvider? get instance => _instance;
+
   final DatabaseService _baseDonnees = getIt<DatabaseService>();
   Future<List<EnregistrementMatch>>? _future;
   Future<List<String>>? _catalogue;

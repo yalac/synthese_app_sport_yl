@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:synthese_app_sport_yl/locator.dart';
+import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/services/database_service.dart';
 
 class JoueursProvider extends ChangeNotifier {
@@ -10,6 +11,7 @@ class JoueursProvider extends ChangeNotifier {
   Future<void> ajouter(String nom) async {
     await _baseDonnees.ajouterJoueur(nom);
     _future = _baseDonnees.lireJoueurs();
+    MatchsProvider.instance?.rechargerCatalogue();
     notifyListeners();
   }
 }

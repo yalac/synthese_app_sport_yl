@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
+import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 
 import '../helpers/setup_test_locator.dart';
 import '../mocks/mock_database_service.dart';
@@ -11,6 +12,7 @@ void main() {
   setUp(() {
     base = MockDatabaseService();
     setupTestLocator(baseDonnees: base);
+    when(() => base.lireNomsCatalogue()).thenAnswer((_) async => ['Yanis']);
   });
 
   test('la liste est lue une seule fois', () async {
@@ -32,5 +34,19 @@ void main() {
     await provider.ajouter('Lina');
     verify(() => base.ajouterJoueur('Lina')).called(1);
     expect(notifie, isTrue);
+  });
+
+  test('ajouter vide le cache du catalogue', () async {
+    when(() => base.lireJoueurs()).thenAnswer((_) async => ['Yanis']);
+    when(() => base.ajouterJoueur(any())).thenAnswer((_) async {});
+
+    final MatchsProvider matchs = MatchsProvider();
+    await matchs.catalogue;
+
+    final JoueursProvider provider = JoueursProvider();
+    await provider.ajouter('Lina');
+    await matchs.catalogue;
+
+    verify(() => base.lireNomsCatalogue()).called(2);
   });
 }
