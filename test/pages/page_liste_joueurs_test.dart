@@ -130,6 +130,27 @@ void main() {
     expect(find.text('Lina'), findsNothing);
   });
 
+  testWidgets('affiche un message si la recherche est vide', (
+    WidgetTester tester,
+  ) async {
+    final MockMatchsProvider provider = creerProvider(
+      matchs: <EnregistrementMatch>[
+        creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
+      ],
+    );
+
+    await afficher(tester, provider);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Aucun joueur ne correspond à ta recherche'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('affiche un point d\'interrogation sans nom', (
     WidgetTester tester,
   ) async {
