@@ -26,6 +26,7 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
     final String vainqueur = match.equipeUneGagne
         ? match.nomEquipe(1)
         : match.nomEquipe(2);
@@ -33,20 +34,61 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
     return Scaffold(
       appBar: AppBar(title: Text('Détail du match')),
       body: ListView(
-        padding: EdgeInsets.all(15),
+        padding: EdgeInsets.all(16),
         children: [
-          Text('${match.sport.nom} - ${_date(match.date)}'),
-          SizedBox(height: 10),
-          Text('${match.nomEquipe(1)} - ${match.scoreEquipe1}'),
           Text(
-            '${match.scoreEquipe2} - ${match.nomEquipe(2)}',
-            style: Theme.of(context).textTheme.headlineSmall,
+            '${match.sport.nom} - ${_date(match.date)}',
+            style: TextStyle(fontSize: 12, color: couleurs.outline),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 16, horizontal: 18),
+            decoration: BoxDecoration(
+              color: couleurs.primaryContainer,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  '${match.nomEquipe(1)} - ${match.scoreEquipe1}',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: couleurs.onPrimaryContainer,
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  '${match.scoreEquipe2} - ${match.nomEquipe(2)}',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: couleurs.onPrimaryContainer,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 12),
 
-          if (match.sets.isNotEmpty) Text('Sets : ${match.setsAfficher}'),
-          Text('$vainqueur remporte le match'),
-          if (match.duree > 0) Text('Durée : ${formaterDuree(match.duree)}'),
+          if (match.sets.isNotEmpty)
+            Text(
+              'Sets : ${match.setsAfficher}',
+              style: TextStyle(fontSize: 13, color: couleurs.onSurface),
+            ),
+          Text(
+            '$vainqueur remporte le match',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: couleurs.primary,
+            ),
+          ),
+          if (match.duree > 0)
+            Text(
+              'Durée : ${formaterDuree(match.duree)}',
+              style: TextStyle(fontSize: 13, color: couleurs.outline),
+            ),
 
           BoutonModifierScore(
             match: match,
@@ -62,7 +104,11 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
           for (int equipe = 1; equipe <= 2; equipe++) ...[
             Text(
               match.nomEquipe(equipe),
-              style: Theme.of(context).textTheme.titleMedium,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: couleurs.outline,
+              ),
             ),
 
             for (final Joueur joueur in match.joueurs.where(
@@ -70,7 +116,7 @@ class _PageDetailMatchState extends State<PageDetailMatch> {
             ))
               ListTile(
                 dense: true,
-                leading: Icon(Icons.person_outlined),
+                leading: Icon(Icons.person_outlined, color: couleurs.primary),
                 title: Text(joueur.nom),
               ),
             SizedBox(height: 10),
