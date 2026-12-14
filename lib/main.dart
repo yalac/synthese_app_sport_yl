@@ -8,6 +8,7 @@ import 'package:synthese_app_sport_yl/pages/page_principale.dart';
 import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
+import 'package:synthese_app_sport_yl/theme/theme_app.dart';
 
 // coverage:ignore-start
 void main() {
@@ -42,15 +43,8 @@ class MySportApp extends StatelessWidget {
                   Widget? child,
                 ) {
                   return MaterialApp(
-                    theme: ThemeData(
-                      colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-                    ),
-                    darkTheme: ThemeData(
-                      colorScheme: ColorScheme.fromSeed(
-                        seedColor: Colors.teal,
-                        brightness: Brightness.dark,
-                      ),
-                    ),
+                    theme: themeApp(),
+                    darkTheme: themeApp(brightness: Brightness.dark),
                     themeMode: prefs.modeTheme,
                     home: PagePrincipale(),
                   );
