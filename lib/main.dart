@@ -9,6 +9,7 @@ import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
+// coverage:ignore-start
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -20,6 +21,7 @@ void main() {
   setupLocator();
   runApp(MySportApp());
 }
+// coverage:ignore-end
 
 class MySportApp extends StatelessWidget {
   const MySportApp({super.key});
