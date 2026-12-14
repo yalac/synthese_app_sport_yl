@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
+import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
@@ -91,6 +92,42 @@ class _PageParametresState extends State<PageParametres> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text('Matchs supprimés')));
+  }
+
+  Future<void> _viderJoueurs() async {
+    final bool? confirme = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Vider la liste des joueurs ?'),
+        content: Text(
+          'Les joueurs disparaissent de la liste. Les matchs enregistrés ne changent pas',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('Vider'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirme != true || !mounted) {
+      return;
+    }
+
+    final JoueursProvider joueurs = context.read<JoueursProvider>();
+    await joueurs.supprimerTous();
+    if (!mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('Liste des joueurs vidée')));
   }
 
   Future<void> _effacerNom() async {
@@ -205,6 +242,12 @@ class _PageParametresState extends State<PageParametres> {
             onPressed: _supprimerTous,
             icon: Icon(Icons.delete_forever_outlined),
             label: Text('Supprimer tous les matchs'),
+          ),
+          SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _viderJoueurs,
+            icon: Icon(Icons.group_remove_outlined),
+            label: Text('Vider la liste des joueurs'),
           ),
           SizedBox(height: 10),
           OutlinedButton.icon(
