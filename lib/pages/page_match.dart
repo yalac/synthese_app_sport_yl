@@ -80,6 +80,8 @@ class _PageMatchState extends State<PageMatch> {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.config.sport.nom),
@@ -93,15 +95,16 @@ class _PageMatchState extends State<PageMatch> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(15),
+        padding: EdgeInsets.all(16),
         child: Column(
           children: [
             Text(
               'Set en $_cible points, 2 points d\'écart - '
               '${widget.config.sport.setsPourGagner} sets gagnants',
-              style: Theme.of(context).textTheme.bodySmall,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: couleurs.outline),
             ),
-            SizedBox(height: 15),
+            SizedBox(height: 16),
 
             Equipe(
               nom: widget.config.nomEquipe(1),
@@ -110,7 +113,7 @@ class _PageMatchState extends State<PageMatch> {
               moins: () => _ajouter(1, -1),
               plusActif: !_setTermine,
             ),
-            SizedBox(height: 25),
+            SizedBox(height: 22),
 
             Equipe(
               nom: widget.config.nomEquipe(2),
@@ -119,19 +122,42 @@ class _PageMatchState extends State<PageMatch> {
               moins: () => _ajouter(2, -1),
               plusActif: !_setTermine,
             ),
-            SizedBox(height: 15),
+            SizedBox(height: 18),
 
-            Text('Sets : $_sets1 - $_sets2'),
-            if (_sets.isNotEmpty)
-              Text(_sets.map((ScoreSet set) => set.afficher).join(', ')),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+              decoration: BoxDecoration(
+                color: couleurs.primaryContainer,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                'Sets : $_sets1 - $_sets2',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: couleurs.onPrimaryContainer,
+                ),
+              ),
+            ),
+            if (_sets.isNotEmpty) ...[
+              SizedBox(height: 10),
+              Text(
+                _sets.map((ScoreSet set) => set.afficher).join(', '),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: couleurs.outline),
+              ),
+            ],
           ],
         ),
       ),
       bottomNavigationBar: Padding(
-        padding: EdgeInsets.all(15),
-        child: ElevatedButton(
-          onPressed: _setTermine ? _validerSet : null,
-          child: Text('Valider le set'),
+        padding: EdgeInsets.all(16),
+        child: SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: _setTermine ? _validerSet : null,
+            child: Text('Valider le set'),
+          ),
         ),
       ),
     );
