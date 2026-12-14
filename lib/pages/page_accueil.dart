@@ -14,23 +14,40 @@ class PageAccueil extends StatelessWidget {
     return '$jour/$mois/${date.year}';
   }
 
+  Widget _carte(BuildContext context, Widget enfant) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      color: couleurs.surface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 1,
+      shadowColor: Color(0x22000000),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: enfant,
+    );
+  }
+
   Widget _resume(
     BuildContext context,
     AsyncSnapshot<List<EnregistrementMatch>> snapshot,
   ) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+
     if (snapshot.hasError) {
-      return Card(
-        child: ListTile(
-          leading: Icon(Icons.error_outline),
+      return _carte(
+        context,
+        ListTile(
+          leading: Icon(Icons.error_outline, color: couleurs.error),
           title: Text('Résumé indisponible'),
         ),
       );
     }
 
     if (snapshot.connectionState == ConnectionState.waiting) {
-      return Card(
-        child: ListTile(
-          leading: Icon(Icons.hourglass_empty),
+      return _carte(
+        context,
+        ListTile(
+          leading: Icon(Icons.hourglass_empty, color: couleurs.outline),
           title: Text('Chargement...'),
         ),
       );
@@ -40,9 +57,10 @@ class PageAccueil extends StatelessWidget {
         snapshot.data ?? <EnregistrementMatch>[];
 
     if (liste.isEmpty) {
-      return Card(
-        child: ListTile(
-          leading: Icon(Icons.sports),
+      return _carte(
+        context,
+        ListTile(
+          leading: Icon(Icons.sports, color: couleurs.primary),
           title: Text('Aucun match enregistré'),
           subtitle: Text('Commence par créer un match'),
         ),
@@ -54,16 +72,22 @@ class PageAccueil extends StatelessWidget {
           a.date.isAfter(b.date) ? a : b,
     );
 
-    return Card(
-      child: ListTile(
-        leading: Icon(Icons.insights),
+    return _carte(
+      context,
+      ListTile(
+        leading: Icon(Icons.insights, color: couleurs.primary),
         title: Text(
           liste.length == 1
               ? '1 match enregistré'
               : '${liste.length} match enregistrés',
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: couleurs.onSurface,
+          ),
         ),
         subtitle: Text(
           'Dernier : ${dernier.sport.nom} le ${_date(dernier.date)}',
+          style: TextStyle(fontSize: 12, color: couleurs.outline),
         ),
       ),
     );
@@ -72,6 +96,7 @@ class PageAccueil extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: Text('Accueil')),
@@ -83,21 +108,38 @@ class PageAccueil extends StatelessWidget {
               AsyncSnapshot<List<EnregistrementMatch>> snapshot,
             ) {
               return ListView(
+                padding: EdgeInsets.all(16),
                 children: [
                   _resume(context, snapshot),
+                  SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () => onOnglet(1),
                     child: Text('Nouveau match'),
                   ),
+                  SizedBox(height: 10),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: couleurs.primaryContainer,
+                      foregroundColor: couleurs.onPrimaryContainer,
+                    ),
                     onPressed: () => onOnglet(2),
                     child: Text('Historique'),
                   ),
+                  SizedBox(height: 10),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: couleurs.primaryContainer,
+                      foregroundColor: couleurs.onPrimaryContainer,
+                    ),
                     onPressed: () => onOnglet(3),
                     child: Text('Classement'),
                   ),
+                  SizedBox(height: 10),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: couleurs.primaryContainer,
+                      foregroundColor: couleurs.onPrimaryContainer,
+                    ),
                     onPressed: () => onOnglet(4),
                     child: Text('Joueurs'),
                   ),
