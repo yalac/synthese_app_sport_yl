@@ -17,6 +17,8 @@ class MockMatchsProvider extends Mock implements MatchsProvider {}
 
 class MockPreferencesProvider extends Mock implements PreferencesProvider {}
 
+class FakeEnregistrementMatch extends Fake implements EnregistrementMatch {}
+
 EnregistrementMatch creerResultat() {
   return EnregistrementMatch(
     sport: Sport.listTousSports.first,
@@ -78,6 +80,10 @@ Future<void> afficher(
 }
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(FakeEnregistrementMatch());
+  });
+
   testWidgets('affiche les champs du match', (WidgetTester tester) async {
     await afficher(
       tester,

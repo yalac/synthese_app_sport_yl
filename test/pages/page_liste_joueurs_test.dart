@@ -108,9 +108,9 @@ void main() {
     expect(find.text('Yanis'), findsOneWidget);
     expect(find.text('Lina'), findsOneWidget);
     expect(find.text('Ana'), findsOneWidget);
-    expect(find.text('1 match - 1 victoires'), findsOneWidget);
-    expect(find.text('1 match - 0 victoires'), findsOneWidget);
-    expect(find.text('0 match - 0 victoires'), findsOneWidget);
+    expect(find.text('1 match - 1 victoire'), findsOneWidget);
+    expect(find.text('1 match - 0 victoire'), findsOneWidget);
+    expect(find.text('0 match - 0 victoire'), findsOneWidget);
   });
 
   testWidgets('filtre la liste avec la recherche', (WidgetTester tester) async {
