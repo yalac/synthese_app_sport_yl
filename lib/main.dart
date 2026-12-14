@@ -42,8 +42,15 @@ class MySportApp extends StatelessWidget {
                   Widget? child,
                 ) {
                   return MaterialApp(
-                    theme: ThemeData(brightness: Brightness.light),
-                    darkTheme: ThemeData(brightness: Brightness.dark),
+                    theme: ThemeData(
+                      colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+                    ),
+                    darkTheme: ThemeData(
+                      colorScheme: ColorScheme.fromSeed(
+                        seedColor: Colors.teal,
+                        brightness: Brightness.dark,
+                      ),
+                    ),
                     themeMode: prefs.modeTheme,
                     home: PagePrincipale(),
                   );
