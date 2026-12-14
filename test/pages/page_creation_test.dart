@@ -225,6 +225,10 @@ void main() {
 
     verify(() => matchs.ajouter(resultat)).called(1);
     expect(find.text('Match enregistré : 6 - 2'), findsOneWidget);
+    expect(
+      tester.widget<SnackBar>(find.byType(SnackBar)).duration,
+      const Duration(seconds: 3),
+    );
   });
 
   testWidgets('annule le match enregistre', (WidgetTester tester) async {

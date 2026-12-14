@@ -45,6 +45,18 @@ class _PageParametresState extends State<PageParametres> {
     super.dispose();
   }
 
+  void _message(String texte) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(texte),
+          duration: Duration(seconds: 3),
+          showCloseIcon: true,
+        ),
+      );
+  }
+
   Future<void> _enregistrer() async {
     final PreferencesProvider prefs = context.read<PreferencesProvider>();
     final JoueursProvider joueurs = context.read<JoueursProvider>();
@@ -65,9 +77,7 @@ class _PageParametresState extends State<PageParametres> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('Préférences enregistrées')));
+    _message('Préférences enregistrées');
   }
 
   Future<void> _supprimerTous() async {
@@ -102,9 +112,7 @@ class _PageParametresState extends State<PageParametres> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('Matchs supprimés')));
+    _message('Matchs supprimés');
   }
 
   Future<void> _viderJoueurs() async {
@@ -142,13 +150,7 @@ class _PageParametresState extends State<PageParametres> {
     }
 
     _pseudo.clear();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('Liste des joueurs vidée, ton nom sera redemandé'),
-        ),
-      );
+    _message('Liste des joueurs vidée, ton nom sera redemandé');
   }
 
   Future<void> _effacerNom() async {
@@ -187,11 +189,7 @@ class _PageParametresState extends State<PageParametres> {
     }
 
     _pseudo.clear();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('Nom effacé, relance l\'application')),
-      );
+    _message('Nom effacé, relance l\'application');
   }
 
   @override

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/configuration_match.dart';
@@ -132,20 +130,23 @@ class _PageCreationState extends State<PageCreation> {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Match enregistré : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            'Match enregistré : ${match.scoreEquipe1} - ${match.scoreEquipe2}',
+          ),
+          duration: Duration(seconds: 3),
+          showCloseIcon: true,
+          action: SnackBarAction(
+            label: 'Annuler',
+            onPressed: () => provider.supprimerUn(id),
+          ),
         ),
-        action: SnackBarAction(
-          label: 'Annuler',
-          onPressed: () => provider.supprimerUn(id),
-        ),
-      ),
-    );
+      );
   }
 
-  @override
   @override
   Widget build(BuildContext context) {
     final PreferencesProvider prefs = context.watch<PreferencesProvider>();

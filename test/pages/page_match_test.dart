@@ -55,6 +55,13 @@ void ajouterPoints(WidgetTester tester, bool equipeUne, int nombre) {
   }
 }
 
+void ajouterPointsDesDeux(WidgetTester tester, int nombre) {
+  for (int i = 0; i < nombre; i++) {
+    tester.widget<Equipe>(find.byType(Equipe).first).plus();
+    tester.widget<Equipe>(find.byType(Equipe).last).plus();
+  }
+}
+
 void main() {
   final int cible = Sport.listTousSports.first.pointsPourGagner;
 
@@ -122,8 +129,7 @@ void main() {
   testWidgets('desactive le bouton a egalite', (WidgetTester tester) async {
     await afficher(tester);
 
-    ajouterPoints(tester, true, cible);
-    ajouterPoints(tester, false, cible);
+    ajouterPointsDesDeux(tester, cible);
     await tester.pump();
 
     final ElevatedButton bouton = tester.widget<ElevatedButton>(
@@ -138,8 +144,8 @@ void main() {
   ) async {
     await afficher(tester);
 
-    ajouterPoints(tester, true, cible);
-    ajouterPoints(tester, false, cible - 1);
+    ajouterPointsDesDeux(tester, cible - 1);
+    tester.widget<Equipe>(find.byType(Equipe).first).plus();
     await tester.pump();
 
     final ElevatedButton bouton = tester.widget<ElevatedButton>(

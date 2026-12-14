@@ -30,7 +30,14 @@ class BoutonModifierScore extends StatelessWidget {
 
     onModifie(nouveau);
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Score modifié')));
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Score modifié'),
+          duration: Duration(seconds: 3),
+          showCloseIcon: true,
+        ),
+      );
   }
 
   @override
