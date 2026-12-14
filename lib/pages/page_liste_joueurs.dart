@@ -5,6 +5,7 @@ import 'package:synthese_app_sport_yl/models/ligne_classement.dart';
 import 'package:synthese_app_sport_yl/pages/page_joueur.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/utils/classement.dart';
+import 'package:synthese_app_sport_yl/utils/texte.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
@@ -140,13 +141,23 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
                           final String initiale = ligne.nom.isEmpty
                               ? '?'
                               : ligne.nom.substring(0, 1).toLowerCase();
+                          final String motMatch = accorder(
+                            ligne.matchJouer,
+                            'match',
+                            'matchs',
+                          );
+                          final String motVictoire = accorder(
+                            ligne.nombreVictoires,
+                            'victoire',
+                            'victoires',
+                          );
 
                           return ListTile(
                             leading: CircleAvatar(child: Text(initiale)),
                             title: Text(ligne.nom),
                             subtitle: Text(
-                              '${ligne.matchJouer} match - '
-                              '${ligne.nombreVictoires} - victoires',
+                              '${ligne.matchJouer} $motMatch - '
+                              '${ligne.nombreVictoires} $motVictoire',
                             ),
                             trailing: Icon(Icons.chevron_right),
                             onTap: () {
