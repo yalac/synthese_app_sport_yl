@@ -218,6 +218,25 @@ class _PageParametresState extends State<PageParametres> {
     );
   }
 
+  Widget _actionDangereuse(
+    BuildContext context, {
+    required IconData icone,
+    required String libelle,
+    required VoidCallback onTap,
+  }) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+    return ListTile(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      leading: Icon(icone, color: couleurs.error),
+      title: Text(
+        libelle,
+        style: TextStyle(fontSize: 14, color: couleurs.error),
+      ),
+      trailing: Icon(Icons.chevron_right, color: couleurs.outline),
+      onTap: onTap,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final PreferencesProvider prefs = context.watch<PreferencesProvider>();
@@ -310,33 +329,41 @@ class _PageParametresState extends State<PageParametres> {
             ),
           ),
           SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: _supprimerTous,
-            icon: Icon(Icons.delete_forever_outlined),
-            label: Text('Supprimer tous les matchs'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: couleurs.error,
-              side: BorderSide(color: couleurs.error),
+          Container(
+            decoration: BoxDecoration(
+              color: couleurs.surface,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x1F3A2070),
+                  blurRadius: 12,
+                  offset: Offset(0, 4),
+                ),
+              ],
             ),
-          ),
-          SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: _viderJoueurs,
-            icon: Icon(Icons.group_remove_outlined),
-            label: Text('Vider la liste des joueurs'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: couleurs.error,
-              side: BorderSide(color: couleurs.error),
-            ),
-          ),
-          SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: _effacerNom,
-            icon: Icon(Icons.person_off_outlined),
-            label: Text('Effacer mon nom'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: couleurs.error,
-              side: BorderSide(color: couleurs.error),
+            child: Column(
+              children: [
+                _actionDangereuse(
+                  context,
+                  icone: Icons.delete_forever_outlined,
+                  libelle: 'Supprimer tous les matchs',
+                  onTap: _supprimerTous,
+                ),
+                Divider(height: 1),
+                _actionDangereuse(
+                  context,
+                  icone: Icons.group_remove_outlined,
+                  libelle: 'Vider la liste des joueurs',
+                  onTap: _viderJoueurs,
+                ),
+                Divider(height: 1),
+                _actionDangereuse(
+                  context,
+                  icone: Icons.person_off_outlined,
+                  libelle: 'Effacer mon nom',
+                  onTap: _effacerNom,
+                ),
+              ],
             ),
           ),
         ],
