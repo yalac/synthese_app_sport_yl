@@ -78,6 +78,8 @@ class _PagePrincipaleState extends State<PagePrincipale> {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+
     return Scaffold(
       body: IndexedStack(
         index: _index,
@@ -93,6 +95,12 @@ class _PagePrincipaleState extends State<PagePrincipale> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         type: BottomNavigationBarType.fixed,
+        backgroundColor: couleurs.surface,
+        selectedItemColor: couleurs.primary,
+        unselectedItemColor: couleurs.outline,
+        selectedFontSize: 11,
+        unselectedFontSize: 11,
+        elevation: 8,
         onTap: _allerA,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
