@@ -47,7 +47,7 @@ MockMatchsProvider creerMatchs(EnregistrementMatch resultat) {
         ? <EnregistrementMatch>[resultat.copyWith(id: 7)]
         : <EnregistrementMatch>[resultat.copyWith(id: 1)];
   });
-  when(() => matchs.ajouter(resultat)).thenAnswer((_) async {});
+  when(() => matchs.ajouter(any())).thenAnswer((_) async => 1);
   when(() => matchs.supprimerUn(1)).thenAnswer((_) async {});
   return matchs;
 }

@@ -6,6 +6,7 @@ import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 
 import '../helpers/setup_test_locator.dart';
 import '../mocks/mock_database_service.dart';
+import '../widgets/bouton_modifier_score_test.dart';
 
 void main() {
   late MockDatabaseService base;
@@ -162,6 +163,15 @@ void main() {
       await provider.catalogue;
 
       verify(() => base.lireNomsCatalogue()).called(2);
+    });
+
+    test('ajouter retourne l id du match', () async {
+      when(() => base.ajouterMatch(any())).thenAnswer((_) async => 7);
+      final MatchsProvider provider = MatchsProvider();
+
+      final int id = await provider.ajouter(creerMatch());
+
+      expect(id, 7);
     });
   });
 }
