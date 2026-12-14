@@ -77,20 +77,23 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: Text('Joueurs')),
       body: Padding(
-        padding: EdgeInsets.all(15),
+        padding: EdgeInsets.all(16),
         child: Column(
           children: [
             SearchBar(
               hintText: 'Rechercher un joueur',
               leading: Icon(Icons.search),
+              backgroundColor: WidgetStatePropertyAll<Color?>(couleurs.surface),
               onChanged: (String valeur) {
                 setState(() => _recherche = valeur);
               },
             ),
+            SizedBox(height: 12),
             Expanded(
               child: FutureBuilder<DonneesJoueurs>(
                 future: _charger(provider),
@@ -145,9 +148,10 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
                       }
 
                       return ListView.separated(
+                        padding: EdgeInsets.only(bottom: 12),
                         itemCount: filtres.length,
                         separatorBuilder: (BuildContext context, int index) =>
-                            Divider(height: 1),
+                            SizedBox(height: 8),
                         itemBuilder: (BuildContext context, int index) {
                           final LigneClassement ligne = filtres[index];
                           final String initiale = ligne.nom.isEmpty
@@ -164,23 +168,50 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
                             'victoires',
                           );
 
-                          return ListTile(
-                            leading: CircleAvatar(child: Text(initiale)),
-                            title: Text(ligne.nom),
-                            subtitle: Text(
-                              '${ligne.matchJouer} $motMatch - '
-                              '${ligne.nombreVictoires} $motVictoire',
-                            ),
-                            trailing: Icon(Icons.chevron_right),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute<void>(
-                                  builder: (BuildContext context) =>
-                                      PageJoueur(nom: ligne.nom, ligne: ligne),
+                          return Material(
+                            color: couleurs.surface,
+                            borderRadius: BorderRadius.circular(14),
+                            child: ListTile(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              leading: CircleAvatar(
+                                backgroundColor: couleurs.primary,
+                                foregroundColor: couleurs.onPrimary,
+                                child: Text(initiale),
+                              ),
+                              title: Text(
+                                ligne.nom,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: couleurs.onSurface,
                                 ),
-                              );
-                            },
+                              ),
+                              subtitle: Text(
+                                '${ligne.matchJouer} $motMatch - '
+                                '${ligne.nombreVictoires} $motVictoire',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: couleurs.outline,
+                                ),
+                              ),
+                              trailing: Icon(
+                                Icons.chevron_right,
+                                color: couleurs.outline,
+                              ),
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute<void>(
+                                    builder: (BuildContext context) =>
+                                        PageJoueur(
+                                          nom: ligne.nom,
+                                          ligne: ligne,
+                                        ),
+                                  ),
+                                );
+                              },
+                            ),
                           );
                         },
                       );
