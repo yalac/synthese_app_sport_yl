@@ -150,6 +150,8 @@ class _PageCreationState extends State<PageCreation> {
   @override
   Widget build(BuildContext context) {
     final PreferencesProvider prefs = context.watch<PreferencesProvider>();
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+
     if (!_sportModifie) {
       final int index = Sport.listTousSports.indexWhere(
         (Sport sport) => sport.id == prefs.sport,
@@ -160,56 +162,77 @@ class _PageCreationState extends State<PageCreation> {
     return Scaffold(
       appBar: AppBar(title: Text('Nouveau match')),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(15),
+        padding: EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DropdownButtonFormField<Sport>(
-              initialValue: _sport,
-              decoration: InputDecoration(labelText: 'Sport'),
-              items: [
-                for (final Sport sport in Sport.listTousSports)
-                  DropdownMenuItem<Sport>(value: sport, child: Text(sport.nom)),
-              ],
-              onChanged: (Sport? sport) {
-                if (sport != null) {
-                  setState(() {
-                    _sport = sport;
-                    _sportModifie = true;
-                  });
-                }
-              },
+            Container(
+              padding: EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: couleurs.surface,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x14000000),
+                    blurRadius: 12,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  DropdownButtonFormField<Sport>(
+                    initialValue: _sport,
+                    decoration: InputDecoration(labelText: 'Sport'),
+                    items: [
+                      for (final Sport sport in Sport.listTousSports)
+                        DropdownMenuItem<Sport>(
+                          value: sport,
+                          child: Text(sport.nom),
+                        ),
+                    ],
+                    onChanged: (Sport? sport) {
+                      if (sport != null) {
+                        setState(() {
+                          _sport = sport;
+                          _sportModifie = true;
+                        });
+                      }
+                    },
+                  ),
+                  SizedBox(height: 16),
+                  DropdownButtonFormField<String>(
+                    initialValue: _equipe1,
+                    decoration: InputDecoration(labelText: 'Equipe 1'),
+                    items: [
+                      for (final String nom in _noms)
+                        DropdownMenuItem<String>(value: nom, child: Text(nom)),
+                    ],
+                    onChanged: (String? nom) => setState(() => _equipe1 = nom),
+                  ),
+                  SizedBox(height: 16),
+                  DropdownButtonFormField<String>(
+                    initialValue: _equipe2,
+                    decoration: InputDecoration(labelText: 'Equipe 2'),
+                    items: [
+                      for (final String nom in _noms)
+                        DropdownMenuItem<String>(value: nom, child: Text(nom)),
+                    ],
+                    onChanged: (String? nom) => setState(() => _equipe2 = nom),
+                  ),
+                  SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _nouveauJoueur,
+                      icon: Icon(Icons.person_add_alt_outlined),
+                      label: Text('Nouveau joueur'),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            SizedBox(height: 15),
-
-            DropdownButtonFormField<String>(
-              initialValue: _equipe1,
-              decoration: InputDecoration(labelText: 'Equipe 1'),
-              items: [
-                for (final String nom in _noms)
-                  DropdownMenuItem<String>(value: nom, child: Text(nom)),
-              ],
-              onChanged: (String? nom) => setState(() => _equipe1 = nom),
-            ),
-            SizedBox(height: 15),
-
-            DropdownButtonFormField<String>(
-              initialValue: _equipe2,
-              decoration: InputDecoration(labelText: 'Equipe 2'),
-              items: [
-                for (final String nom in _noms)
-                  DropdownMenuItem<String>(value: nom, child: Text(nom)),
-              ],
-              onChanged: (String? nom) => setState(() => _equipe2 = nom),
-            ),
-            SizedBox(height: 15),
-
-            TextButton.icon(
-              onPressed: _nouveauJoueur,
-              icon: Icon(Icons.person_add_alt_outlined),
-              label: Text('Nouveau joueur'),
-            ),
-            SizedBox(height: 25),
-
+            SizedBox(height: 24),
             ElevatedButton(
               onPressed: _pret ? _demarrer : null,
               child: Text('Démarrer'),
