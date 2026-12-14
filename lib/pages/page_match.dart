@@ -82,7 +82,7 @@ class _PageMatchState extends State<PageMatch> {
           ),
         ],
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.all(15),
         child: Column(
           children: [

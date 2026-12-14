@@ -170,7 +170,7 @@ class _PageCreationState extends State<PageCreation> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Nouveau match')),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.all(15),
         child: Column(
           children: [
