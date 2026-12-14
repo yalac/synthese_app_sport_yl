@@ -34,11 +34,18 @@ EnregistrementMatch creerMatch({
   );
 }
 
-Future<void> afficher(WidgetTester tester, MockMatchsProvider provider) async {
+Future<void> afficher(
+  WidgetTester tester,
+  MockMatchsProvider provider, {
+  Brightness brightness = Brightness.light,
+}) async {
   await tester.pumpWidget(
     ChangeNotifierProvider<MatchsProvider>.value(
       value: provider,
-      child: MaterialApp(home: PageClassement()),
+      child: MaterialApp(
+        theme: ThemeData(brightness: brightness),
+        home: PageClassement(),
+      ),
     ),
   );
 }
@@ -124,6 +131,21 @@ void main() {
     expect(find.text('Yanis'), findsOneWidget);
     expect(find.text('Lina'), findsOneWidget);
     expect(find.text('Ana'), findsOneWidget);
+  });
+
+  testWidgets('affiche le tableau en mode sombre', (WidgetTester tester) async {
+    final MockMatchsProvider provider = MockMatchsProvider();
+    when(() => provider.matchs).thenAnswer(
+      (_) async => <EnregistrementMatch>[
+        creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
+      ],
+    );
+
+    await afficher(tester, provider, brightness: Brightness.dark);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DataTable), findsOneWidget);
+    expect(find.text('Yanis'), findsOneWidget);
   });
 
   testWidgets('un appui sur une ligne ouvre le joueur', (
