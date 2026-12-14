@@ -192,9 +192,36 @@ class _PageParametresState extends State<PageParametres> {
     _message('Nom effacé, relance l\'application');
   }
 
+  Widget _etiquette(BuildContext context, String texte) {
+    return Padding(
+      padding: EdgeInsets.only(left: 2, bottom: 6),
+      child: Text(
+        texte,
+        style: TextStyle(
+          fontSize: 12,
+          color: Theme.of(context).colorScheme.outline,
+        ),
+      ),
+    );
+  }
+
+  Widget _liste(BuildContext context, Widget enfant) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: couleurs.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: couleurs.outline),
+      ),
+      child: enfant,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final PreferencesProvider prefs = context.watch<PreferencesProvider>();
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
 
     if (!_focus.hasFocus && _pseudo.text != prefs.pseudo) {
       _pseudo.text = prefs.pseudo;
@@ -203,90 +230,114 @@ class _PageParametresState extends State<PageParametres> {
     return Scaffold(
       appBar: AppBar(title: Text('Paramètres')),
       body: ListView(
-        padding: EdgeInsets.all(15),
+        padding: EdgeInsets.all(16),
         children: [
           TextField(
             controller: _pseudo,
             focusNode: _focus,
-            decoration: InputDecoration(
-              labelText: 'Pseudo',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(labelText: 'Pseudo'),
+          ),
+          SizedBox(height: 16),
+
+          _etiquette(context, 'Sport par défaut'),
+          _liste(
+            context,
+            DropdownButton<String>(
+              value: _sport,
+              isExpanded: true,
+              underline: SizedBox.shrink(),
+              items: Sport.listTousSports
+                  .map(
+                    (Sport sport) => DropdownMenuItem<String>(
+                      value: sport.id,
+                      child: Text(sport.nom),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (String? valeur) {
+                if (valeur != null) {
+                  setState(() {
+                    _sport = valeur;
+                  });
+                }
+              },
             ),
           ),
-          SizedBox(height: 15),
+          SizedBox(height: 16),
 
-          DropdownButton<String>(
-            value: _sport,
-            isExpanded: true,
-            items: Sport.listTousSports
-                .map(
-                  (Sport sport) => DropdownMenuItem<String>(
-                    value: sport.id,
-                    child: Text(sport.nom),
-                  ),
-                )
-                .toList(),
-            onChanged: (String? valeur) {
-              if (valeur != null) {
-                setState(() {
-                  _sport = valeur;
-                });
-              }
-            },
-          ),
-          SizedBox(height: 15),
-          DropdownButton<String>(
-            value: _theme,
-            isExpanded: true,
-            items: [
-              DropdownMenuItem<String>(
-                value: 'systeme',
-                child: Text('Thème du système'),
-              ),
-              DropdownMenuItem<String>(
-                value: 'clair',
-                child: Text('Thème clair'),
-              ),
-              DropdownMenuItem<String>(
-                value: 'sombre',
-                child: Text('Thème sombre'),
-              ),
-            ],
-            onChanged: (String? valeur) {
-              if (valeur != null) {
-                setState(() {
-                  _theme = valeur;
-                });
-                context.read<PreferencesProvider>().setTheme(valeur);
-              }
-            },
+          _etiquette(context, 'Apparence'),
+          _liste(
+            context,
+            DropdownButton<String>(
+              value: _theme,
+              isExpanded: true,
+              underline: SizedBox.shrink(),
+              items: [
+                DropdownMenuItem<String>(
+                  value: 'systeme',
+                  child: Text('Thème du système'),
+                ),
+                DropdownMenuItem<String>(
+                  value: 'clair',
+                  child: Text('Thème clair'),
+                ),
+                DropdownMenuItem<String>(
+                  value: 'sombre',
+                  child: Text('Thème sombre'),
+                ),
+              ],
+              onChanged: (String? valeur) {
+                if (valeur != null) {
+                  setState(() {
+                    _theme = valeur;
+                  });
+                  context.read<PreferencesProvider>().setTheme(valeur);
+                }
+              },
+            ),
           ),
 
-          SizedBox(height: 25),
+          SizedBox(height: 24),
           ElevatedButton(onPressed: _enregistrer, child: Text('Enregistrer')),
 
           Divider(height: 40),
           Text(
             'Zone dangereuse',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: couleurs.error,
+            ),
           ),
           SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: _supprimerTous,
             icon: Icon(Icons.delete_forever_outlined),
             label: Text('Supprimer tous les matchs'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: couleurs.error,
+              side: BorderSide(color: couleurs.error),
+            ),
           ),
           SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: _viderJoueurs,
             icon: Icon(Icons.group_remove_outlined),
             label: Text('Vider la liste des joueurs'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: couleurs.error,
+              side: BorderSide(color: couleurs.error),
+            ),
           ),
           SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: _effacerNom,
             icon: Icon(Icons.person_off_outlined),
             label: Text('Effacer mon nom'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: couleurs.error,
+              side: BorderSide(color: couleurs.error),
+            ),
           ),
         ],
       ),
