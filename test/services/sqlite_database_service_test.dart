@@ -156,4 +156,15 @@ void main() {
     ];
     expect(noms, containsAll(<String>['sets', 'duree', 'commentaire']));
   });
+
+  test('supprimerTousLesJoueurs vide le catalogue', () async {
+    await service.ajouterJoueur('Yanis');
+    await service.ajouterJoueur('Ali');
+    await service.ajouterMatch(creerMatch());
+
+    await service.supprimerTousLesJoueurs();
+
+    expect(await service.lireJoueurs(), isEmpty);
+    expect(await service.lireMatchs(), hasLength(1));
+  });
 }

@@ -187,5 +187,11 @@ class SqliteDatabaseService implements DatabaseService {
   }
 
   @override
+  Future<void> supprimerTousLesJoueurs() async {
+    final Database db = await database;
+    await db.delete('joueurs_catalogue');
+  }
+
+  @override
   Future<List<String>> lireNomsCatalogue() => lireJoueurs();
 }
