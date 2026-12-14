@@ -5,7 +5,7 @@ import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
 
 void main() {
-  testWidgets('etat affiche le message et l\icone', (
+  testWidgets('etat affiche le message et l\'icone', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
