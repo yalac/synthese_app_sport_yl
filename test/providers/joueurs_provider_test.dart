@@ -49,4 +49,23 @@ void main() {
 
     verify(() => base.lireNomsCatalogue()).called(2);
   });
+
+  test('supprimerTous vide le catalogue et notifie', () async {
+    when(() => base.lireJoueurs()).thenAnswer((_) async => <String>[]);
+    when(() => base.supprimerTousLesJoueurs()).thenAnswer((_) async {});
+
+    final MatchsProvider matchs = MatchsProvider();
+    await matchs.catalogue;
+
+    final JoueursProvider provider = JoueursProvider();
+    bool notifie = false;
+    provider.addListener(() => notifie = true);
+
+    await provider.supprimerTous();
+
+    verify(() => base.supprimerTousLesJoueurs()).called(1);
+    await matchs.catalogue;
+    verify(() => base.lireNomsCatalogue()).called(2);
+    expect(notifie, isTrue);
+  });
 }
