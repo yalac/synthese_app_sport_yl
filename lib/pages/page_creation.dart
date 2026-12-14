@@ -222,7 +222,7 @@ class _PageCreationState extends State<PageCreation> {
                   ),
                   SizedBox(height: 8),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.center,
                     child: TextButton.icon(
                       onPressed: _nouveauJoueur,
                       icon: Icon(Icons.person_add_alt_outlined),
