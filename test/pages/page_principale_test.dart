@@ -156,4 +156,18 @@ void main() {
     verifyNever(() => prefs.setPseudo(any()));
     expect(find.text('Bienvenue'), findsNothing);
   });
+
+  testWidgets('reporte la saisie du nom', (WidgetTester tester) async {
+    final MockPreferencesProvider prefs = creerPrefs(pseudo: '');
+    await afficher(tester, prefs, creerJoueurs(), creerMatchs());
+
+    expect(find.text('Bienvenue'), findsOneWidget);
+
+    await tester.tap(find.text('Plus tard'));
+    await tester.pumpAndSettle();
+
+    verifyNever(() => prefs.setPseudo(any()));
+    expect(find.text('Bienvenue'), findsNothing);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+  });
 }

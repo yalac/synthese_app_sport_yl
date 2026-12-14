@@ -51,6 +51,10 @@ class _PagePrincipaleState extends State<PagePrincipale> {
         ),
         actions: [
           TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Plus tard'),
+          ),
+          TextButton(
             onPressed: () => Navigator.pop(context, _nom.text.trim()),
             child: Text('Enregistrer'),
           ),
