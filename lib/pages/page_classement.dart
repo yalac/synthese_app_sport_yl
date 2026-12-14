@@ -62,40 +62,43 @@ class _PageClassementState extends State<PageClassement> {
               }
 
               return SingleChildScrollView(
-                child: DataTable(
-                  showCheckboxColumn: false,
-                  columns: [
-                    DataColumn(label: Text('#')),
-                    DataColumn(label: Text('Joueur')),
-                    DataColumn(label: Text('J')),
-                    DataColumn(label: Text('V')),
-                    DataColumn(label: Text('D')),
-                    DataColumn(label: Text('%')),
-                  ],
-                  rows: [
-                    for (int i = 0; i < lignes.length; i++)
-                      DataRow(
-                        onSelectChanged: (bool? selectionne) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (context) => PageJoueur(
-                                nom: lignes[i].nom,
-                                ligne: lignes[i],
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: DataTable(
+                    showCheckboxColumn: false,
+                    columns: [
+                      DataColumn(label: Text('#')),
+                      DataColumn(label: Text('Joueur')),
+                      DataColumn(label: Text('J')),
+                      DataColumn(label: Text('V')),
+                      DataColumn(label: Text('D')),
+                      DataColumn(label: Text('%')),
+                    ],
+                    rows: [
+                      for (int i = 0; i < lignes.length; i++)
+                        DataRow(
+                          onSelectChanged: (bool? selectionne) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (context) => PageJoueur(
+                                  nom: lignes[i].nom,
+                                  ligne: lignes[i],
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                        cells: [
-                          DataCell(Text('${i + 1}')),
-                          DataCell(Text(lignes[i].nom)),
-                          DataCell(Text('${lignes[i].matchJouer}')),
-                          DataCell(Text('${lignes[i].nombreVictoires}')),
-                          DataCell(Text('${lignes[i].defaites}')),
-                          DataCell(Text('${lignes[i].pourcentageVictoire}%')),
-                        ],
-                      ),
-                  ],
+                            );
+                          },
+                          cells: [
+                            DataCell(Text('${i + 1}')),
+                            DataCell(Text(lignes[i].nom)),
+                            DataCell(Text('${lignes[i].matchJouer}')),
+                            DataCell(Text('${lignes[i].nombreVictoires}')),
+                            DataCell(Text('${lignes[i].defaites}')),
+                            DataCell(Text('${lignes[i].pourcentageVictoire}%')),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               );
             },
