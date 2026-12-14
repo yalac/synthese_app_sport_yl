@@ -23,6 +23,18 @@ class _PageParametresState extends State<PageParametres> {
     _pseudo.text = prefs.pseudo;
     _sport = prefs.sport;
     _theme = prefs.theme;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await prefs.charger();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _pseudo.text = prefs.pseudo;
+        _sport = prefs.sport;
+        _theme = prefs.theme;
+      });
+    });
   }
 
   @override

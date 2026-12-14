@@ -22,6 +22,7 @@ MockPreferencesProvider creerPrefs({
   when(() => prefs.setPseudo(any())).thenAnswer((_) async {});
   when(() => prefs.setSport(any())).thenAnswer((_) async {});
   when(() => prefs.setTheme(any())).thenAnswer((_) async {});
+  when(() => prefs.charger()).thenAnswer((_) async {});
   return prefs;
 }
 
