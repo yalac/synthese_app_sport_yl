@@ -57,10 +57,6 @@ class _PageMatchState extends State<PageMatch> {
   }
 
   void _validerSet() {
-    if (_points1 == _points2) {
-      return;
-    }
-
     setState(() {
       _sets.add(ScoreSet(score1: _points1, score2: _points2));
       _points1 = 0;
