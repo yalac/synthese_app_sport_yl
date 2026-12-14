@@ -128,4 +128,17 @@ void main() {
     verify(() => matchs.supprimerTous()).called(1);
     expect(find.text('Matchs supprimés'), findsOneWidget);
   });
+
+  testWidgets('efface le nom', (WidgetTester tester) async {
+    final MockPreferencesProvider prefs = creerPrefs();
+    await afficher(tester, prefs, creerMatchs());
+
+    await tester.tap(find.text('Effacer mon nom'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Effacer'));
+    await tester.pumpAndSettle();
+
+    verify(() => prefs.setPseudo('')).called(1);
+    expect(find.textContaining('Nom effacé'), findsOneWidget);
+  });
 }
