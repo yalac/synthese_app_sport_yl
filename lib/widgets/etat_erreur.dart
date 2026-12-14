@@ -7,18 +7,24 @@ class EtatErreur extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 45,
-            color: Theme.of(context).colorScheme.error,
+          CircleAvatar(
+            radius: 34,
+            backgroundColor: couleurs.errorContainer,
+            child: Icon(Icons.error_outline, size: 32, color: couleurs.error),
           ),
-          SizedBox(height: 15),
-          Text('Impossible de charger les données'),
-          SizedBox(height: 15),
+          SizedBox(height: 16),
+          Text(
+            'Impossible de charger les données',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: couleurs.onSurface),
+          ),
+          SizedBox(height: 16),
           ElevatedButton(onPressed: onReessayer, child: Text('Réessayer')),
         ],
       ),

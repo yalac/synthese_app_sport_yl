@@ -8,18 +8,24 @@ class EtatVide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
+
     return Center(
       child: Padding(
         padding: EdgeInsets.all(25),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icone, size: 45, color: Theme.of(context).colorScheme.outline),
-            SizedBox(height: 15),
+            CircleAvatar(
+              radius: 34,
+              backgroundColor: couleurs.primaryContainer,
+              child: Icon(icone, size: 32, color: couleurs.primary),
+            ),
+            SizedBox(height: 16),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge,
+              style: TextStyle(fontSize: 14, color: couleurs.onSurface),
             ),
           ],
         ),

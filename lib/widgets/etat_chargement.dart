@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EtatChargement extends StatelessWidget {
@@ -6,6 +5,15 @@ class EtatChargement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: CircularProgressIndicator());
+    return Center(
+      child: SizedBox(
+        width: 36,
+        height: 36,
+        child: CircularProgressIndicator(
+          strokeWidth: 3,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    );
   }
 }
