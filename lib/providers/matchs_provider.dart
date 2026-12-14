@@ -41,6 +41,7 @@ class MatchsProvider extends ChangeNotifier {
   Future<int> ajouter(EnregistrementMatch match) async {
     final int id = await _baseDonnees.ajouterMatch(match);
     _future = _baseDonnees.lireMatchs();
+    rechargerCatalogue();
     notifyListeners();
     return id;
   }

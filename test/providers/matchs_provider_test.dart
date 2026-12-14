@@ -156,6 +156,8 @@ void main() {
       when(() => base.lireMatchs()).thenAnswer((_) async => [match]);
       when(() => base.lireNomsCatalogue()).thenAnswer((_) async => ['Yanis']);
       when(() => base.ajouterMatch(any())).thenAnswer((_) async => 1);
+      when(() => base.lireMatchs())
+          .thenAnswer((_) async => <EnregistrementMatch>[]);
 
       final MatchsProvider provider = MatchsProvider();
       await provider.catalogue;
