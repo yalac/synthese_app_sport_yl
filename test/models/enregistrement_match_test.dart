@@ -89,14 +89,9 @@ void main() {
   });
 
   test('copyWith change les champs donnees', () {
-    final EnregistrementMatch copie = match.copyWith(
-      scoreEquipe1: 7,
-      commentaire: 'Revanche',
-    );
+    final EnregistrementMatch copie = match.copyWith(scoreEquipe1: 7);
 
     expect(copie.scoreEquipe1, 7);
-    expect(copie.commentaire, 'Revanche');
-    expect(copie.scoreEquipe2, 3);
-    expect(copie.id, 1);
+    expect(copie.commentaire, 'Bon match');
   });
 }

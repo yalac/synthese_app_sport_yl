@@ -33,6 +33,11 @@ void main() {
       expect(copie.id, 5);
       expect(copie.nom, 'Yanis2');
       expect(copie.equipe, 1);
+
+      Joueur repli = joueur.copyWith();
+      expect(repli.id, 5);
+      expect(repli.nom, 'Yanis');
+      expect(repli.equipe, 1);
     });
   });
 }
