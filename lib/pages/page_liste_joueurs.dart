@@ -116,6 +116,13 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
                         );
                       }
 
+                      if (filtres.isEmpty) {
+                        return EtatVide(
+                          message: 'Aucun joueur ne correspond à ta recherche',
+                          icone: Icons.search_off,
+                        );
+                      }
+
                       return ListView.separated(
                         itemCount: filtres.length,
                         separatorBuilder: (BuildContext context, int index) =>
