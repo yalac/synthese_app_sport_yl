@@ -44,15 +44,15 @@ class BoutonModifierScore extends StatelessWidget {
 }
 
 class _DialogueScore extends StatefulWidget {
-  const new({required this.match});
+  const _DialogueScore({required this.match});
 
   final EnregistrementMatch match;
 
   @override
-  State<_DialogueScore> createState() => __DialogueScoreState();
+  State<_DialogueScore> createState() => _DialogueScoreState();
 }
 
-class __DialogueScoreState extends State<_DialogueScore> {
+class _DialogueScoreState extends State<_DialogueScore> {
   late final TextEditingController _score1;
   late final TextEditingController _score2;
   bool _erreur = false;
