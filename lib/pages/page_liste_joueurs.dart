@@ -9,6 +9,16 @@ import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
 
+class DonneesJoueurs {
+  const DonneesJoueurs({
+    this.matchs = const <EnregistrementMatch>[],
+    this.catalogue = const <String>[],
+  });
+
+  final List<EnregistrementMatch> matchs;
+  final List<String> catalogue;
+}
+
 class PageListeJoueurs extends StatefulWidget {
   const PageListeJoueurs({super.key});
 
@@ -18,6 +28,13 @@ class PageListeJoueurs extends StatefulWidget {
 
 class _PageListeJoueursState extends State<PageListeJoueurs> {
   String _recherche = '';
+
+  Future<DonneesJoueurs> _charger(MatchsProvider provider) async {
+    return DonneesJoueurs(
+      matchs: await provider.matchs,
+      catalogue: await provider.catalogue,
+    );
+  }
 
   List<LigneClassement> _fusionner(
     List<EnregistrementMatch> matchs,
@@ -62,15 +79,12 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
               },
             ),
             Expanded(
-              child: FutureBuilder<List<Object?>>(
-                future: Future.wait<Object?>([
-                  provider.matchs,
-                  provider.catalogue,
-                ]),
+              child: FutureBuilder<DonneesJoueurs>(
+                future: _charger(provider),
                 builder:
                     (
                       BuildContext context,
-                      AsyncSnapshot<List<Object?>> snapshot,
+                      AsyncSnapshot<DonneesJoueurs> snapshot,
                     ) {
                       if (snapshot.hasError) {
                         return EtatErreur(
@@ -86,18 +100,12 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
                         return EtatChargement();
                       }
 
-                      final List<Object?> donnees =
-                          snapshot.data ?? <Object?>[];
-
-                      final List<EnregistrementMatch> matchs =
-                          donnees[0]! as List<EnregistrementMatch>;
-
-                      final List<String> catalogue =
-                          donnees[1]! as List<String>;
+                      final DonneesJoueurs donnees =
+                          snapshot.data ?? const DonneesJoueurs();
 
                       final List<LigneClassement> lignes = _fusionner(
-                        matchs,
-                        catalogue,
+                        donnees.matchs,
+                        donnees.catalogue,
                       );
 
                       final String recherche = _recherche.trim().toLowerCase();

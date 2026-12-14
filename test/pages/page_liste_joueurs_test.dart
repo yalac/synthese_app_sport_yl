@@ -1,172 +1,180 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
-import 'package:synthese_app_sport_yl/models/ligne_classement.dart';
+import 'package:synthese_app_sport_yl/models/joueur.dart';
+import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/pages/page_joueur.dart';
+import 'package:synthese_app_sport_yl/pages/page_liste_joueurs.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
-import 'package:synthese_app_sport_yl/utils/classement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_chargement.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_erreur.dart';
 import 'package:synthese_app_sport_yl/widgets/etat_vide.dart';
 
-class DonneesJoueurs {
-  const DonneesJoueurs({
-    this.matchs = const <EnregistrementMatch>[],
-    this.catalogue = const <String>[],
+class MockMatchsProvider extends Mock implements MatchsProvider {}
+
+EnregistrementMatch creerMatch({
+  required String equipe1,
+  required String equipe2,
+}) {
+  return EnregistrementMatch(
+    sport: Sport.listTousSports.first,
+    scoreEquipe1: 6,
+    scoreEquipe2: 2,
+    date: DateTime(2026, 1, 10),
+    joueurs: [
+      Joueur(nom: equipe1, equipe: 1),
+      Joueur(nom: equipe2, equipe: 2),
+    ],
+  );
+}
+
+MockMatchsProvider creerProvider({
+  List<EnregistrementMatch> matchs = const <EnregistrementMatch>[],
+  List<String> catalogue = const <String>[],
+}) {
+  final MockMatchsProvider provider = MockMatchsProvider();
+  when(() => provider.matchs).thenAnswer((_) async => matchs);
+  when(() => provider.catalogue).thenAnswer((_) async => catalogue);
+  when(() => provider.charger()).thenAnswer((_) async {});
+  when(() => provider.rechargerCatalogue()).thenAnswer((_) async {});
+  return provider;
+}
+
+Future<void> afficher(WidgetTester tester, MockMatchsProvider provider) async {
+  await tester.pumpWidget(
+    ChangeNotifierProvider<MatchsProvider>.value(
+      value: provider,
+      child: MaterialApp(home: PageListeJoueurs()),
+    ),
+  );
+}
+
+void main() {
+  testWidgets('affiche le chargement', (WidgetTester tester) async {
+    final MockMatchsProvider provider = creerProvider();
+    when(() => provider.matchs)
+        .thenAnswer((_) => Completer<List<EnregistrementMatch>>().future);
+
+    await afficher(tester, provider);
+    await tester.pump();
+
+    expect(find.byType(EtatChargement), findsOneWidget);
   });
 
-  final List<EnregistrementMatch> matchs;
-  final List<String> catalogue;
-}
+  testWidgets('affiche l\'erreur et recharge', (WidgetTester tester) async {
+    final MockMatchsProvider provider = creerProvider();
+    when(() => provider.matchs).thenAnswer((_) async => throw Exception('ko'));
+    when(() => provider.catalogue)
+        .thenAnswer((_) async => throw Exception('ko'));
 
-class PageListeJoueurs extends StatefulWidget {
-  const PageListeJoueurs({super.key});
+    await afficher(tester, provider);
+    await tester.pumpAndSettle();
 
-  @override
-  State<PageListeJoueurs> createState() => _PageListeJoueursState();
-}
+    expect(find.byType(EtatErreur), findsOneWidget);
 
-class _PageListeJoueursState extends State<PageListeJoueurs> {
-  String _recherche = '';
+    await tester.tap(find.text('Réessayer'));
+    await tester.pumpAndSettle();
 
-  Future<DonneesJoueurs> _charger(MatchsProvider provider) async {
-    return DonneesJoueurs(
-      matchs: await provider.matchs,
-      catalogue: await provider.catalogue,
+    verify(() => provider.charger()).called(1);
+    verify(() => provider.rechargerCatalogue()).called(1);
+  });
+
+  testWidgets('affiche le vide sans joueur', (WidgetTester tester) async {
+    await afficher(tester, creerProvider());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Joueurs'), findsOneWidget);
+    expect(find.byType(EtatVide), findsOneWidget);
+    expect(find.text('Aucun joueur pour le moment'), findsOneWidget);
+  });
+
+  testWidgets('fusionne les matchs et le catalogue', (
+    WidgetTester tester,
+  ) async {
+    final MockMatchsProvider provider = creerProvider(
+      matchs: <EnregistrementMatch>[
+        creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
+      ],
+      catalogue: <String>['Yanis', 'Ana'],
     );
-  }
 
-  List<LigneClassement> _fusionner(
-    List<EnregistrementMatch> matchs,
-    List<String> catalogue,
-  ) {
-    final List<LigneClassement> lignes = calculerClassement(
-      matchs
-          .where((EnregistrementMatch match) => match.joueurs.isNotEmpty)
-          .toList(),
+    await afficher(tester, provider);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Yanis'), findsOneWidget);
+    expect(find.text('Lina'), findsOneWidget);
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('1 match - 1 - victoires'), findsOneWidget);
+    expect(find.text('1 match - 0 - victoires'), findsOneWidget);
+    expect(find.text('0 match - 0 - victoires'), findsOneWidget);
+  });
+
+  testWidgets('filtre la liste avec la recherche', (WidgetTester tester) async {
+    final MockMatchsProvider provider = creerProvider(
+      matchs: <EnregistrementMatch>[
+        creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
+      ],
     );
 
-    final Set<String> connus = {
-      for (final LigneClassement ligne in lignes) ligne.nom.toLowerCase(),
-    };
+    await afficher(tester, provider);
+    await tester.pumpAndSettle();
 
-    for (final String nom in catalogue) {
-      if (!connus.contains(nom.toLowerCase())) {
-        lignes.add(
-          LigneClassement(nom: nom, nombreVictoires: 0, matchJouer: 0),
-        );
-      }
-    }
+    await tester.enterText(find.byType(TextField), 'ya');
+    await tester.pumpAndSettle();
 
-    return lignes;
-  }
+    expect(find.text('Yanis'), findsOneWidget);
+    expect(find.text('Lina'), findsNothing);
+  });
 
-  @override
-  Widget build(BuildContext context) {
-    final MatchsProvider provider = context.read<MatchsProvider>();
-
-    return Scaffold(
-      appBar: AppBar(title: Text('Joueurs')),
-      body: Padding(
-        padding: EdgeInsets.all(15),
-        child: Column(
-          children: [
-            SearchBar(
-              hintText: 'Rechercher un joueur',
-              leading: Icon(Icons.search),
-              onChanged: (String valeur) {
-                setState(() => _recherche = valeur);
-              },
-            ),
-            Expanded(
-              child: FutureBuilder<DonneesJoueurs>(
-                future: _charger(provider),
-                builder:
-                    (
-                      BuildContext context,
-                      AsyncSnapshot<DonneesJoueurs> snapshot,
-                    ) {
-                      if (snapshot.hasError) {
-                        return EtatErreur(
-                          onReessayer: () {
-                            provider.charger();
-                            provider.rechargerCatalogue();
-                            setState(() {});
-                          },
-                        );
-                      }
-
-                      if (snapshot.connectionState == ConnectionState.waiting) {
-                        return EtatChargement();
-                      }
-
-                      final DonneesJoueurs donnees =
-                          snapshot.data ?? const DonneesJoueurs();
-
-                      final List<LigneClassement> lignes = _fusionner(
-                        donnees.matchs,
-                        donnees.catalogue,
-                      );
-
-                      final String recherche = _recherche.trim().toLowerCase();
-
-                      final List<LigneClassement> filtres = lignes
-                          .where(
-                            (LigneClassement ligne) =>
-                                ligne.nom.toLowerCase().contains(recherche),
-                          )
-                          .toList();
-
-                      if (lignes.isEmpty) {
-                        return EtatVide(
-                          message: 'Aucun joueur pour le moment',
-                          icone: Icons.people_outline,
-                        );
-                      }
-
-                      if (filtres.isEmpty) {
-                        return EtatVide(
-                          message: 'Aucun joueur ne correspond à ta recherche',
-                          icone: Icons.search_off,
-                        );
-                      }
-
-                      return ListView.separated(
-                        itemCount: filtres.length,
-                        separatorBuilder: (BuildContext context, int index) =>
-                            Divider(height: 1),
-                        itemBuilder: (BuildContext context, int index) {
-                          final LigneClassement ligne = filtres[index];
-                          final String initiale = ligne.nom.isEmpty
-                              ? '?'
-                              : ligne.nom.substring(0, 1).toLowerCase();
-
-                          return ListTile(
-                            leading: CircleAvatar(child: Text(initiale)),
-                            title: Text(ligne.nom),
-                            subtitle: Text(
-                              '${ligne.matchJouer} match - '
-                              '${ligne.nombreVictoires} - victoires',
-                            ),
-                            trailing: Icon(Icons.chevron_right),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute<void>(
-                                  builder: (BuildContext context) =>
-                                      PageJoueur(nom: ligne.nom, ligne: ligne),
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      );
-                    },
-              ),
-            ),
-          ],
-        ),
-      ),
+  testWidgets('affiche un message si la recherche est vide', (
+    WidgetTester tester,
+  ) async {
+    final MockMatchsProvider provider = creerProvider(
+      matchs: <EnregistrementMatch>[
+        creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
+      ],
     );
-  }
+
+    await afficher(tester, provider);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Aucun joueur ne correspond à ta recherche'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('affiche un point d\'interrogation sans nom', (
+    WidgetTester tester,
+  ) async {
+    await afficher(tester, creerProvider(catalogue: <String>['']));
+    await tester.pumpAndSettle();
+
+    expect(find.text('?'), findsOneWidget);
+  });
+
+  testWidgets('un appui sur un joueur ouvre sa page', (
+    WidgetTester tester,
+  ) async {
+    final MockMatchsProvider provider = creerProvider(
+      matchs: <EnregistrementMatch>[
+        creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
+      ],
+    );
+
+    await afficher(tester, provider);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Yanis'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PageJoueur), findsOneWidget);
+  });
 }
