@@ -93,6 +93,42 @@ class _PageParametresState extends State<PageParametres> {
       ..showSnackBar(SnackBar(content: Text('Matchs supprimés')));
   }
 
+  Future<void> _effacerNom() async {
+    final bool? confirme = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text('Effacer ton nom ?'),
+        content: Text('Le nom sera redemandé au prochain démarrage'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('Effacer'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirme != true || !mounted) {
+      return;
+    }
+
+    await context.read<PreferencesProvider>().setPseudo('');
+    if (!mounted) {
+      return;
+    }
+
+    _pseudo.clear();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text('Nom effacé, relance l\'application')),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -169,6 +205,12 @@ class _PageParametresState extends State<PageParametres> {
             onPressed: _supprimerTous,
             icon: Icon(Icons.delete_forever_outlined),
             label: Text('Supprimer tous les matchs'),
+          ),
+          SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _effacerNom,
+            icon: Icon(Icons.person_off_outlined),
+            label: Text('Effacer mon nom'),
           ),
         ],
       ),
