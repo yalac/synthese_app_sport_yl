@@ -33,6 +33,7 @@ class _PageJoueurState extends State<PageJoueur> {
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.nom)),
@@ -79,36 +80,62 @@ class _PageJoueurState extends State<PageJoueur> {
               ];
 
               return ListView(
+                padding: EdgeInsets.only(bottom: 16),
                 children: [
-                  Card(
-                    margin: EdgeInsets.all(15),
-                    child: Padding(
-                      padding: EdgeInsets.all(15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Bilan',
-                            style: Theme.of(context).textTheme.titleMedium,
+                  Container(
+                    margin: EdgeInsets.fromLTRB(16, 16, 16, 10),
+                    padding: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: couleurs.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0x22000000),
+                          blurRadius: 12,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Bilan',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.6,
+                            color: couleurs.outline,
                           ),
-                          SizedBox(height: 10),
-                          Text(
-                            '${widget.ligne.matchJouer} match joués - '
-                            '${widget.ligne.nombreVictoires} victoires - '
-                            '${widget.ligne.defaites} défaites - '
-                            '${widget.ligne.pourcentageVictoire}% de victoires - ',
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          '${widget.ligne.matchJouer} match joués - '
+                          '${widget.ligne.nombreVictoires} victoires - '
+                          '${widget.ligne.defaites} défaites - '
+                          '${widget.ligne.pourcentageVictoire}% de victoires - ',
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.5,
+                            color: couleurs.onSurface,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
 
                   if (forme.isNotEmpty)
                     Padding(
-                      padding: EdgeInsets.fromLTRB(15, 0, 15, 10),
+                      padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
                       child: Row(
                         children: [
-                          Text('Forme récente : '),
+                          Text(
+                            'Forme récente : ',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: couleurs.outline,
+                            ),
+                          ),
 
                           for (final bool gagne in forme)
                             Padding(
@@ -116,17 +143,16 @@ class _PageJoueurState extends State<PageJoueur> {
                               child: CircleAvatar(
                                 radius: 15,
                                 backgroundColor: gagne
-                                    ? Theme.of(context).colorScheme.primary
-                                    : Theme.of(context).colorScheme.error,
+                                    ? couleurs.primary
+                                    : couleurs.error,
                                 child: Text(
                                   gagne ? 'V' : 'D',
                                   style: TextStyle(
                                     fontSize: 10,
+                                    fontWeight: FontWeight.w700,
                                     color: gagne
-                                        ? Theme.of(context)
-                                              .colorScheme
-                                              .onPrimary
-                                        : Theme.of(context).colorScheme.onError,
+                                        ? couleurs.onPrimary
+                                        : couleurs.onError,
                                   ),
                                 ),
                               ),
