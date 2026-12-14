@@ -97,6 +97,26 @@ void main() {
     expect(modifie.commentaire, 'Revanche');
   });
 
+  test('modifierMatch met aussi a jour les joueurs', () async {
+    final int id = await service.ajouterMatch(creerMatch());
+    final EnregistrementMatch match = (await service.lireMatchs()).first;
+
+    await service.modifierMatch(
+      match.copyWith(
+        joueurs: [
+          Joueur(nom: 'Yanis', equipe: 1),
+          Joueur(nom: 'Sam', equipe: 2),
+        ],
+      ),
+    );
+
+    final EnregistrementMatch modifie = (await service.lireMatchs()).first;
+
+    expect(modifie.id, id);
+    expect(modifie.joueurs, hasLength(2));
+    expect(modifie.nomEquipe(2), 'Sam');
+  });
+
   test('ajouterJoueur remplit le catalogue sans doublon', () async {
     await service.ajouterJoueur('Yanis');
     await service.ajouterJoueur('Ali');

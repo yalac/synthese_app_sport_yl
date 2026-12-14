@@ -164,12 +164,21 @@ class SqliteDatabaseService implements DatabaseService {
   @override
   Future<void> modifierMatch(EnregistrementMatch match) async {
     final Database db = await database;
-    await db.update(
-      'matchs',
-      match.toMap(),
-      where: 'id = ?',
-      whereArgs: [match.id],
-    );
+
+    await db.transaction<void>((Transaction txn) async {
+      await txn.update(
+        'matchs',
+        match.toMap(),
+        where: 'id = ?',
+        whereArgs: [match.id],
+      );
+
+      await txn.delete('joueurs', where: 'match_id = ?', whereArgs: [match.id]);
+
+      for (final Joueur joueur in match.joueurs) {
+        await txn.insert('joueurs', {'match_id': match.id, ...joueur.toMap()});
+      }
+    });
   }
 
   @override
