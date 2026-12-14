@@ -96,7 +96,6 @@ class PageAccueil extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
-    final ColorScheme couleurs = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: Text('Accueil')),
@@ -111,37 +110,16 @@ class PageAccueil extends StatelessWidget {
                 padding: EdgeInsets.all(16),
                 children: [
                   _resume(context, snapshot),
-                  SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => onOnglet(1),
-                    child: Text('Nouveau match'),
-                  ),
-                  SizedBox(height: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: couleurs.primaryContainer,
-                      foregroundColor: couleurs.onPrimaryContainer,
+                  SizedBox(height: 20),
+                  SizedBox(
+                    height: 54,
+                    child: ElevatedButton(
+                      onPressed: () => onOnglet(1),
+                      child: Text(
+                        'Nouveau match',
+                        style: TextStyle(fontSize: 16),
+                      ),
                     ),
-                    onPressed: () => onOnglet(2),
-                    child: Text('Historique'),
-                  ),
-                  SizedBox(height: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: couleurs.primaryContainer,
-                      foregroundColor: couleurs.onPrimaryContainer,
-                    ),
-                    onPressed: () => onOnglet(3),
-                    child: Text('Classement'),
-                  ),
-                  SizedBox(height: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: couleurs.primaryContainer,
-                      foregroundColor: couleurs.onPrimaryContainer,
-                    ),
-                    onPressed: () => onOnglet(4),
-                    child: Text('Joueurs'),
                   ),
                 ],
               );
