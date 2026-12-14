@@ -187,4 +187,13 @@ void main() {
     expect(await service.lireJoueurs(), isEmpty);
     expect(await service.lireMatchs(), hasLength(1));
   });
+
+  test('supprimerJoueur efface un nom du catalogue', () async {
+    await service.ajouterJoueur('Yanis');
+    await service.ajouterJoueur('Ali');
+
+    await service.supprimerJoueur('Yanis');
+
+    expect(await service.lireJoueurs(), ['Ali']);
+  });
 }

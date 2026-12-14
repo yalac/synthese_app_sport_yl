@@ -68,4 +68,15 @@ void main() {
     verify(() => base.lireNomsCatalogue()).called(2);
     expect(notifie, isTrue);
   });
+
+  test('supprimer efface un nom du catalogue', () async {
+    when(() => base.supprimerJoueur(any())).thenAnswer((_) async {});
+    when(() => base.lireJoueurs()).thenAnswer((_) async => <String>[]);
+
+    final JoueursProvider provider = JoueursProvider();
+
+    await provider.supprimer('Yanis');
+
+    verify(() => base.supprimerJoueur('Yanis')).called(1);
+  });
 }

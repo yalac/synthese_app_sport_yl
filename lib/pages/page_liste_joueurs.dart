@@ -41,18 +41,30 @@ class _PageListeJoueursState extends State<PageListeJoueurs> {
     List<EnregistrementMatch> matchs,
     List<String> catalogue,
   ) {
-    final List<LigneClassement> lignes = calculerClassement(
-      matchs
-          .where((EnregistrementMatch match) => match.joueurs.isNotEmpty)
-          .toList(),
-    );
-
     final Set<String> connus = {
+      for (final String nom in catalogue) nom.toLowerCase(),
+    };
+
+    final List<LigneClassement> lignes =
+        calculerClassement(
+              matchs
+                  .where(
+                    (EnregistrementMatch match) => match.joueurs.isNotEmpty,
+                  )
+                  .toList(),
+            )
+            .where(
+              (LigneClassement ligne) =>
+                  connus.contains(ligne.nom.toLowerCase()),
+            )
+            .toList();
+
+    final Set<String> affiches = {
       for (final LigneClassement ligne in lignes) ligne.nom.toLowerCase(),
     };
 
     for (final String nom in catalogue) {
-      if (!connus.contains(nom.toLowerCase())) {
+      if (!affiches.contains(nom.toLowerCase())) {
         lignes.add(
           LigneClassement(nom: nom, nombreVictoires: 0, matchJouer: 0),
         );

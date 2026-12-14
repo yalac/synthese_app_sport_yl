@@ -14,6 +14,7 @@ class PageParametres extends StatefulWidget {
 
 class _PageParametresState extends State<PageParametres> {
   final TextEditingController _pseudo = TextEditingController();
+  final FocusNode _focus = FocusNode();
   String _sport = Sport.badminton.id;
   String _theme = 'systeme';
 
@@ -31,7 +32,6 @@ class _PageParametresState extends State<PageParametres> {
         return;
       }
       setState(() {
-        _pseudo.text = prefs.pseudo;
         _sport = prefs.sport;
         _theme = prefs.theme;
       });
@@ -41,13 +41,25 @@ class _PageParametresState extends State<PageParametres> {
   @override
   void dispose() {
     _pseudo.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
   Future<void> _enregistrer() async {
     final PreferencesProvider prefs = context.read<PreferencesProvider>();
-    await prefs.setPseudo(_pseudo.text.trim());
+    final JoueursProvider joueurs = context.read<JoueursProvider>();
+    final String ancien = prefs.pseudo.trim();
+    final String nouveau = _pseudo.text.trim();
+
+    await prefs.setPseudo(nouveau);
     await prefs.setSport(_sport);
+
+    if (ancien.isNotEmpty && ancien != nouveau) {
+      await joueurs.supprimer(ancien);
+    }
+    if (nouveau.isNotEmpty) {
+      await joueurs.ajouter(nouveau);
+    }
 
     if (!mounted) {
       return;
@@ -101,7 +113,8 @@ class _PageParametresState extends State<PageParametres> {
       builder: (BuildContext context) => AlertDialog(
         title: Text('Vider la liste des joueurs ?'),
         content: Text(
-          'Les joueurs disparaissent de la liste. Les matchs enregistrés ne changent pas',
+          'Les noms ajoutés et ton pseudo sont effacés. Les joueurs de '
+          'l\'historique restent visibles. Supprime les matchs pour tout effacer',
         ),
         actions: [
           TextButton(
@@ -121,14 +134,21 @@ class _PageParametresState extends State<PageParametres> {
     }
 
     final JoueursProvider joueurs = context.read<JoueursProvider>();
+    final PreferencesProvider prefs = context.read<PreferencesProvider>();
     await joueurs.supprimerTous();
+    await prefs.setPseudo('');
     if (!mounted) {
       return;
     }
 
+    _pseudo.clear();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('Liste des joueurs vidée')));
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Liste des joueurs vidée, ton nom sera redemandé'),
+        ),
+      );
   }
 
   Future<void> _effacerNom() async {
@@ -154,7 +174,14 @@ class _PageParametresState extends State<PageParametres> {
       return;
     }
 
-    await context.read<PreferencesProvider>().setPseudo('');
+    final PreferencesProvider prefs = context.read<PreferencesProvider>();
+    final JoueursProvider joueurs = context.read<JoueursProvider>();
+    final String nom = prefs.pseudo.trim();
+
+    await prefs.setPseudo('');
+    if (nom.isNotEmpty) {
+      await joueurs.supprimer(nom);
+    }
     if (!mounted) {
       return;
     }
@@ -169,6 +196,12 @@ class _PageParametresState extends State<PageParametres> {
 
   @override
   Widget build(BuildContext context) {
+    final PreferencesProvider prefs = context.watch<PreferencesProvider>();
+
+    if (!_focus.hasFocus && _pseudo.text != prefs.pseudo) {
+      _pseudo.text = prefs.pseudo;
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text('Paramètres')),
       body: ListView(
@@ -176,6 +209,7 @@ class _PageParametresState extends State<PageParametres> {
         children: [
           TextField(
             controller: _pseudo,
+            focusNode: _focus,
             decoration: InputDecoration(
               labelText: 'Pseudo',
               border: OutlineInputBorder(),

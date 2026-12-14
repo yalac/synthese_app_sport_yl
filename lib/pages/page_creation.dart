@@ -22,6 +22,7 @@ class _PageCreationState extends State<PageCreation> {
   String? _equipe1;
   String? _equipe2;
   Sport _sport = Sport.listTousSports.first;
+  bool _sportModifie = false;
 
   List<String> _noms = <String>[];
   final TextEditingController _nouveauNom = TextEditingController();
@@ -145,7 +146,16 @@ class _PageCreationState extends State<PageCreation> {
   }
 
   @override
+  @override
   Widget build(BuildContext context) {
+    final PreferencesProvider prefs = context.watch<PreferencesProvider>();
+    if (!_sportModifie) {
+      final int index = Sport.listTousSports.indexWhere(
+        (Sport sport) => sport.id == prefs.sport,
+      );
+      _sport = Sport.listTousSports[index < 0 ? 0 : index];
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text('Nouveau match')),
       body: SingleChildScrollView(
@@ -161,7 +171,10 @@ class _PageCreationState extends State<PageCreation> {
               ],
               onChanged: (Sport? sport) {
                 if (sport != null) {
-                  setState(() => _sport = sport);
+                  setState(() {
+                    _sport = sport;
+                    _sportModifie = true;
+                  });
                 }
               },
             ),

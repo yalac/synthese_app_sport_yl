@@ -4,12 +4,15 @@ import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/pages/page_parametres.dart';
+import 'package:synthese_app_sport_yl/providers/joueurs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/matchs_provider.dart';
 import 'package:synthese_app_sport_yl/providers/preferences_provider.dart';
 
 class MockPreferencesProvider extends Mock implements PreferencesProvider {}
 
 class MockMatchsProvider extends Mock implements MatchsProvider {}
+
+class MockJoueursProvider extends Mock implements JoueursProvider {}
 
 MockPreferencesProvider creerPrefs({
   String pseudo = 'Yanis',
@@ -32,16 +35,28 @@ MockMatchsProvider creerMatchs() {
   return matchs;
 }
 
+MockJoueursProvider creerJoueurs() {
+  final MockJoueursProvider joueurs = MockJoueursProvider();
+  when(() => joueurs.supprimerTous()).thenAnswer((_) async {});
+  when(() => joueurs.supprimer(any())).thenAnswer((_) async {});
+  when(() => joueurs.ajouter(any())).thenAnswer((_) async {});
+  return joueurs;
+}
+
 Future<void> afficher(
   WidgetTester tester,
   MockPreferencesProvider prefs,
-  MockMatchsProvider matchs,
-) async {
+  MockMatchsProvider matchs, [
+  MockJoueursProvider? joueurs,
+]) async {
   await tester.pumpWidget(
     MultiProvider(
       providers: [
         ChangeNotifierProvider<PreferencesProvider>.value(value: prefs),
         ChangeNotifierProvider<MatchsProvider>.value(value: matchs),
+        ChangeNotifierProvider<JoueursProvider>.value(
+          value: joueurs ?? creerJoueurs(),
+        ),
       ],
       child: MaterialApp(home: PageParametres()),
     ),
@@ -64,12 +79,17 @@ void main() {
     final MockPreferencesProvider prefs = creerPrefs();
     await afficher(tester, prefs, creerMatchs());
 
+    final MockJoueursProvider joueurs = creerJoueurs();
+    await afficher(tester, prefs, creerMatchs(), joueurs);
+
     await tester.enterText(find.byType(TextField), 'Yanis2');
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
     verify(() => prefs.setPseudo('Yanis2')).called(1);
     verify(() => prefs.setSport(Sport.listTousSports.first.id)).called(1);
+    verify(() => joueurs.supprimer('Yanis')).called(1);
+    verify(() => joueurs.ajouter('Yanis2')).called(1);
     expect(find.text('Préférences enregistrées'), findsOneWidget);
   });
 
@@ -133,9 +153,39 @@ void main() {
     expect(find.text('Matchs supprimés'), findsOneWidget);
   });
 
+  testWidgets('annule le vidage des joueurs', (WidgetTester tester) async {
+    final MockJoueursProvider joueurs = creerJoueurs();
+    await afficher(tester, creerPrefs(), creerMatchs(), joueurs);
+
+    await tester.tap(find.text('Vider la liste des joueurs'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vider la liste des joueurs ?'), findsOneWidget);
+
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+
+    verifyNever(() => joueurs.supprimerTous());
+  });
+
+  testWidgets('vide la liste des joueurs', (WidgetTester tester) async {
+    final MockPreferencesProvider prefs = creerPrefs();
+    final MockJoueursProvider joueurs = creerJoueurs();
+    await afficher(tester, prefs, creerMatchs(), joueurs);
+
+    await tester.tap(find.text('Vider la liste des joueurs'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vider'));
+    await tester.pumpAndSettle();
+
+    verify(() => joueurs.supprimerTous()).called(1);
+    expect(find.textContaining('Liste des joueurs vidée'), findsOneWidget);
+  });
+
   testWidgets('efface le nom', (WidgetTester tester) async {
     final MockPreferencesProvider prefs = creerPrefs();
-    await afficher(tester, prefs, creerMatchs());
+    final MockJoueursProvider joueurs = creerJoueurs();
+    await afficher(tester, prefs, creerMatchs(), joueurs);
 
     await tester.tap(find.text('Effacer mon nom'));
     await tester.pumpAndSettle();
@@ -143,6 +193,23 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(() => prefs.setPseudo('')).called(1);
+    verify(() => joueurs.supprimer('Yanis')).called(1);
     expect(find.textContaining('Nom effacé'), findsOneWidget);
+  });
+
+  testWidgets('affiche le pseudo charge apres coup', (
+    WidgetTester tester,
+  ) async {
+    String pseudo = '';
+    final MockPreferencesProvider prefs = creerPrefs(pseudo: '');
+    when(() => prefs.pseudo).thenAnswer((_) => pseudo);
+
+    await afficher(tester, prefs, creerMatchs());
+    expect(find.text('Yanis'), findsNothing);
+
+    pseudo = 'Yanis';
+    await afficher(tester, prefs, creerMatchs());
+
+    expect(find.text('Yanis'), findsOneWidget);
   });
 }

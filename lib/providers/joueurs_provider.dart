@@ -21,4 +21,11 @@ class JoueursProvider extends ChangeNotifier {
     MatchsProvider.instance?.rechargerCatalogue();
     notifyListeners();
   }
+
+  Future<void> supprimer(String nom) async {
+    await _baseDonnees.supprimerJoueur(nom);
+    _future = _baseDonnees.lireJoueurs();
+    MatchsProvider.instance?.rechargerCatalogue();
+    notifyListeners();
+  }
 }

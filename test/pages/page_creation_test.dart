@@ -57,6 +57,9 @@ MockMatchsProvider creerMatchs(EnregistrementMatch resultat) {
 MockPreferencesProvider creerPrefs({String pseudo = 'Yanis'}) {
   final MockPreferencesProvider prefs = MockPreferencesProvider();
   when(() => prefs.pseudo).thenReturn(pseudo);
+
+  when(() => prefs.sport).thenReturn(Sport.listTousSports.first.id);
+  when(() => prefs.charger()).thenAnswer((_) async {});
   return prefs;
 }
 
@@ -243,5 +246,16 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(() => matchs.supprimerUn(1)).called(1);
+  });
+
+  testWidgets('prend le sport enregistre', (WidgetTester tester) async {
+    final MockPreferencesProvider prefs = MockPreferencesProvider();
+    when(() => prefs.pseudo).thenReturn('Yanis');
+    when(() => prefs.sport).thenReturn(Sport.listTousSports[2].id);
+    when(() => prefs.charger()).thenAnswer((_) async {});
+
+    await afficher(tester, creerJoueurs(), creerMatchs(creerResultat()), prefs);
+
+    expect(find.text(Sport.listTousSports[2].nom), findsOneWidget);
   });
 }

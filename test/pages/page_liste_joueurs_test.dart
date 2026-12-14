@@ -106,10 +106,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Yanis'), findsOneWidget);
-    expect(find.text('Lina'), findsOneWidget);
     expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Lina'), findsNothing);
     expect(find.text('1 match - 1 victoire'), findsOneWidget);
-    expect(find.text('1 match - 0 victoire'), findsOneWidget);
     expect(find.text('0 match - 0 victoire'), findsOneWidget);
   });
 
@@ -118,6 +117,7 @@ void main() {
       matchs: <EnregistrementMatch>[
         creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
       ],
+      catalogue: <String>['Yanis', 'Lina'],
     );
 
     await afficher(tester, provider);
@@ -137,6 +137,7 @@ void main() {
       matchs: <EnregistrementMatch>[
         creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
       ],
+      catalogue: <String>['Yanis', 'Lina'],
     );
 
     await afficher(tester, provider);
@@ -167,6 +168,7 @@ void main() {
       matchs: <EnregistrementMatch>[
         creerMatch(equipe1: 'Yanis', equipe2: 'Lina'),
       ],
+      catalogue: <String>['Yanis', 'Lina'],
     );
 
     await afficher(tester, provider);

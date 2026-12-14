@@ -9,5 +9,6 @@ abstract class DatabaseService {
   Future<void> supprimerUnMatch(int id);
   Future<void> supprimerTousLesMatchs();
   Future<void> supprimerTousLesJoueurs();
+  Future<void> supprimerJoueur(String nom);
   Future<List<String>> lireNomsCatalogue();
 }
