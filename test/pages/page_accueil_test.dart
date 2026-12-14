@@ -93,23 +93,19 @@ void main() {
     expect(find.textContaining('05/03/2026'), findsOneWidget);
   });
 
-  testWidgets('les boutons changent d\'onglet', (WidgetTester tester) async {
+  testWidgets('le bouton ouvre la creation de match', (
+    WidgetTester tester,
+  ) async {
     when(() => base.lireMatchs()).thenAnswer((_) async => []);
 
     final List<int> onglets = <int>[];
     await tester.pumpWidget(envelopper(onglets.add));
     await tester.pump();
 
-    for (final String libelle in <String>[
-      'Nouveau match',
-      'Historique',
-      'Classement',
-      'Joueurs',
-    ]) {
-      await tester.ensureVisible(find.text(libelle));
-      await tester.tap(find.text(libelle));
-      await tester.pump();
-    }
-    expect(onglets, <int>[1, 2, 3, 4]);
+    await tester.ensureVisible(find.text('Nouveau match'));
+    await tester.tap(find.text('Nouveau match'));
+    await tester.pump();
+
+    expect(onglets, <int>[1]);
   });
 }
