@@ -21,7 +21,7 @@ void main() {
   });
 
   testWidgets('affiche la page principale', (WidgetTester tester) async {
-    await tester.pumpWidget(const MySportApp());
+    await tester.pumpWidget(MySportApp());
     await tester.pump();
 
     expect(find.byType(MaterialApp), findsOneWidget);

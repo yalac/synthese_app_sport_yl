@@ -267,5 +267,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(PageDetailMatch), findsOneWidget);
+
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CarteMatch), findsOneWidget);
   });
 }
