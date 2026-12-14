@@ -5,9 +5,13 @@ String formaterDate(DateTime date) {
 }
 
 String formaterDuree(int secondes) {
-  final int minutes = secondes ~/ 60;
+  final int heures = secondes ~/ 3600;
+  final int minutes = (secondes % 3600) ~/ 60;
   final int reste = secondes % 60;
 
+  if (heures > 0) {
+    return '$heures h $minutes min $reste s';
+  }
   if (minutes == 0) {
     return '$reste s';
   }

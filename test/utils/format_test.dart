@@ -16,4 +16,9 @@ void main() {
     expect(formaterDuree(60), '1 min 0 s');
     expect(formaterDuree(95), '1 min 35 s');
   });
+
+  test('formaterDuree affiche les heures', () {
+    expect(formaterDuree(3700), '1 h 1 min 40 s');
+    expect(formaterDuree(7200), '2 h 0 min 0 s');
+  });
 }
