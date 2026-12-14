@@ -58,39 +58,60 @@ class _PageHistoriqueState extends State<PageHistorique> {
   @override
   Widget build(BuildContext context) {
     final MatchsProvider provider = context.read<MatchsProvider>();
+    final ColorScheme couleurs = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: Text('Historique')),
       body: Padding(
-        padding: const EdgeInsets.all(15),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             SearchBar(
               hintText: 'Rechercher un sport',
               leading: Icon(Icons.search),
+              backgroundColor: WidgetStatePropertyAll<Color?>(couleurs.surface),
               onChanged: (String valeur) {
                 setState(() => _recherche = valeur);
               },
             ),
+            SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text('Trier par :'),
-                DropdownButton<TriHistorique>(
-                  value: _tri,
-                  items: <DropdownMenuItem<TriHistorique>>[
-                    DropdownMenuItem<TriHistorique>(
-                      value: TriHistorique.date,
-                      child: Text('Date'),
+                Text(
+                  'Trier par :',
+                  style: TextStyle(fontSize: 12, color: couleurs.outline),
+                ),
+                SizedBox(width: 8),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: couleurs.secondaryContainer,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: DropdownButton<TriHistorique>(
+                    value: _tri,
+                    underline: SizedBox.shrink(),
+                    iconEnabledColor: couleurs.onSecondaryContainer,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: couleurs.onSecondaryContainer,
                     ),
-                    DropdownMenuItem<TriHistorique>(
-                      value: TriHistorique.score,
-                      child: Text('Score'),
-                    ),
-                  ],
-                  onChanged: (TriHistorique? valeur) {
-                    setState(() => _tri = valeur ?? TriHistorique.date);
-                  },
+                    items: <DropdownMenuItem<TriHistorique>>[
+                      DropdownMenuItem<TriHistorique>(
+                        value: TriHistorique.date,
+                        child: Text('Date'),
+                      ),
+                      DropdownMenuItem<TriHistorique>(
+                        value: TriHistorique.score,
+                        child: Text('Score'),
+                      ),
+                    ],
+                    onChanged: (TriHistorique? valeur) {
+                      setState(() => _tri = valeur ?? TriHistorique.date);
+                    },
+                  ),
                 ),
               ],
             ),
@@ -144,6 +165,7 @@ class _PageHistoriqueState extends State<PageHistorique> {
                       }
 
                       return ListView.builder(
+                        padding: EdgeInsets.only(bottom: 12),
                         itemCount: filtresTries.length,
                         itemBuilder: (context, index) {
                           final match = filtresTries[index];
