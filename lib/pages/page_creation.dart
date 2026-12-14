@@ -24,6 +24,13 @@ class _PageCreationState extends State<PageCreation> {
   Sport _sport = Sport.listTousSports.first;
 
   List<String> _noms = <String>[];
+  final TextEditingController _nouveauNom = TextEditingController();
+
+  @override
+  void dispose() {
+    _nouveauNom.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -47,13 +54,13 @@ class _PageCreationState extends State<PageCreation> {
   }
 
   Future<void> _nouveauJoueur() async {
-    final TextEditingController controleur = TextEditingController();
+    _nouveauNom.clear();
     final String? nom = await showDialog<String>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text('Nouveau joueur'),
         content: TextField(
-          controller: controleur,
+          controller: _nouveauNom,
           autofocus: true,
           decoration: InputDecoration(labelText: 'Nom'),
         ),
@@ -63,13 +70,12 @@ class _PageCreationState extends State<PageCreation> {
             child: Text('Annuler'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context, controleur.text.trim()),
+            onPressed: () => Navigator.pop(context, _nouveauNom.text.trim()),
             child: Text('Ajouter'),
           ),
         ],
       ),
     );
-    controleur.dispose();
     if (nom == null || nom.isEmpty || !mounted) {
       return;
     }
