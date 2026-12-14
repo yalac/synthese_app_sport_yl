@@ -9,6 +9,7 @@ class PreferencesProvider extends ChangeNotifier {
   String _pseudo = '';
   String _sport = Sport.badminton.id;
   String _theme = 'systeme';
+  Future<void>? _chargement;
 
   String get pseudo => _pseudo;
   String get sport => _sport;
@@ -18,7 +19,9 @@ class PreferencesProvider extends ChangeNotifier {
     charger();
   }
 
-  Future<void> charger() async {
+  Future<void> charger() => _chargement ??= _lire();
+
+  Future<void> _lire() async {
     _pseudo = (await _service.lirePseudo()) ?? '';
     _sport = (await _service.lireSport()) ?? Sport.badminton.id;
     _theme = (await _service.lireTheme()) ?? 'systeme';

@@ -82,4 +82,15 @@ void main() {
     expect(notifie, true);
     verify(() => service.ecrireSport(Sport.tennis.id)).called(1);
   });
+
+  test('charger ne lit qu une seule fois', () async {
+    final PreferencesProvider provider = PreferencesProvider();
+
+    await provider.charger();
+    await provider.charger();
+
+    verify(() => service.lirePseudo()).called(1);
+    verify(() => service.lireSport()).called(1);
+    verify(() => service.lireTheme()).called(1);
+  });
 }
