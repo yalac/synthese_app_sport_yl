@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:synthese_app_sport_yl/models/enregistrement_match.dart';
 import 'package:synthese_app_sport_yl/models/joueur.dart';
+import 'package:synthese_app_sport_yl/models/score_set.dart';
 import 'package:synthese_app_sport_yl/models/sport.dart';
 import 'package:synthese_app_sport_yl/pages/page_detail_match.dart';
 import 'package:synthese_app_sport_yl/utils/format.dart';
@@ -95,5 +96,22 @@ void main() {
     bouton.onModifie(creerMatch(scoreEquipe1: 7));
     await tester.pump();
     expect(find.text('7 - 2'), findsOneWidget);
+  });
+
+  testWidgets('affiche les sets', (WidgetTester tester) async {
+    final EnregistrementMatch match = EnregistrementMatch(
+      sport: Sport.listTousSports.first,
+      scoreEquipe1: 2,
+      scoreEquipe2: 0,
+      date: DateTime(2026, 1, 10),
+      joueurs: [
+        Joueur(nom: 'Yanis', equipe: 1),
+        Joueur(nom: 'Lina', equipe: 2),
+      ],
+      sets: [ScoreSet(score1: 6, score2: 4), ScoreSet(score1: 6, score2: 2)],
+    );
+
+    await afficher(tester, match);
+    expect(find.text('Sets : ${match.setsAfficher}'), findsOneWidget);
   });
 }

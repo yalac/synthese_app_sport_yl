@@ -202,6 +202,19 @@ void main() {
     expect(find.textContaining('Nom effacé'), findsOneWidget);
   });
 
+  testWidgets('annule l effacement du nom', (WidgetTester tester) async {
+    final MockPreferencesProvider prefs = creerPrefs();
+    final MockJoueursProvider joueurs = creerJoueurs();
+    await afficher(tester, prefs, creerMatchs(), joueurs);
+
+    await toucher(tester, 'Effacer mon nom');
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+
+    verifyNever(() => prefs.setPseudo(''));
+    verifyNever(() => joueurs.supprimer('Yanis'));
+  });
+
   testWidgets('affiche le pseudo charge apres coup', (
     WidgetTester tester,
   ) async {
