@@ -21,6 +21,12 @@ class _PageMatchState extends State<PageMatch> {
 
   int get _sets1 => _sets.where((ScoreSet set) => set.equipeUneGagnante).length;
   int get _sets2 => _sets.length - _sets1;
+  int get _cible => widget.config.sport.pointsPourGagner;
+
+  bool get _setTermine =>
+      (_points1 >= _cible || _points2 >= _cible) &&
+      (_points1 - _points2).abs() >= 2;
+
   bool get _fini =>
       _sets1 >= widget.config.sport.setsPourGagner ||
       _sets2 >= widget.config.sport.setsPourGagner;
@@ -41,6 +47,10 @@ class _PageMatchState extends State<PageMatch> {
   }
 
   void _ajouter(int equipe, int points) {
+    if (points > 0 && _setTermine) {
+      return;
+    }
+
     final int nouveau = (equipe == 1 ? _points1 : _points2) + points;
 
     if (nouveau < 0) {
@@ -86,11 +96,19 @@ class _PageMatchState extends State<PageMatch> {
         padding: EdgeInsets.all(15),
         child: Column(
           children: [
+            Text(
+              'Set en $_cible points, 2 points d\'écart - '
+              '${widget.config.sport.setsPourGagner} sets gagnants',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            SizedBox(height: 15),
+
             Equipe(
               nom: widget.config.nomEquipe(1),
               score: _points1,
               plus: () => _ajouter(1, 1),
               moins: () => _ajouter(1, -1),
+              plusActif: !_setTermine,
             ),
             SizedBox(height: 25),
 
@@ -99,6 +117,7 @@ class _PageMatchState extends State<PageMatch> {
               score: _points2,
               plus: () => _ajouter(2, 1),
               moins: () => _ajouter(2, -1),
+              plusActif: !_setTermine,
             ),
             SizedBox(height: 15),
 
@@ -111,7 +130,7 @@ class _PageMatchState extends State<PageMatch> {
       bottomNavigationBar: Padding(
         padding: EdgeInsets.all(15),
         child: ElevatedButton(
-          onPressed: _points1 == _points2 ? null : _validerSet,
+          onPressed: _setTermine ? _validerSet : null,
           child: Text('Valider le set'),
         ),
       ),

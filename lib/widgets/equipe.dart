@@ -7,12 +7,14 @@ class Equipe extends StatelessWidget {
     required this.score,
     required this.plus,
     required this.moins,
+    this.plusActif = true,
   });
 
   final String nom;
   final int score;
   final VoidCallback plus;
   final VoidCallback moins;
+  final bool plusActif;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,10 @@ class Equipe extends StatelessWidget {
           children: [
             ElevatedButton(onPressed: moins, child: Text('-1')),
             SizedBox(width: 15),
-            ElevatedButton(onPressed: plus, child: Text('+1')),
+            ElevatedButton(
+              onPressed: plusActif ? plus : null,
+              child: Text('+1'),
+            ),
           ],
         ),
       ],

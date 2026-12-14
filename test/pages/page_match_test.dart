@@ -46,7 +46,18 @@ Future<void> afficher(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
+void ajouterPoints(WidgetTester tester, bool equipeUne, int nombre) {
+  final Equipe equipe = tester.widget<Equipe>(
+    equipeUne ? find.byType(Equipe).first : find.byType(Equipe).last,
+  );
+  for (int i = 0; i < nombre; i++) {
+    equipe.plus();
+  }
+}
+
 void main() {
+  final int cible = Sport.listTousSports.first.pointsPourGagner;
+
   testWidgets('affiche le sport et les equipes', (WidgetTester tester) async {
     await afficher(tester);
 
@@ -54,6 +65,15 @@ void main() {
     expect(find.byType(Equipe), findsNWidgets(2));
     expect(find.text('Sets : 0 - 0'), findsOneWidget);
     expect(find.text('Valider le set'), findsOneWidget);
+  });
+
+  testWidgets('affiche la regle du sport', (WidgetTester tester) async {
+    await afficher(tester);
+
+    expect(
+      find.text('Set en $cible points, 2 points d\'écart - 2 sets gagnants'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('ajoute et retire des points', (WidgetTester tester) async {
@@ -86,11 +106,40 @@ void main() {
     expect(find.text('Sets : 0 - 0'), findsOneWidget);
   });
 
-  testWidgets('desactive le bouton a egalite', (WidgetTester tester) async {
+  testWidgets('desactive le bouton sous la cible', (WidgetTester tester) async {
     await afficher(tester);
 
     tester.widget<Equipe>(find.byType(Equipe).first).plus();
-    tester.widget<Equipe>(find.byType(Equipe).last).plus();
+    await tester.pump();
+
+    final ElevatedButton bouton = tester.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, 'Valider le set'),
+    );
+
+    expect(bouton.onPressed, isNull);
+  });
+
+  testWidgets('desactive le bouton a egalite', (WidgetTester tester) async {
+    await afficher(tester);
+
+    ajouterPoints(tester, true, cible);
+    ajouterPoints(tester, false, cible);
+    await tester.pump();
+
+    final ElevatedButton bouton = tester.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, 'Valider le set'),
+    );
+
+    expect(bouton.onPressed, isNull);
+  });
+
+  testWidgets('desactive le bouton sans deux points d ecart', (
+    WidgetTester tester,
+  ) async {
+    await afficher(tester);
+
+    ajouterPoints(tester, true, cible);
+    ajouterPoints(tester, false, cible - 1);
     await tester.pump();
 
     final ElevatedButton bouton = tester.widget<ElevatedButton>(
@@ -103,14 +152,43 @@ void main() {
   testWidgets('valide un set', (WidgetTester tester) async {
     await afficher(tester);
 
-    tester.widget<Equipe>(find.byType(Equipe).first).plus();
+    ajouterPoints(tester, true, cible);
     await tester.pump();
     await tester.tap(find.text('Valider le set'));
     await tester.pump();
 
     expect(find.text('Sets : 1 - 0'), findsOneWidget);
-    expect(find.text('1-0'), findsOneWidget);
+    expect(find.text('$cible-0'), findsOneWidget);
     expect(tester.widget<Equipe>(find.byType(Equipe).first).score, 0);
+  });
+
+  testWidgets('bloque les points quand le set est gagne', (
+    WidgetTester tester,
+  ) async {
+    await afficher(tester);
+
+    ajouterPoints(tester, true, cible);
+    await tester.pump();
+
+    tester.widget<Equipe>(find.byType(Equipe).first).plus();
+    await tester.pump();
+
+    expect(tester.widget<Equipe>(find.byType(Equipe).first).score, cible);
+  });
+
+  testWidgets('grise le bouton quand le set est gagne', (
+    WidgetTester tester,
+  ) async {
+    await afficher(tester);
+
+    ajouterPoints(tester, true, cible);
+    await tester.pump();
+
+    final ElevatedButton bouton = tester.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, '+1').first,
+    );
+
+    expect(bouton.onPressed, isNull);
   });
 
   testWidgets('termine le match au dernier set', (WidgetTester tester) async {
@@ -120,6 +198,9 @@ void main() {
 
     for (int i = 0; i < pourGagner; i++) {
       tester.widget<Equipe>(find.byType(Equipe).first).plus();
+      for (int point = 1; point < cible; point++) {
+        tester.widget<Equipe>(find.byType(Equipe).first).plus();
+      }
       await tester.pump();
       await tester.tap(find.text('Valider le set'));
       await tester.pump();

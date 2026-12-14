@@ -40,4 +40,26 @@ void main() {
     expect(plus, 1);
     expect(moins, 1);
   });
+
+  testWidgets('grisé quand plusActif est faux', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Equipe(
+            nom: 'Yanis',
+            score: 15,
+            plus: () {},
+            moins: () {},
+            plusActif: false,
+          ),
+        ),
+      ),
+    );
+
+    final ElevatedButton bouton = tester.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, '+1'),
+    );
+
+    expect(bouton.onPressed, isNull);
+  });
 }
