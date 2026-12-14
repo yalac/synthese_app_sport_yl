@@ -331,7 +331,6 @@ class _PageParametresState extends State<PageParametres> {
           SizedBox(height: 10),
           Container(
             decoration: BoxDecoration(
-              color: couleurs.surface,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -341,29 +340,34 @@ class _PageParametresState extends State<PageParametres> {
                 ),
               ],
             ),
-            child: Column(
-              children: [
-                _actionDangereuse(
-                  context,
-                  icone: Icons.delete_forever_outlined,
-                  libelle: 'Supprimer tous les matchs',
-                  onTap: _supprimerTous,
-                ),
-                Divider(height: 1),
-                _actionDangereuse(
-                  context,
-                  icone: Icons.group_remove_outlined,
-                  libelle: 'Vider la liste des joueurs',
-                  onTap: _viderJoueurs,
-                ),
-                Divider(height: 1),
-                _actionDangereuse(
-                  context,
-                  icone: Icons.person_off_outlined,
-                  libelle: 'Effacer mon nom',
-                  onTap: _effacerNom,
-                ),
-              ],
+            child: Material(
+              color: couleurs.surface,
+              borderRadius: BorderRadius.circular(16),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  _actionDangereuse(
+                    context,
+                    icone: Icons.delete_forever_outlined,
+                    libelle: 'Supprimer tous les matchs',
+                    onTap: _supprimerTous,
+                  ),
+                  Divider(height: 1),
+                  _actionDangereuse(
+                    context,
+                    icone: Icons.group_remove_outlined,
+                    libelle: 'Vider la liste des joueurs',
+                    onTap: _viderJoueurs,
+                  ),
+                  Divider(height: 1),
+                  _actionDangereuse(
+                    context,
+                    icone: Icons.person_off_outlined,
+                    libelle: 'Effacer mon nom',
+                    onTap: _effacerNom,
+                  ),
+                ],
+              ),
             ),
           ),
         ],

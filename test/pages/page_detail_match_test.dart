@@ -41,8 +41,9 @@ void main() {
       find.text('${Sport.listTousSports.first.nom} - 10/01/2026'),
       findsOneWidget,
     );
-    expect(find.text('Yanis - 6'), findsOneWidget);
-    expect(find.text('2 - Lina'), findsOneWidget);
+    expect(find.text('6 - 2'), findsOneWidget);
+    expect(find.text('Yanis'), findsNWidgets(3));
+    expect(find.text('Lina'), findsNWidgets(3));
   });
 
   testWidgets('affiche le vainqueur de chaque equipe', (
@@ -71,8 +72,8 @@ void main() {
     WidgetTester tester,
   ) async {
     await afficher(tester, creerMatch());
-    expect(find.text('Yanis'), findsNWidgets(2));
-    expect(find.text('Lina'), findsNWidgets(2));
+    expect(find.text('Yanis'), findsNWidgets(3));
+    expect(find.text('Lina'), findsNWidgets(3));
     expect(find.text('Ana'), findsNothing);
   });
 
@@ -93,6 +94,6 @@ void main() {
     );
     bouton.onModifie(creerMatch(scoreEquipe1: 7));
     await tester.pump();
-    expect(find.text('Yanis - 7'), findsOneWidget);
+    expect(find.text('7 - 2'), findsOneWidget);
   });
 }
