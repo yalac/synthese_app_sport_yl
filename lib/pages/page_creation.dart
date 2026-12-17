@@ -112,10 +112,10 @@ class _PageCreationState extends State<PageCreation> {
     setState(() {
       _ajoutes.add(nom);
       _noms = <String>{..._noms, nom}.toList()..sort();
-      if (_equipe1 == null) {
-        _equipe1 = nom;
-      } else if (_equipe2 == null) {
-        _equipe2 = nom;
+      final bool equipe1Vide = _equipe1 == null;
+      _equipe1 ??= nom;
+      if (!equipe1Vide) {
+        _equipe2 ??= nom;
       }
     });
   }
