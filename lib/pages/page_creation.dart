@@ -23,6 +23,7 @@ class _PageCreationState extends State<PageCreation> {
   bool _sportModifie = false;
 
   List<String> _noms = <String>[];
+  final Set<String> _ajoutes = <String>{};
   final TextEditingController _nouveauNom = TextEditingController();
 
   bool _chargement = false;
@@ -59,6 +60,7 @@ class _PageCreationState extends State<PageCreation> {
 
     final List<String> fusion = <String>{
       ...noms,
+      ..._ajoutes,
       if (pseudo.isNotEmpty) pseudo,
     }.toList()..sort();
 
@@ -108,6 +110,7 @@ class _PageCreationState extends State<PageCreation> {
       return;
     }
     setState(() {
+      _ajoutes.add(nom);
       _noms = <String>{..._noms, nom}.toList()..sort();
       if (_equipe1 == null) {
         _equipe1 = nom;
@@ -132,6 +135,7 @@ class _PageCreationState extends State<PageCreation> {
     if (!mounted) {
       return;
     }
+    _ajoutes.addAll(<String>[_equipe1!, _equipe2!]);
 
     final EnregistrementMatch? match =
         await Navigator.push<EnregistrementMatch>(
